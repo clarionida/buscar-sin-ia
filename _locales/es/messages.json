@@ -205,7 +205,7 @@
     "message": "Modo investigación"
   },
   "researchIntro": {
-    "message": "Muestra solo resultados de fuentes confiables: enciclopedias, diccionarios, revistas científicas, universidades, museos y prensa de calidad. Los demás resultados normales se ocultan."
+    "message": "Muestra solo resultados de fuentes confiables de todas las áreas del conocimiento: enciclopedias, revistas científicas, medicina y salud, ciencias naturales y sociales, historia, filosofía, literatura, arte, universidades, bibliotecas, diccionarios y prensa de calidad. Los demás resultados normales se ocultan."
   },
   "optResearchName": {
     "message": "Activar el modo investigación"
@@ -220,7 +220,7 @@
     "message": "Modo investigación"
   },
   "popupResearchDesc": {
-    "message": "Solo resultados de fuentes confiables."
+    "message": "Solo fuentes confiables: ciencia, enciclopedias, universidades y más."
   },
   "researchOfficialTitle": {
     "message": "Fuentes oficiales"
@@ -243,7 +243,7 @@
     "message": "Buscar una fuente"
   },
   "researchSearchPlaceholder": {
-    "message": "por ejemplo, rae.es o wikipedia"
+    "message": "por ejemplo, wikipedia o nature.com"
   },
   "researchMatches": {
     "message": "Coincidencias: $COUNT$",
@@ -333,6 +333,15 @@
   },
   "beforeDateWarning": {
     "message": "Google estima la fecha de cada página a su manera: algunas páginas sin fecha clara pueden desaparecer y otras más nuevas pueden colarse. Si eliges otro rango en «Herramientas», se respeta el tuyo."
+  },
+  "beforeDateHint": {
+    "message": "¿Qué fecha poner? ChatGPT salió el 30 de noviembre de 2022 y desde entonces creció mucho el contenido hecho con IA. Para ir a lo más seguro, usa el 1 de enero de 2020, cuando casi no existía."
+  },
+  "beforeDateUseChatGPT": {
+    "message": "30 nov 2022 (salida de ChatGPT)"
+  },
+  "beforeDateUseSafe": {
+    "message": "1 ene 2020 (lo más seguro)"
   },
   "beforeDateInvalid": {
     "message": "Elige una fecha entre el 4 de septiembre de 1998 y hoy."

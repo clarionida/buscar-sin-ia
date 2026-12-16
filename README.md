@@ -39,7 +39,7 @@ Tú eliges qué quieres ocultar. Cada opción se activa o se desactiva con una c
 - Escribe un sitio (por ejemplo, `pinterest.com`) y sus resultados desaparecen, también los de sus subdominios.
 
 **Modo investigación** *(apagado desde el inicio)*
-- Muestra solo resultados de **fuentes confiables**: enciclopedias, diccionarios y academias de la lengua (español, inglés y portugués), revistas científicas, universidades, museos y prensa de calidad. Son más de 480 sitios.
+- Muestra solo resultados de **fuentes confiables de todas las áreas**: enciclopedias, revistas científicas y repositorios académicos, medicina, ciencias naturales y sociales, historia, filosofía, literatura, arte, universidades, bibliotecas, diccionarios y prensa de calidad. Son más de 480 sitios en español, inglés y portugués, pensados para estudiantes e investigadores de cualquier carrera.
 - En las opciones puedes buscar una fuente con la lupa, desactivar las que no te sirvan, agregar las tuyas o sugerir una para la lista oficial.
 
 **Avanzado** *(apagado desde el inicio)*

@@ -15,9 +15,9 @@ const svg = fs.readFileSync(path.join(ROOT, 'icons', 'icon.svg'), 'utf8');
 const b64 = (file) => 'data:image/png;base64,' + fs.readFileSync(file).toString('base64');
 
 const T = {
-  es: { points: ['Más de 480 fuentes: diccionarios, academias de la lengua, revistas científicas, universidades y museos.', 'Busca una fuente con la lupa.', 'Desactiva las que no te sirvan y agrega las tuyas.', 'Sugiere nuevas fuentes para la lista oficial.'], name: 'Buscar sin IA', tag: 'Google como antes: solo resultados con links.', free: 'Gratis · Sin rastreo · Sin cuentas', ui: 'Tú eliges qué ocultar. Los cambios se aplican al instante.', research: 'Modo investigación: solo resultados de fuentes confiables.', q: 'lengua' },
-  en: { points: ['Over 480 sources: dictionaries, language academies, scientific journals, universities and museums.', 'Search for a source with the magnifier.', 'Turn off the ones you don’t need and add your own.', 'Suggest new sources for the official list.'], name: 'Search Without AI', tag: 'Google like it used to be: just results with links.', free: 'Free · No tracking · No accounts', ui: 'You choose what to hide. Changes apply instantly.', research: 'Research mode: only results from trusted sources.', q: 'language' },
-  pt: { points: ['Mais de 480 fontes: dicionários, academias de letras, revistas científicas, universidades e museus.', 'Busque uma fonte com a lupa.', 'Desative as que não servem e adicione as suas.', 'Sugira novas fontes para a lista oficial.'], name: 'Busca sem IA', tag: 'O Google como antes: só resultados com links.', free: 'Grátis · Sem rastreio · Sem contas', ui: 'Você escolhe o que ocultar. As mudanças valem na hora.', research: 'Modo pesquisa: só resultados de fontes confiáveis.', q: 'língua' }
+  es: { points: ['Más de 480 fuentes confiables de todas las áreas del conocimiento.', 'Enciclopedias, revistas científicas, medicina, ciencias naturales y sociales, historia, filosofía, arte, universidades y más.', 'Para estudiantes e investigadores de cualquier carrera.', 'Busca con la lupa, desactiva las que no te sirvan o agrega las tuyas.'], name: 'Buscar sin IA', tag: 'Google como antes: solo resultados con links.', free: 'Gratis · Sin rastreo · Sin cuentas', ui: 'Tú eliges qué ocultar. Los cambios se aplican al instante.', research: 'Modo investigación: solo resultados de fuentes confiables.', q: 'lengua' },
+  en: { points: ['Over 480 trusted sources in every field of knowledge.', 'Encyclopedias, scientific journals, medicine, natural and social sciences, history, philosophy, art, universities and more.', 'For students and researchers in any field.', 'Search with the magnifier, turn off what you don’t need or add your own.'], name: 'Search Without AI', tag: 'Google like it used to be: just results with links.', free: 'Free · No tracking · No accounts', ui: 'You choose what to hide. Changes apply instantly.', research: 'Research mode: only results from trusted sources.', q: 'language' },
+  pt: { points: ['Mais de 480 fontes confiáveis de todas as áreas do conhecimento.', 'Enciclopédias, revistas científicas, medicina, ciências naturais e sociais, história, filosofia, arte, universidades e mais.', 'Para estudantes e pesquisadores de qualquer área.', 'Busque com a lupa, desative o que não serve ou adicione as suas.'], name: 'Busca sem IA', tag: 'O Google como antes: só resultados com links.', free: 'Grátis · Sem rastreio · Sem contas', ui: 'Você escolhe o que ocultar. As mudanças valem na hora.', research: 'Modo pesquisa: só resultados de fontes confiáveis.', q: 'língua' }
 };
 
 async function shoot(browser, html, w, h, file, transparent) {
@@ -59,14 +59,15 @@ async function uiShots(lang, query) {
   await page.screenshot({ path: options, clip: { x: 0, y: 0, width: 820, height: 1000 } });
   // Modo investigación: buscar con la lupa.
   await page.setViewportSize({ width: 820, height: 1400 });
-  await page.fill('#sourceSearch', query);
+  // Sin búsqueda: se ven las categorías, empezando por enciclopedias y ciencia.
+  await page.fill('#sourceSearch', '');
   await page.waitForTimeout(200);
   const research = path.join(dir, 'research.png');
   // Coordenadas de página (no de la parte visible), desde el contador de fuentes.
   const clip = await page.evaluate(() => {
     const box = document.querySelector('#research').getBoundingClientRect();
-    const count = document.querySelector('#sourceCount').getBoundingClientRect();
-    return { x: box.left + scrollX, y: count.top + scrollY - 2, width: box.width, height: 640 };
+    const start = document.querySelector('.source-search').getBoundingClientRect();
+    return { x: box.left + scrollX, y: start.top + scrollY - 6, width: box.width, height: 640 };
   });
   await page.screenshot({ path: research, fullPage: true, clip });
   await ctx.close();

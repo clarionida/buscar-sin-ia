@@ -22,17 +22,13 @@ body:
       label: Tema / Topic
       options:
         - Enciclopedias y obras de referencia
-        - Lengua española: ortografía, gramática y léxico
-        - Lengua inglesa: ortografía, gramática y léxico
-        - Lengua portuguesa: ortografía, gramática y léxico
-        - Lingüística y diccionarios multilingües
+        - Editoriales y revistas académicas
         - Preprints y repositorios abiertos
         - Índices y portales de revistas (Iberoamérica)
-        - Editoriales y revistas académicas
         - Medicina y salud
         - Psicología y neurociencia
-        - Veterinaria
         - Biología, naturaleza y ciencias de la Tierra
+        - Veterinaria
         - Divulgación científica en inglés
         - Divulgación científica en español
         - Ciencia, salud y datos en portugués
@@ -46,6 +42,10 @@ body:
         - Música y cine
         - Bibliotecas, archivos y libros abiertos
         - Universidades y centros de investigación
+        - Lengua española: ortografía, gramática y léxico
+        - Lengua inglesa: ortografía, gramática y léxico
+        - Lengua portuguesa: ortografía, gramática y léxico
+        - Lingüística y diccionarios multilingües
         - Prensa de calidad
         - Otro / Other
     validations:

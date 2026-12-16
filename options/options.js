@@ -35,11 +35,27 @@
     date.min = CFG.MIN_BEFORE_DATE;
     date.max = U.todayIso();
     date.disabled = !state.settings.beforeDateEnabled;
+    for (const btn of document.querySelectorAll('button[data-date]')) {
+      btn.disabled = !state.settings.beforeDateEnabled;
+      btn.setAttribute('aria-pressed', String(state.settings.beforeDate === btn.dataset.date));
+    }
   }
 
   for (const input of document.querySelectorAll('input[data-setting]')) {
     input.addEventListener('change', async () => {
       state.settings = await U.updateSettings({ [input.dataset.setting]: input.checked });
+      renderSettings();
+      flashSaved();
+    });
+  }
+
+  // Fechas sugeridas: un clic las aplica.
+  for (const btn of document.querySelectorAll('button[data-date]')) {
+    btn.addEventListener('click', async () => {
+      $('beforeDate').value = btn.dataset.date;
+      $('beforeDate').removeAttribute('aria-invalid');
+      setStatus($('dateStatus'), '');
+      state.settings = await U.updateSettings({ beforeDate: btn.dataset.date });
       renderSettings();
       flashSaved();
     });

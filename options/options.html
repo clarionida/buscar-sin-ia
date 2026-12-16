@@ -185,6 +185,13 @@
           <label for="beforeDate" data-i18n="beforeDateLabel">Mostrar resultados anteriores al</label>
           <input type="date" id="beforeDate" aria-describedby="dateStatus">
         </div>
+        <div class="date-hint pad-date">
+          <p class="note" id="dateHint" data-i18n="beforeDateHint"></p>
+          <div class="row">
+            <button type="button" class="btn subtle" data-date="2022-11-30" aria-describedby="dateHint" data-i18n="beforeDateUseChatGPT">30 nov 2022 (salida de ChatGPT)</button>
+            <button type="button" class="btn subtle" data-date="2020-01-01" aria-describedby="dateHint" data-i18n="beforeDateUseSafe">1 ene 2020 (lo más seguro)</button>
+          </div>
+        </div>
         <p id="dateStatus" class="status error pad-date" role="status" aria-live="polite"></p>
         <p class="warning" id="w-date" data-i18n="beforeDateWarning"></p>
       </fieldset>

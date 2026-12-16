@@ -37,49 +37,46 @@ $boost,site=anthroencyclopedia.com
 $boost,site=litencyc.com
 $boost,site=scholarpedia.org
 
-! ---- Lengua española: ortografía, gramática y léxico | Spanish language: spelling, grammar and vocabulary | Língua espanhola: ortografia, gramática e léxico ----
-$boost,site=rae.es
-$boost,site=dle.rae.es
-$boost,site=asale.org
-$boost,site=fundeu.es
-$boost,site=cvc.cervantes.es
-$boost,site=cervantes.es
-$boost,site=wikilengua.org
-$boost,site=academia.org.mx
-$boost,site=aal.edu.ar
-$boost,site=dem.colmex.mx
-$boost,site=wordreference.com
-
-! ---- Lengua inglesa: ortografía, gramática y léxico | English language: spelling, grammar and vocabulary | Língua inglesa: ortografia, gramática e léxico ----
-$boost,site=merriam-webster.com
-$boost,site=oed.com
-$boost,site=oxfordlearnersdictionaries.com
-$boost,site=dictionary.cambridge.org
-$boost,site=collinsdictionary.com
-$boost,site=dictionary.com
-$boost,site=vocabulary.com
-$boost,site=etymonline.com
-$boost,site=chicagomanualofstyle.org
-$boost,site=apstylebook.com
-$boost,site=grammarphobia.com
-$boost,site=grammarist.com
-$boost,site=writingcenter.unc.edu
-$boost,site=learnenglish.britishcouncil.org
-
-! ---- Lengua portuguesa: ortografía, gramática y léxico | Portuguese language: spelling, grammar and vocabulary | Língua portuguesa: ortografia, gramática e léxico ----
-$boost,site=priberam.org
-$boost,site=ciberduvidas.iscte-iul.pt
-$boost,site=academia.org.br
-$boost,site=infopedia.pt
-$boost,site=michaelis.uol.com.br
-$boost,site=aulete.com.br
-$boost,site=portaldalinguaportuguesa.org
-$boost,site=flip.pt
-
-! ---- Lingüística y diccionarios multilingües | Linguistics and multilingual dictionaries | Linguística e dicionários multilíngues ----
-$boost,site=wiktionary.org
-$boost,site=wals.info
-$boost,site=glottolog.org
+! ---- Editoriales y revistas académicas | Academic publishers and journals | Editoras e revistas acadêmicas ----
+$boost,site=nature.com
+$boost,site=science.org
+$boost,site=pnas.org
+$boost,site=cell.com
+$boost,site=plos.org
+$boost,site=elifesciences.org
+$boost,site=peerj.com
+$boost,site=royalsocietypublishing.org
+$boost,site=biomedcentral.com
+$boost,site=springer.com
+$boost,site=link.springer.com
+$boost,site=springeropen.com
+$boost,site=sciencedirect.com
+$boost,site=wiley.com
+$boost,site=onlinelibrary.wiley.com
+$boost,site=tandfonline.com
+$boost,site=journals.sagepub.com
+$boost,site=sagepub.com
+$boost,site=annualreviews.org
+$boost,site=frontiersin.org
+$boost,site=jstor.org
+$boost,site=muse.jhu.edu
+$boost,site=academic.oup.com
+$boost,site=oup.com
+$boost,site=cambridge.org
+$boost,site=degruyter.com
+$boost,site=degruyterbrill.com
+$boost,site=brill.com
+$boost,site=journals.uchicago.edu
+$boost,site=read.dukeupress.edu
+$boost,site=direct.mit.edu
+$boost,site=online.ucpress.edu
+$boost,site=iop.org
+$boost,site=pubs.acs.org
+$boost,site=aps.org
+$boost,site=webofscience.com
+$boost,site=scholar.google.com
+$boost,site=science.gov
+$boost,site=eric.ed.gov
 
 ! ---- Preprints y repositorios abiertos | Preprints and open repositories | Preprints e repositórios abertos ----
 $boost,site=arxiv.org
@@ -125,47 +122,6 @@ $boost,site=persee.fr
 $boost,site=erudit.org
 $boost,site=elsevier.es
 
-! ---- Editoriales y revistas académicas | Academic publishers and journals | Editoras e revistas acadêmicas ----
-$boost,site=nature.com
-$boost,site=science.org
-$boost,site=pnas.org
-$boost,site=cell.com
-$boost,site=plos.org
-$boost,site=elifesciences.org
-$boost,site=peerj.com
-$boost,site=royalsocietypublishing.org
-$boost,site=biomedcentral.com
-$boost,site=springer.com
-$boost,site=link.springer.com
-$boost,site=springeropen.com
-$boost,site=sciencedirect.com
-$boost,site=wiley.com
-$boost,site=onlinelibrary.wiley.com
-$boost,site=tandfonline.com
-$boost,site=journals.sagepub.com
-$boost,site=sagepub.com
-$boost,site=annualreviews.org
-$boost,site=frontiersin.org
-$boost,site=jstor.org
-$boost,site=muse.jhu.edu
-$boost,site=academic.oup.com
-$boost,site=oup.com
-$boost,site=cambridge.org
-$boost,site=degruyter.com
-$boost,site=degruyterbrill.com
-$boost,site=brill.com
-$boost,site=journals.uchicago.edu
-$boost,site=read.dukeupress.edu
-$boost,site=direct.mit.edu
-$boost,site=online.ucpress.edu
-$boost,site=iop.org
-$boost,site=pubs.acs.org
-$boost,site=aps.org
-$boost,site=webofscience.com
-$boost,site=scholar.google.com
-$boost,site=science.gov
-$boost,site=eric.ed.gov
-
 ! ---- Medicina y salud | Medicine and health | Medicina e saúde ----
 $boost,site=nih.gov
 $boost,site=ncbi.nlm.nih.gov
@@ -206,6 +162,26 @@ $boost,site=dana.org
 $boost,site=sfn.org
 $boost,site=psyche.co
 
+! ---- Biología, naturaleza y ciencias de la Tierra | Biology, nature and Earth sciences | Biologia, natureza e ciências da Terra ----
+$boost,site=eol.org
+$boost,site=tolweb.org
+$boost,site=animaldiversity.org
+$boost,site=fishbase.se
+$boost,site=sealifebase.ca
+$boost,site=iucnredlist.org
+$boost,site=gbif.org
+$boost,site=biodiversitylibrary.org
+$boost,site=allaboutbirds.org
+$boost,site=biodiversidad.gob.mx
+$boost,site=hakaimagazine.com
+$boost,site=orionmagazine.org
+$boost,site=nasa.gov
+$boost,site=noaa.gov
+$boost,site=usgs.gov
+$boost,site=esa.int
+$boost,site=ipcc.ch
+$boost,site=carbonbrief.org
+
 ! ---- Veterinaria | Veterinary medicine | Veterinária ----
 $boost,site=merckvetmanual.com
 $boost,site=msdvetmanual.com
@@ -226,26 +202,6 @@ $boost,site=vetnutrition.tufts.edu
 $boost,site=vetmed.ucdavis.edu
 $boost,site=rvc.ac.uk
 $boost,site=vcahospitals.com
-
-! ---- Biología, naturaleza y ciencias de la Tierra | Biology, nature and Earth sciences | Biologia, natureza e ciências da Terra ----
-$boost,site=eol.org
-$boost,site=tolweb.org
-$boost,site=animaldiversity.org
-$boost,site=fishbase.se
-$boost,site=sealifebase.ca
-$boost,site=iucnredlist.org
-$boost,site=gbif.org
-$boost,site=biodiversitylibrary.org
-$boost,site=allaboutbirds.org
-$boost,site=biodiversidad.gob.mx
-$boost,site=hakaimagazine.com
-$boost,site=orionmagazine.org
-$boost,site=nasa.gov
-$boost,site=noaa.gov
-$boost,site=usgs.gov
-$boost,site=esa.int
-$boost,site=ipcc.ch
-$boost,site=carbonbrief.org
 
 ! ---- Divulgación científica en inglés | Science writing in English | Divulgação científica em inglês ----
 $boost,site=quantamagazine.org
@@ -536,8 +492,51 @@ $boost,site=ulisboa.pt
 $boost,site=uc.pt
 $boost,site=up.pt
 
-! (Opcional: borra esta sección si quieres algo más estricto.)
+! ---- Lengua española: ortografía, gramática y léxico | Spanish language: spelling, grammar and vocabulary | Língua espanhola: ortografia, gramática e léxico ----
+$boost,site=rae.es
+$boost,site=dle.rae.es
+$boost,site=asale.org
+$boost,site=fundeu.es
+$boost,site=cvc.cervantes.es
+$boost,site=cervantes.es
+$boost,site=wikilengua.org
+$boost,site=academia.org.mx
+$boost,site=aal.edu.ar
+$boost,site=dem.colmex.mx
+$boost,site=wordreference.com
 
+! ---- Lengua inglesa: ortografía, gramática y léxico | English language: spelling, grammar and vocabulary | Língua inglesa: ortografia, gramática e léxico ----
+$boost,site=merriam-webster.com
+$boost,site=oed.com
+$boost,site=oxfordlearnersdictionaries.com
+$boost,site=dictionary.cambridge.org
+$boost,site=collinsdictionary.com
+$boost,site=dictionary.com
+$boost,site=vocabulary.com
+$boost,site=etymonline.com
+$boost,site=chicagomanualofstyle.org
+$boost,site=apstylebook.com
+$boost,site=grammarphobia.com
+$boost,site=grammarist.com
+$boost,site=writingcenter.unc.edu
+$boost,site=learnenglish.britishcouncil.org
+
+! ---- Lengua portuguesa: ortografía, gramática y léxico | Portuguese language: spelling, grammar and vocabulary | Língua portuguesa: ortografia, gramática e léxico ----
+$boost,site=priberam.org
+$boost,site=ciberduvidas.iscte-iul.pt
+$boost,site=academia.org.br
+$boost,site=infopedia.pt
+$boost,site=michaelis.uol.com.br
+$boost,site=aulete.com.br
+$boost,site=portaldalinguaportuguesa.org
+$boost,site=flip.pt
+
+! ---- Lingüística y diccionarios multilingües | Linguistics and multilingual dictionaries | Linguística e dicionários multilíngues ----
+$boost,site=wiktionary.org
+$boost,site=wals.info
+$boost,site=glottolog.org
+
+! (Opcional: borra esta sección si quieres algo más estricto.)
 ! ---- Prensa de calidad | Quality press | Imprensa de qualidade ----
 $boost,site=bbc.com
 $boost,site=bbc.co.uk

@@ -44,7 +44,8 @@ MIS SITIOS BLOQUEADOS
 • Escribe el sitio que no quieres ver (por ejemplo, Pinterest) y sus resultados desaparecen, también los de sus subdominios.
 
 MODO INVESTIGACIÓN (apagado de inicio)
-• Muestra solo resultados de fuentes confiables: enciclopedias, diccionarios, revistas científicas, universidades, museos y prensa de calidad.
+• Muestra solo resultados de fuentes confiables de todas las áreas del conocimiento: enciclopedias, revistas científicas y repositorios académicos, medicina y salud, psicología, biología y ciencias de la Tierra, ciencias sociales, historia y arqueología, filosofía, literatura, arte, música y cine, bibliotecas, universidades, diccionarios y prensa de calidad.
+• Pensado para estudiantes, docentes e investigadores de cualquier carrera. Más de 480 fuentes en español, inglés y portugués.
 • Busca en la lista, desactiva las fuentes que no te sirvan, agrega las tuyas o sugiere nuevas.
 
 AVANZADO (apagado de inicio)
@@ -106,7 +107,8 @@ MY BLOCKED SITES
 • Type a site you don’t want to see (for example, Pinterest) and its results disappear, subdomains included.
 
 RESEARCH MODE (off by default)
-• Shows only results from trusted sources: encyclopedias, dictionaries, scientific journals, universities, museums and quality press.
+• Shows only results from trusted sources in every field: encyclopedias, scientific journals and academic repositories, medicine and health, psychology, biology and Earth sciences, social sciences, history and archaeology, philosophy, literature, art, music and film, libraries, universities, dictionaries and quality press.
+• Made for students, teachers and researchers in any field. Over 480 sources in English, Spanish and Portuguese.
 • Search the list, turn off the sources you don’t need, add your own or suggest new ones.
 
 ADVANCED (off by default)
@@ -169,7 +171,8 @@ MEUS SITES BLOQUEADOS
 • Digite o site que você não quer ver (por exemplo, Pinterest) e os resultados dele somem, inclusive dos subdomínios.
 
 MODO PESQUISA (desativado no início)
-• Mostra só resultados de fontes confiáveis: enciclopédias, dicionários, revistas científicas, universidades, museus e imprensa de qualidade.
+• Mostra só resultados de fontes confiáveis de todas as áreas do conhecimento: enciclopédias, revistas científicas e repositórios acadêmicos, medicina e saúde, psicologia, biologia e ciências da Terra, ciências sociais, história e arqueologia, filosofia, literatura, arte, música e cinema, bibliotecas, universidades, dicionários e imprensa de qualidade.
+• Pensado para estudantes, professores e pesquisadores de qualquer área. Mais de 480 fontes em português, espanhol e inglês.
 • Busque na lista, desative as fontes que não servem, adicione as suas ou sugira novas.
 
 AVANÇADO (desativado no início)

@@ -205,7 +205,7 @@
     "message": "Research mode"
   },
   "researchIntro": {
-    "message": "Shows only results from trusted sources: encyclopedias, dictionaries, scientific journals, universities, museums and quality press. Other regular results are hidden."
+    "message": "Shows only results from trusted sources in every field: encyclopedias, scientific journals, medicine and health, natural and social sciences, history, philosophy, literature, art, universities, libraries, dictionaries and quality press. Other regular results are hidden."
   },
   "optResearchName": {
     "message": "Turn on research mode"
@@ -220,7 +220,7 @@
     "message": "Research mode"
   },
   "popupResearchDesc": {
-    "message": "Only results from trusted sources."
+    "message": "Trusted sources only: science, encyclopedias, universities and more."
   },
   "researchOfficialTitle": {
     "message": "Official sources"
@@ -243,7 +243,7 @@
     "message": "Search for a source"
   },
   "researchSearchPlaceholder": {
-    "message": "for example, merriam-webster or wikipedia"
+    "message": "for example, wikipedia or nature.com"
   },
   "researchMatches": {
     "message": "Matches: $COUNT$",
@@ -333,6 +333,15 @@
   },
   "beforeDateWarning": {
     "message": "Google estimates each page’s date its own way: some pages without a clear date may disappear and some newer ones may slip in. If you pick another range under “Tools”, yours is kept."
+  },
+  "beforeDateHint": {
+    "message": "Which date? ChatGPT came out on November 30, 2022, and AI-made content has grown a lot since then. To play it safest, use January 1, 2020, when there was almost none."
+  },
+  "beforeDateUseChatGPT": {
+    "message": "Nov 30, 2022 (ChatGPT launch)"
+  },
+  "beforeDateUseSafe": {
+    "message": "Jan 1, 2020 (safest)"
   },
   "beforeDateInvalid": {
     "message": "Pick a date between September 4, 1998 and today."

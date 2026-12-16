@@ -43,74 +43,50 @@
       },
       {
         "name": {
-          "es": "Lengua española: ortografía, gramática y léxico",
-          "en": "Spanish language: spelling, grammar and vocabulary",
-          "pt": "Língua espanhola: ortografia, gramática e léxico"
+          "es": "Editoriales y revistas académicas",
+          "en": "Academic publishers and journals",
+          "pt": "Editoras e revistas acadêmicas"
         },
         "domains": [
-          "rae.es",
-          "dle.rae.es",
-          "asale.org",
-          "fundeu.es",
-          "cvc.cervantes.es",
-          "cervantes.es",
-          "wikilengua.org",
-          "academia.org.mx",
-          "aal.edu.ar",
-          "dem.colmex.mx",
-          "wordreference.com"
-        ]
-      },
-      {
-        "name": {
-          "es": "Lengua inglesa: ortografía, gramática y léxico",
-          "en": "English language: spelling, grammar and vocabulary",
-          "pt": "Língua inglesa: ortografia, gramática e léxico"
-        },
-        "domains": [
-          "merriam-webster.com",
-          "oed.com",
-          "oxfordlearnersdictionaries.com",
-          "dictionary.cambridge.org",
-          "collinsdictionary.com",
-          "dictionary.com",
-          "vocabulary.com",
-          "etymonline.com",
-          "chicagomanualofstyle.org",
-          "apstylebook.com",
-          "grammarphobia.com",
-          "grammarist.com",
-          "writingcenter.unc.edu",
-          "learnenglish.britishcouncil.org"
-        ]
-      },
-      {
-        "name": {
-          "es": "Lengua portuguesa: ortografía, gramática y léxico",
-          "en": "Portuguese language: spelling, grammar and vocabulary",
-          "pt": "Língua portuguesa: ortografia, gramática e léxico"
-        },
-        "domains": [
-          "priberam.org",
-          "ciberduvidas.iscte-iul.pt",
-          "academia.org.br",
-          "infopedia.pt",
-          "michaelis.uol.com.br",
-          "aulete.com.br",
-          "portaldalinguaportuguesa.org",
-          "flip.pt"
-        ]
-      },
-      {
-        "name": {
-          "es": "Lingüística y diccionarios multilingües",
-          "en": "Linguistics and multilingual dictionaries",
-          "pt": "Linguística e dicionários multilíngues"
-        },
-        "domains": [
-          "wiktionary.org",
-          "wals.info",
-          "glottolog.org"
+          "nature.com",
+          "science.org",
+          "pnas.org",
+          "cell.com",
+          "plos.org",
+          "elifesciences.org",
+          "peerj.com",
+          "royalsocietypublishing.org",
+          "biomedcentral.com",
+          "springer.com",
+          "link.springer.com",
+          "springeropen.com",
+          "sciencedirect.com",
+          "wiley.com",
+          "onlinelibrary.wiley.com",
+          "tandfonline.com",
+          "journals.sagepub.com",
+          "sagepub.com",
+          "annualreviews.org",
+          "frontiersin.org",
+          "jstor.org",
+          "muse.jhu.edu",
+          "academic.oup.com",
+          "oup.com",
+          "cambridge.org",
+          "degruyter.com",
+          "degruyterbrill.com",
+          "brill.com",
+          "journals.uchicago.edu",
+          "read.dukeupress.edu",
+          "direct.mit.edu",
+          "online.ucpress.edu",
+          "iop.org",
+          "pubs.acs.org",
+          "aps.org",
+          "webofscience.com",
+          "scholar.google.com",
+          "science.gov",
+          "eric.ed.gov"
         ]
       },
       {
@@ -173,54 +149,6 @@
       },
       {
         "name": {
-          "es": "Editoriales y revistas académicas",
-          "en": "Academic publishers and journals",
-          "pt": "Editoras e revistas acadêmicas"
-        },
-        "domains": [
-          "nature.com",
-          "science.org",
-          "pnas.org",
-          "cell.com",
-          "plos.org",
-          "elifesciences.org",
-          "peerj.com",
-          "royalsocietypublishing.org",
-          "biomedcentral.com",
-          "springer.com",
-          "link.springer.com",
-          "springeropen.com",
-          "sciencedirect.com",
-          "wiley.com",
-          "onlinelibrary.wiley.com",
-          "tandfonline.com",
-          "journals.sagepub.com",
-          "sagepub.com",
-          "annualreviews.org",
-          "frontiersin.org",
-          "jstor.org",
-          "muse.jhu.edu",
-          "academic.oup.com",
-          "oup.com",
-          "cambridge.org",
-          "degruyter.com",
-          "degruyterbrill.com",
-          "brill.com",
-          "journals.uchicago.edu",
-          "read.dukeupress.edu",
-          "direct.mit.edu",
-          "online.ucpress.edu",
-          "iop.org",
-          "pubs.acs.org",
-          "aps.org",
-          "webofscience.com",
-          "scholar.google.com",
-          "science.gov",
-          "eric.ed.gov"
-        ]
-      },
-      {
-        "name": {
           "es": "Medicina y salud",
           "en": "Medicine and health",
           "pt": "Medicina e saúde"
@@ -275,6 +203,33 @@
       },
       {
         "name": {
+          "es": "Biología, naturaleza y ciencias de la Tierra",
+          "en": "Biology, nature and Earth sciences",
+          "pt": "Biologia, natureza e ciências da Terra"
+        },
+        "domains": [
+          "eol.org",
+          "tolweb.org",
+          "animaldiversity.org",
+          "fishbase.se",
+          "sealifebase.ca",
+          "iucnredlist.org",
+          "gbif.org",
+          "biodiversitylibrary.org",
+          "allaboutbirds.org",
+          "biodiversidad.gob.mx",
+          "hakaimagazine.com",
+          "orionmagazine.org",
+          "nasa.gov",
+          "noaa.gov",
+          "usgs.gov",
+          "esa.int",
+          "ipcc.ch",
+          "carbonbrief.org"
+        ]
+      },
+      {
+        "name": {
           "es": "Veterinaria",
           "en": "Veterinary medicine",
           "pt": "Veterinária"
@@ -299,33 +254,6 @@
           "vetmed.ucdavis.edu",
           "rvc.ac.uk",
           "vcahospitals.com"
-        ]
-      },
-      {
-        "name": {
-          "es": "Biología, naturaleza y ciencias de la Tierra",
-          "en": "Biology, nature and Earth sciences",
-          "pt": "Biologia, natureza e ciências da Terra"
-        },
-        "domains": [
-          "eol.org",
-          "tolweb.org",
-          "animaldiversity.org",
-          "fishbase.se",
-          "sealifebase.ca",
-          "iucnredlist.org",
-          "gbif.org",
-          "biodiversitylibrary.org",
-          "allaboutbirds.org",
-          "biodiversidad.gob.mx",
-          "hakaimagazine.com",
-          "orionmagazine.org",
-          "nasa.gov",
-          "noaa.gov",
-          "usgs.gov",
-          "esa.int",
-          "ipcc.ch",
-          "carbonbrief.org"
         ]
       },
       {
@@ -706,6 +634,78 @@
           "ulisboa.pt",
           "uc.pt",
           "up.pt"
+        ]
+      },
+      {
+        "name": {
+          "es": "Lengua española: ortografía, gramática y léxico",
+          "en": "Spanish language: spelling, grammar and vocabulary",
+          "pt": "Língua espanhola: ortografia, gramática e léxico"
+        },
+        "domains": [
+          "rae.es",
+          "dle.rae.es",
+          "asale.org",
+          "fundeu.es",
+          "cvc.cervantes.es",
+          "cervantes.es",
+          "wikilengua.org",
+          "academia.org.mx",
+          "aal.edu.ar",
+          "dem.colmex.mx",
+          "wordreference.com"
+        ]
+      },
+      {
+        "name": {
+          "es": "Lengua inglesa: ortografía, gramática y léxico",
+          "en": "English language: spelling, grammar and vocabulary",
+          "pt": "Língua inglesa: ortografia, gramática e léxico"
+        },
+        "domains": [
+          "merriam-webster.com",
+          "oed.com",
+          "oxfordlearnersdictionaries.com",
+          "dictionary.cambridge.org",
+          "collinsdictionary.com",
+          "dictionary.com",
+          "vocabulary.com",
+          "etymonline.com",
+          "chicagomanualofstyle.org",
+          "apstylebook.com",
+          "grammarphobia.com",
+          "grammarist.com",
+          "writingcenter.unc.edu",
+          "learnenglish.britishcouncil.org"
+        ]
+      },
+      {
+        "name": {
+          "es": "Lengua portuguesa: ortografía, gramática y léxico",
+          "en": "Portuguese language: spelling, grammar and vocabulary",
+          "pt": "Língua portuguesa: ortografia, gramática e léxico"
+        },
+        "domains": [
+          "priberam.org",
+          "ciberduvidas.iscte-iul.pt",
+          "academia.org.br",
+          "infopedia.pt",
+          "michaelis.uol.com.br",
+          "aulete.com.br",
+          "portaldalinguaportuguesa.org",
+          "flip.pt"
+        ]
+      },
+      {
+        "name": {
+          "es": "Lingüística y diccionarios multilingües",
+          "en": "Linguistics and multilingual dictionaries",
+          "pt": "Linguística e dicionários multilíngues"
+        },
+        "domains": [
+          "wiktionary.org",
+          "wals.info",
+          "glottolog.org"
         ]
       },
       {

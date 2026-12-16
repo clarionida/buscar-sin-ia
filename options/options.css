@@ -77,3 +77,8 @@ legend + * { clear: both; }
 .source-results { border: 1px solid var(--line); border-radius: 10px; background: var(--bg); margin-top: 6px; }
 .suggest { margin-top: 16px; }
 .source-results > p { margin: 10px 12px; }
+.date-hint { margin-top: 8px; }
+.date-hint .note { margin: 0 0 4px; }
+.date-hint .btn { font-size: 13px; padding: 4px 10px; }
+.date-hint .btn[aria-pressed="true"] { background: var(--accent-soft); }
+.date-hint .btn:disabled { opacity: .5; cursor: default; }
