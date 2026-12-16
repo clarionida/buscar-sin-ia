@@ -60,9 +60,9 @@ Política completa: [PRIVACY.md](PRIVACY.md).
 
 ## Instalación
 
-**Chrome Web Store:** próximamente.
+**[Agregar a Chrome desde la Chrome Web Store](https://chromewebstore.google.com/detail/buscar-sin-ia-oculta-res%C3%BA/hmbaofnfomhejkchpkagegccghmdhjjc)** · gratis. Se instala con un clic y se actualiza sola.
 
-**Mientras tanto, de forma manual:**
+**O de forma manual** (por ejemplo, para probar cambios en el código):
 
 1. Descarga el proyecto: [**Descargar .zip**](https://github.com/clarionida/buscar-sin-ia/archive/refs/heads/main.zip).
 2. Descomprímelo y guarda la carpeta en un lugar fijo, por ejemplo en Documentos. Chrome la usa desde ahí: no la borres ni la muevas después.

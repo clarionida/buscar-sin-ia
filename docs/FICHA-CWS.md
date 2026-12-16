@@ -4,6 +4,11 @@ El nombre y la descripción corta salen de `_locales/*/messages.json` (`extName`
 
 ---
 
+> **Reglas de la tienda para las descripciones** (un rechazo por «spam a través de palabras clave» nos enseñó esto):
+> - Nada de listas de sitios, dominios, marcas o países (por ejemplo, «google.com.mx, google.es…»).
+> - Ninguna palabra clave más de 4 veces por descripción: sobre todo «Google», «IA»/«AI» y «anuncios».
+> - Comprueba con `python3 tools/check-listing.py` antes de pegar los textos en el panel.
+
 ## Español (idioma predeterminado)
 
 **Nombre** (61/75)
@@ -20,33 +25,33 @@ Oculta resúmenes de IA, anuncios y bloques de relleno en Google. Ve solo result
 Marca lo que quieres ocultar:
 
 INTELIGENCIA ARTIFICIAL
-• Resúmenes de IA («Resumen de IA» / «AI Overview»)
+• Resúmenes de IA («AI Overview»)
 • La pestaña y el botón de «Modo IA»
 
 PUBLICIDAD Y COMPRAS
 • Resultados patrocinados y anuncios
 • Carruseles de productos y precios
 
-OTRAS SECCIONES DE GOOGLE
+OTRAS SECCIONES DE LA PÁGINA
 • «Otras preguntas de los usuarios»
 • Carruseles de videos y videos cortos
 • Bloques de imágenes entre los resultados
-• Mapas y negocios cercanos («Sitios»)
+• Mapas y negocios cercanos
 • «Debates y foros»
-• «También se buscó» (búsquedas relacionadas)
+• Búsquedas relacionadas
 
 MIS SITIOS BLOQUEADOS
-• Escribe un dominio (por ejemplo, pinterest.com) y sus resultados desaparecen, también los de sus subdominios.
+• Escribe el sitio que no quieres ver (por ejemplo, Pinterest) y sus resultados desaparecen, también los de sus subdominios.
 
 AVANZADO (apagado de inicio)
-• Modo «Solo Web»: abre tus búsquedas directamente en la vista «Web» de Google.
+• Modo «Solo Web»: abre tus búsquedas directamente en la vista «Web».
 • «Solo contenido anterior a la IA»: agrega un filtro de fecha que tú eliges.
 
 DETALLES QUE IMPORTAN
 • Los cambios se aplican al instante, sin recargar.
 • Un aviso pequeño te dice cuántos elementos se ocultaron y te deja verlos con un clic. Puedes apagarlo.
 • Interruptor para pausar todo.
-• Funciona con Google en español, inglés y portugués, y en los dominios de país (google.com.mx, google.es, google.com.ar, google.com.co, google.cl, google.com.pe, google.com.br y más).
+• Funciona con la búsqueda en español, inglés y portugués, en cualquier país.
 • Modo claro y oscuro, navegable con teclado.
 • Exporta e importa tu configuración en JSON.
 
@@ -55,7 +60,7 @@ No recopila, no envía y no vende ningún dato. No hace peticiones de red ni tie
 
 ¿Algo no se oculta? Repórtalo con el link «Reportar un problema» de las opciones.
 
-Es 100 % gratis: sin versión premium y sin funciones bloqueadas. Extensión independiente, sin relación con Google LLC. Google es una marca comercial de Google LLC.
+Es 100 % gratis: sin versión premium y sin funciones bloqueadas. Extensión independiente. Google es una marca comercial de Google LLC.
 
 ¿Te sirve? Si quieres, puedes invitarme un café ☕ https://donate.stripe.com/bJeeVfgHU7Npa1A59ocAo00 (totalmente opcional).
 ```
@@ -85,26 +90,26 @@ ADS AND SHOPPING
 • Sponsored results and ads
 • Product and price carousels
 
-OTHER GOOGLE SECTIONS
+OTHER SECTIONS OF THE PAGE
 • “People also ask”
 • Video and short-video carousels
 • Image blocks between results
-• Maps and nearby businesses (“Places”)
+• Maps and nearby businesses
 • “Discussions and forums”
-• “People also search for” (related searches)
+• Related searches
 
 MY BLOCKED SITES
-• Type a domain (for example, pinterest.com) and its results disappear, subdomains included.
+• Type a site you don’t want to see (for example, Pinterest) and its results disappear, subdomains included.
 
 ADVANCED (off by default)
-• “Web only” mode: opens your searches straight in Google’s “Web” view.
+• “Web only” mode: opens your searches straight in the “Web” view.
 • “Only pre-AI content”: adds a date filter you choose.
 
 THE DETAILS
 • Changes apply instantly, no reload needed.
 • A small notice tells you how many items were hidden and lets you see them in one click. You can turn it off.
 • A switch to pause everything.
-• Works with Google in English, Spanish and Portuguese, and on country domains.
+• Works with search in English, Spanish and Portuguese, in any country.
 • Light and dark mode, keyboard friendly.
 • Export and import your settings as JSON.
 
@@ -113,7 +118,7 @@ No data is collected, sent or sold. No network requests, no analytics. Your opti
 
 Something not hidden? Report it with the “Report a problem” link in the options.
 
-100% free: no premium version, no locked features. Independent extension, not affiliated with Google LLC. Google is a trademark of Google LLC.
+100% free: no premium version, no locked features. Independent extension. Google is a trademark of Google LLC.
 
 Find it useful? You can buy me a coffee ☕ https://donate.stripe.com/bJeeVfgHU7Npa1A59ocAo00 (totally optional).
 ```
@@ -137,14 +142,14 @@ Sente falta de quando pesquisar no Google era ver uma lista de links? Busca sem 
 Marque o que quer ocultar:
 
 INTELIGÊNCIA ARTIFICIAL
-• Resumos de IA (“Visão geral criada por IA” / “AI Overview”)
+• Resumos de IA (“AI Overview”)
 • A guia e o botão do “Modo IA”
 
 PUBLICIDADE E COMPRAS
 • Resultados patrocinados e anúncios
 • Grades e carrosséis de produtos com preços
 
-OUTRAS SEÇÕES DO GOOGLE
+OUTRAS SEÇÕES DA PÁGINA
 • “As pessoas também perguntam”
 • Carrosséis de vídeos e vídeos curtos
 • Blocos de imagens entre os resultados
@@ -153,17 +158,17 @@ OUTRAS SEÇÕES DO GOOGLE
 • Pesquisas relacionadas
 
 MEUS SITES BLOQUEADOS
-• Digite um domínio (por exemplo, pinterest.com) e os resultados dele somem, inclusive dos subdomínios.
+• Digite o site que você não quer ver (por exemplo, Pinterest) e os resultados dele somem, inclusive dos subdomínios.
 
 AVANÇADO (desativado no início)
-• Modo “Somente Web”: abre suas buscas direto na visualização “Web” do Google.
+• Modo “Somente Web”: abre suas buscas direto na visualização “Web”.
 • “Só conteúdo anterior à IA”: adiciona um filtro de data que você escolhe.
 
 DETALHES QUE IMPORTAM
 • As mudanças valem na hora, sem recarregar.
 • Um aviso pequeno mostra quantos itens foram ocultados e deixa você vê-los com um clique. Dá para desativar.
 • Um botão para pausar tudo.
-• Funciona com o Google em português, espanhol e inglês, e nos domínios de cada país (google.com.br, google.pt e outros).
+• Funciona com a pesquisa em português, espanhol e inglês, em qualquer país.
 • Modo claro e escuro, navegável pelo teclado.
 • Exporte e importe sua configuração em JSON.
 
@@ -172,7 +177,7 @@ Não coleta, não envia e não vende nenhum dado. Não faz requisições de rede
 
 Algo não foi ocultado? Relate pelo link “Relatar um problema” nas opções.
 
-100% grátis: sem versão premium e sem funções bloqueadas. Extensão independente, sem relação com a Google LLC. Google é uma marca comercial da Google LLC.
+100% grátis: sem versão premium e sem funções bloqueadas. Extensão independente. Google é uma marca comercial da Google LLC.
 
 Foi útil? Se quiser, você pode me pagar um café ☕ https://donate.stripe.com/bJeeVfgHU7Npa1A59ocAo00 (totalmente opcional).
 ```
