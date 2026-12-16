@@ -211,7 +211,7 @@
     "message": "Activar el modo investigación"
   },
   "optResearchDesc": {
-    "message": "Solo verás resultados de las fuentes de abajo, incluidas las que agregues tú."
+    "message": "Solo verás resultados de las fuentes de abajo, incluidas las que agregues tú. Además se ocultan todos los recuadros de Google (resúmenes de IA, anuncios, compras, preguntas, videos, imágenes, mapas, foros y búsquedas relacionadas), aunque arriba estén desmarcados."
   },
   "researchWarning": {
     "message": "Ojo: este modo no cambia lo que Google encuentra, solo esconde lo que no viene de estas fuentes. Por eso, en algunas búsquedas quedarán pocos resultados o ninguno. Si pasa, ve a la página 2 de Google o pulsa «Mostrar» en el aviso de abajo a la izquierda para ver todo."
@@ -220,7 +220,7 @@
     "message": "Modo investigación"
   },
   "popupResearchDesc": {
-    "message": "Solo fuentes confiables: ciencia, enciclopedias, universidades y más."
+    "message": "Solo fuentes confiables (ciencia, enciclopedias, universidades…) y sin recuadros de Google."
   },
   "researchOfficialTitle": {
     "message": "Fuentes oficiales"

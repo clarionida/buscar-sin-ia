@@ -211,7 +211,7 @@
     "message": "Ativar o modo pesquisa"
   },
   "optResearchDesc": {
-    "message": "Você só verá resultados das fontes abaixo, inclusive as que você adicionar."
+    "message": "Você só verá resultados das fontes abaixo, inclusive as que você adicionar. Além disso, todos os quadros do Google são ocultados (resumos de IA, anúncios, compras, perguntas, vídeos, imagens, mapas, fóruns e pesquisas relacionadas), mesmo que estejam desmarcados acima."
   },
   "researchWarning": {
     "message": "Atenção: este modo não muda o que o Google encontra, só esconde o que não vem destas fontes. Por isso, algumas pesquisas vão mostrar poucos resultados ou nenhum. Se acontecer, vá para a página 2 do Google ou clique em “Mostrar” no aviso do canto inferior esquerdo para ver tudo."
@@ -220,7 +220,7 @@
     "message": "Modo pesquisa"
   },
   "popupResearchDesc": {
-    "message": "Só fontes confiáveis: ciência, enciclopédias, universidades e mais."
+    "message": "Só fontes confiáveis (ciência, enciclopédias, universidades…) e sem quadros do Google."
   },
   "researchOfficialTitle": {
     "message": "Fontes oficiais"

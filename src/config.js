@@ -93,6 +93,15 @@
     'peopleAlsoAsk', 'videos', 'images', 'places', 'forums', 'relatedSearches', 'blockedSites', 'research'
   ]);
 
+  /**
+   * Con el modo investigación activo se ocultan siempre estos tipos, aunque la
+   * persona los tenga desmarcados en sus opciones (sus opciones no se tocan).
+   */
+  const RESEARCH_HIDES = Object.freeze([
+    'aiOverview', 'aiMode', 'ads', 'shopping', 'peopleAlsoAsk',
+    'videos', 'images', 'places', 'forums', 'relatedSearches'
+  ]);
+
   /** Qué opción activa cada tipo. "blockedSites" se activa si la lista no está vacía. */
   const TYPE_SETTING = Object.freeze({
     aiOverview: 'hideAiOverview',
@@ -386,6 +395,7 @@
     MIN_BEFORE_DATE,
     DEFAULT_SETTINGS,
     BLOCK_TYPES,
+    RESEARCH_HIDES,
     TYPE_SETTING,
     DETECTION
   });

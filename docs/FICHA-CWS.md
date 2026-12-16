@@ -46,6 +46,7 @@ MIS SITIOS BLOQUEADOS
 MODO INVESTIGACIÓN (apagado de inicio)
 • Muestra solo resultados de fuentes confiables de todas las áreas del conocimiento: enciclopedias, revistas científicas y repositorios académicos, medicina y salud, psicología, biología y ciencias de la Tierra, ciencias sociales, historia y arqueología, filosofía, literatura, arte, música y cine, bibliotecas, universidades, diccionarios y prensa de calidad.
 • Pensado para estudiantes, docentes e investigadores de cualquier carrera. Más de 480 fuentes en español, inglés y portugués.
+• Al activarlo también desaparecen todos los recuadros de la página: carruseles, preguntas, mapas, foros y búsquedas relacionadas.
 • Incluye un grupo, señalado como tal, con el sitio y la newsletter de la autora de la extensión. Puedes desactivarlo.
 • Busca en la lista, desactiva las fuentes que no te sirvan, agrega las tuyas o sugiere nuevas.
 
@@ -110,6 +111,7 @@ MY BLOCKED SITES
 RESEARCH MODE (off by default)
 • Shows only results from trusted sources in every field: encyclopedias, scientific journals and academic repositories, medicine and health, psychology, biology and Earth sciences, social sciences, history and archaeology, philosophy, literature, art, music and film, libraries, universities, dictionaries and quality press.
 • Made for students, teachers and researchers in any field. Over 480 sources in English, Spanish and Portuguese.
+• Turning it on also removes every box on the page: carousels, questions, maps, forums and related searches.
 • Includes a clearly labeled group with the extension author’s website and newsletter. You can turn it off.
 • Search the list, turn off the sources you don’t need, add your own or suggest new ones.
 
@@ -175,6 +177,7 @@ MEUS SITES BLOQUEADOS
 MODO PESQUISA (desativado no início)
 • Mostra só resultados de fontes confiáveis de todas as áreas do conhecimento: enciclopédias, revistas científicas e repositórios acadêmicos, medicina e saúde, psicologia, biologia e ciências da Terra, ciências sociais, história e arqueologia, filosofia, literatura, arte, música e cinema, bibliotecas, universidades, dicionários e imprensa de qualidade.
 • Pensado para estudantes, professores e pesquisadores de qualquer área. Mais de 480 fontes em português, espanhol e inglês.
+• Ao ativá-lo, também somem todos os quadros da página: carrosséis, perguntas, mapas, fóruns e pesquisas relacionadas.
 • Inclui um grupo, identificado como tal, com o site e a newsletter da autora da extensão. Dá para desativar.
 • Busque na lista, desative as fontes que não servem, adicione as suas ou sugira novas.
 
@@ -239,6 +242,7 @@ OS MEUS SITES BLOQUEADOS
 MODO INVESTIGAÇÃO (desativado de início)
 • Mostra só resultados de fontes fiáveis de todas as áreas do conhecimento: enciclopédias, revistas científicas e repositórios académicos, medicina e saúde, psicologia, biologia e ciências da Terra, ciências sociais, história e arqueologia, filosofia, literatura, arte, música e cinema, bibliotecas, universidades, dicionários e imprensa de qualidade.
 • Pensado para estudantes, professores e investigadores de qualquer área. Mais de 480 fontes em português, espanhol e inglês.
+• Ao ativá-lo, desaparecem também todos os quadros da página: carrosséis, perguntas, mapas, fóruns e pesquisas relacionadas.
 • Inclui um grupo, identificado como tal, com o site e a newsletter da autora da extensão. Pode desativá-lo.
 • Pesquise na lista, desative as fontes que não lhe servem, adicione as suas ou sugira novas.
 

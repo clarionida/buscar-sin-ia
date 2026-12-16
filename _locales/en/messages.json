@@ -211,7 +211,7 @@
     "message": "Turn on research mode"
   },
   "optResearchDesc": {
-    "message": "You’ll only see results from the sources below, including the ones you add."
+    "message": "You’ll only see results from the sources below, including the ones you add. All Google boxes are hidden too (AI Overviews, ads, shopping, questions, videos, images, maps, forums and related searches), even if they’re unticked above."
   },
   "researchWarning": {
     "message": "Note: this mode doesn’t change what Google finds, it only hides what doesn’t come from these sources. So some searches will show few results or none. If that happens, go to page 2 of Google or click “Show” in the notice at the bottom left to see everything."
@@ -220,7 +220,7 @@
     "message": "Research mode"
   },
   "popupResearchDesc": {
-    "message": "Trusted sources only: science, encyclopedias, universities and more."
+    "message": "Trusted sources only (science, encyclopedias, universities…) and no Google boxes."
   },
   "researchOfficialTitle": {
     "message": "Official sources"

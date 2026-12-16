@@ -91,6 +91,7 @@
     settings: Object.assign({}, CFG.DEFAULT_SETTINGS),
     blockedSites: [],
     sources: null,              // índice de fuentes del modo investigación
+    hostsKnown: false,          // en esta página se pudo leer el sitio de algún resultado
     types: new Set(),
     revealed: false,
     noticeClosed: false,
@@ -235,12 +236,29 @@
    *   "research"     → el modo investigación está activo y no es de sus fuentes.
    */
   function classifyResult(link) {
-    // Si no se sabe de qué sitio es, se deja visible: mejor mostrar de más que esconder algo bueno.
     const host = resultHost(link).replace(/^www\./, '');
-    if (!host || isGoogleHost(host)) return null;
-    if (state.types.has('blockedSites') && U.hostMatches(host, state.blockedSites)) return 'blockedSites';
-    if (state.types.has('research') && state.sources && !U.isSourceAllowed(host, state.sources)) return 'research';
+    if (host && !isGoogleHost(host)) {
+      if (state.types.has('blockedSites') && U.hostMatches(host, state.blockedSites)) return 'blockedSites';
+      if (state.types.has('research') && state.sources && !U.isSourceAllowed(host, state.sources)) return 'research';
+      return null;
+    }
+    // No se sabe de qué sitio es (enlace cifrado sin dirección visible, típico de foros
+    // y redes). El modo investigación solo deja pasar fuentes conocidas, así que lo oculta;
+    // pero solo si en esta página sí se pudo leer el sitio de otros resultados. Si no se
+    // puede leer ninguno (Google cambió su formato), no se oculta nada.
+    if (state.types.has('research') && state.hostsKnown) return 'research';
     return null;
+  }
+
+  /** ¿Se puede leer el sitio de al menos un resultado de la página? */
+  function refreshHostsKnown() {
+    if (state.hostsKnown) return;
+    for (const h3 of document.querySelectorAll(D.organicTitle)) {
+      const a = h3.closest('a[href]');
+      if (!a || h3.closest(SEL.organicExclude) || !inArea(a, 'main')) continue;
+      const host = resultHost(a);
+      if (host && !isGoogleHost(host)) { state.hostsKnown = true; return; }
+    }
   }
 
   /** Contenedor de un resultado normal (sitios bloqueados y modo investigación). */
@@ -472,6 +490,12 @@
   function scanResults(rootNode) {
     if (rootNode.nodeType !== 1) return;
     if (!state.types.has('blockedSites') && !state.types.has('research')) return;
+    if (state.types.has('research')) {
+      const knewBefore = state.hostsKnown;
+      refreshHostsKnown();
+      // Recién se supo leer sitios: revisar toda la página (incluidos los que ya pasaron).
+      if (!knewBefore && state.hostsKnown) rootNode = html;
+    }
     const titles = qsaWithSelf(rootNode, D.organicTitle);
     // El nodo nuevo puede ser un h3 suelto dentro de un link ya existente.
     if (rootNode.matches('h3') && rootNode.closest('a[href]')) titles.push(rootNode);

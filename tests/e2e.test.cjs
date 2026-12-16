@@ -22,7 +22,7 @@ const SHOTS = process.env.SHOTS_DIR;
   await context.route(/^https:\/\/www\.google\.[a-z.]+\/.*/, (route) => {
     const url = route.request().url();
     requested.push(url);
-    const file = url.includes('google.co.uk') ? 'serp-en.html' : url.includes('google.com.ar') ? 'serp-es-2026.html' : 'serp-es.html';
+    const file = url.includes('google.co.uk') ? 'serp-en.html' : url.includes('google.com.ar') ? 'serp-es-2026.html' : url.includes('google.cl') ? 'serp-sin-direcciones.html' : 'serp-es.html';
     route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: FIX(file) });
   });
 
@@ -212,8 +212,13 @@ const SHOTS = process.env.SHOTS_DIR;
   assert.strictEqual(await vis(ar, 'n-org2'), true, 'investigación: National Geographic (fuente oficial) visible');
   assert.strictEqual(await vis(ar, 'n-org3'), false, 'investigación: Walmart (fuera de las fuentes) oculto');
   assert.strictEqual(await ar.evaluate(() => document.getElementById('n-org3').getAttribute('data-ari-hidden')), 'research');
-  assert.strictEqual(await vis(ar, 'n-paa'), true, 'investigación: no toca «Más preguntas»');
-  assert.strictEqual(await vis(ar, 'n-nocite'), true, 'investigación: enlace cifrado sin dirección visible → se deja visible');
+  // El modo investigación oculta también todos los recuadros, sin cambiar las opciones de la persona.
+  for (const id of ['n-paa', 'n-related', 'n-places', 'n-shop', 'n-chips', 'n-ai']) {
+    assert.strictEqual(await vis(ar, id), false, `investigación: oculta el recuadro #${id}`);
+  }
+  const kept = await sw.evaluate(async () => (await chrome.storage.sync.get('settings')).settings);
+  assert.strictEqual(kept.hidePeopleAlsoAsk, false, 'investigación: no cambia las opciones guardadas');
+  assert.strictEqual(await vis(ar, 'n-nocite'), false, 'investigación: sin dirección visible (y otros sí la tienen) → oculto');
   assert.strictEqual(await vis(ar, 'n-pin'), false, 'investigación: enlace cifrado de Pinterest (cite) oculto');
   // Fuente propia
   await setResearch({ researchCustom: ['walmart.com.mx'] });
@@ -237,7 +242,16 @@ const SHOTS = process.env.SHOTS_DIR;
   await setResearch({ settings: { researchMode: false }, researchDisabled: [] });
   await ar.waitForTimeout(300);
   assert.strictEqual(await vis(ar, 'n-org3'), true, 'investigación apagada: todo visible');
+  assert.strictEqual(await vis(ar, 'n-paa'), true, 'investigación apagada: «Más preguntas» vuelve según tus opciones');
+  assert.strictEqual(await vis(ar, 'n-nocite'), true, 'investigación apagada: resultado sin dirección visible');
   assert.strictEqual(await vis(ar, 'n-org1'), true, 'investigación apagada: Wikipedia visible');
+  // Protección: si no se puede leer el sitio de ningún resultado, no se oculta nada.
+  await setResearch({ settings: { researchMode: true } });
+  const blank = await context.newPage();
+  await blank.goto('https://www.google.cl/search?q=prueba');
+  await blank.waitForTimeout(400);
+  for (const id of ['s-1', 's-2', 's-3']) assert.strictEqual(await vis(blank, id), true, `investigación: sin direcciones legibles no oculta #${id}`);
+  await blank.close();
   // En la pestaña Shopping no se aplica
   await setResearch({ settings: { researchMode: true } });
   const shop2 = await context.newPage();

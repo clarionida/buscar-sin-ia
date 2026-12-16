@@ -84,7 +84,8 @@ Hazlas en Google real después de cargar la extensión sin empaquetar. Para cada
 - [ ] Busca «affect vs effect» y «mas ou más»: quedan diccionarios en inglés (Merriam-Webster, Cambridge…) y en portugués (Priberam, Ciberdúvidas…).
 - [ ] El aviso dice «Modo investigación · Se ocultaron N elementos». Si no queda ningún resultado de tus fuentes, dice «Ningún resultado de esta página es de tus fuentes».
 - [ ] «Mostrar» enseña los resultados ocultos con borde punteado.
-- [ ] «Más preguntas», videos, mapas, etc. siguen las demás opciones: el modo investigación solo filtra los resultados normales.
+- [ ] Con el modo activo desaparecen también todos los recuadros (resumen de IA, anuncios, «Más preguntas», videos, imágenes, mapas, foros, «También se buscó»), aunque esas opciones estén desmarcadas. Al apagarlo, vuelven según tus opciones.
+- [ ] Resultados de foros o redes que no muestran su dirección (por ejemplo, Reddit con «2 comentarios · hace 13 años») se ocultan.
 - [ ] En las pestañas Imágenes, Noticias y Shopping no se aplica.
 - [ ] En opciones, la lupa encuentra «rae.es», «wikipedia» y el nombre de un grupo («lengua»). Si algo no está, aparece «Sugerir…» y abre el formulario de GitHub con el sitio ya escrito.
 - [ ] Desmarcar `wikipedia.org` oculta también `es.wikipedia.org` (queda gris en la lista). «Activar todas las oficiales» lo revierte.

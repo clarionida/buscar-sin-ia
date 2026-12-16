@@ -40,6 +40,7 @@ Tú eliges qué quieres ocultar. Cada opción se activa o se desactiva con una c
 
 **Modo investigación** *(apagado desde el inicio)*
 - Muestra solo resultados de **fuentes confiables de todas las áreas**: enciclopedias, revistas científicas y repositorios académicos, medicina, ciencias naturales y sociales, historia, filosofía, literatura, arte, universidades, bibliotecas, diccionarios y prensa de calidad. Son más de 480 sitios en español, inglés y portugués, pensados para estudiantes e investigadores de cualquier carrera.
+- Al activarlo también se ocultan todos los recuadros de Google (resúmenes de IA, anuncios, compras, preguntas, videos, imágenes, mapas, foros y búsquedas relacionadas), sin cambiar tus otras opciones.
 - En las opciones puedes buscar una fuente con la lupa, desactivar las que no te sirvan, agregar las tuyas o sugerir una para la lista oficial.
 
 **Avanzado** *(apagado desde el inicio)*

@@ -191,6 +191,8 @@
       const key = CFG.TYPE_SETTING[type];
       if (key ? settings[key] === true : blockedSites.length > 0) set.add(type);
     }
+    // El modo investigación oculta también todos los recuadros de Google.
+    if (settings.researchMode === true) for (const type of CFG.RESEARCH_HIDES) set.add(type);
     return set;
   }
 
