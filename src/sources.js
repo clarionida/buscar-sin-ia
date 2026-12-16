@@ -7,7 +7,7 @@
 (function (root) {
   'use strict';
   root.ARI_SOURCES = Object.freeze({
-    "total": 483,
+    "total": 484,
     "groups": [
       {
         "name": {
@@ -724,6 +724,16 @@
           "propublica.org",
           "economist.com",
           "publico.pt"
+        ]
+      },
+      {
+        "name": {
+          "es": "De Clariónida (autora de la extensión)",
+          "en": "By Clariónida (the extension’s author)",
+          "pt": "De Clariónida (autora da extensão)"
+        },
+        "domains": [
+          "clarionida.com"
         ]
       }
     ]

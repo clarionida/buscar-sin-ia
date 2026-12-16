@@ -547,3 +547,7 @@ $boost,site=apnews.com
 $boost,site=propublica.org
 $boost,site=economist.com
 $boost,site=publico.pt
+
+! Fuentes propias de la autora de la extensión, en su propio grupo para que se vea de quién son.
+! ---- De Clariónida (autora de la extensión) | By Clariónida (the extension’s author) | De Clariónida (autora da extensão) ----
+$boost,site=clarionida.com
