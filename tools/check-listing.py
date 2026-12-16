@@ -7,11 +7,11 @@ import re, sys
 from pathlib import Path
 
 ficha = (Path(__file__).resolve().parent.parent / 'docs' / 'FICHA-CWS.md').read_text(encoding='utf-8')
-KEYWORDS = ['Google', 'IA', 'AI', 'anuncios', 'ads', 'anúncios', 'Chrome', 'extensión', 'extension', 'extensão']
+KEYWORDS = ['Google', 'IA', 'AI', 'anuncios', 'ads', 'anúncios', 'Chrome', 'extensión', 'extension', 'extensão', 'fuentes', 'sources', 'fontes']
 LIMIT = 4
 ok = True
-for label in ['Descripción larga', 'Long description', 'Descrição longa']:
-    m = re.search(r'\*\*' + label + r'\*\*\s*```\n(.*?)```', ficha, re.S)
+for label in ['Descripción larga', 'Long description', 'Descrição longa', 'Descrição longa (Portugal)']:
+    m = re.search(r'\*\*' + re.escape(label) + r'\*\*\s*```\n(.*?)```', ficha, re.S)
     if not m:
         print(f'⚠️  No encontré «{label}»'); ok = False; continue
     text = m.group(1)
