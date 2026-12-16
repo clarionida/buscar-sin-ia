@@ -214,7 +214,7 @@
     "message": "Só verá resultados das fontes abaixo, incluindo as que adicionar."
   },
   "researchWarning": {
-    "message": "O Google mostra cerca de 10 resultados por página e nem todos são destas fontes: às vezes verá poucos ou nenhum. Avance para a página seguinte ou carregue em “Mostrar” no aviso para ver tudo."
+    "message": "Atenção: este modo não muda o que o Google encontra, só esconde o que não vem destas fontes. Por isso, algumas pesquisas vão mostrar poucos resultados ou nenhum. Se acontecer, avance para a página 2 do Google ou carregue em “Mostrar” no aviso do canto inferior esquerdo para ver tudo."
   },
   "popupResearchName": {
     "message": "Modo investigação"

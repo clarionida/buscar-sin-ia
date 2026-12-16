@@ -214,7 +214,7 @@
     "message": "You’ll only see results from the sources below, including the ones you add."
   },
   "researchWarning": {
-    "message": "Google shows about 10 results per page and not all come from these sources: sometimes you’ll see few or none. Go to the next page or click “Show” in the notice to see everything."
+    "message": "Note: this mode doesn’t change what Google finds, it only hides what doesn’t come from these sources. So some searches will show few results or none. If that happens, go to page 2 of Google or click “Show” in the notice at the bottom left to see everything."
   },
   "popupResearchName": {
     "message": "Research mode"
