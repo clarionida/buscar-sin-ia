@@ -101,7 +101,10 @@
     statsPending: Object.create(null),
     statsTimer: 0,
     notice: null,
-    lastNotice: ''
+    lastNotice: '',
+    card: null,                 // recuadro del modo investigación (pocos resultados)
+    cardClosed: false,
+    lastCard: ''
   };
 
   // --------------------------------------------------------------- utilidades
@@ -553,13 +556,14 @@
       scanNode(node);
     }
     updateNotice();
+    updateResearchCard();
   }
 
   const observer = new MutationObserver((records) => {
     if (state.ready && (!state.settings.enabled || state.types.size === 0)) return;
     for (const record of records) {
       for (const node of record.addedNodes) {
-        if (node === state.notice) continue;
+        if (node === state.notice || node === state.card) continue;
         if (node.nodeType === 1) state.pending.add(node);
         else if (node.nodeType === 3 && node.parentElement) state.pending.add(node.parentElement);
       }
@@ -581,6 +585,7 @@
     if (!state.settings.enabled) setReveal(false);
     if (state.types.size) scanNode(html);
     updateNotice();
+    updateResearchCard();
   }
 
   async function loadAndApply() {
@@ -695,6 +700,7 @@
     toggle.addEventListener('click', () => {
       setReveal(!state.revealed);
       updateNotice(true);
+      updateResearchCard();
     });
     const close = document.createElement('button');
     close.type = 'button';
@@ -748,8 +754,207 @@
     toggle.setAttribute('aria-pressed', String(state.revealed));
   }
 
+  // ------------------------------------------- recuadro del modo investigación
+  // Con el modo investigación pueden quedar pocos resultados en una página: Google
+  // trae unos 10 por página y solo algunos son de tus fuentes. El recuadro lo explica,
+  // ofrece pasar a la página siguiente, buscar solo en las fuentes principales
+  // (otra búsqueda, con «site:») y abrir la búsqueda en Google Académico.
+  // Todo son enlaces normales: la extensión no hace ninguna petición de red.
+
+  // Grupo «(site:a OR site:b …)» que agrega el botón de fuentes principales.
+  const SITE_GROUP_RE = /\s*\(\s*site:[^\s()]+(?:\s+OR\s+site:[^\s()]+)+\s*\)\s*$/i;
+  const MAX_QUERY_WORDS = 32; // Google ignora las palabras que pasan de unas 32
+
+  const LANG_WORDS = {
+    es: ['el', 'la', 'los', 'las', 'del', 'por', 'para', 'qué', 'cómo', 'cuál', 'cuándo', 'dónde', 'quién', 'es', 'son', 'una', 'y',
+      'con', 'sin', 'porque', 'según', 'entre', 'hay', 'fue', 'su', 'sus', 'más', 'también', 'año', 'años'],
+    pt: ['o', 'os', 'do', 'da', 'dos', 'das', 'não', 'qual', 'quais', 'quando', 'onde', 'quem', 'é', 'são', 'uma', 'um', 'e', 'em',
+      'com', 'sem', 'porque', 'há', 'foi', 'seu', 'sua', 'mais', 'também', 'ano', 'anos', 'você', 'no', 'na', 'nos', 'nas'],
+    en: ['the', 'of', 'and', 'what', 'how', 'why', 'which', 'when', 'where', 'who', 'is', 'are', 'was', 'to', 'in', 'for', 'with',
+      'without', 'does', 'do', 'a', 'an', 'its', 'their', 'more', 'also', 'year', 'years', 'between', 'there']
+  };
+
+  /** Idioma probable de la búsqueda (es, en o pt); si no se sabe, el de la interfaz. */
+  function queryLang(q) {
+    const words = q.toLowerCase().split(/[^\p{L}]+/u).filter(Boolean);
+    const score = { es: 0, pt: 0, en: 0 };
+    for (const w of words) {
+      for (const lang of Object.keys(LANG_WORDS)) if (LANG_WORDS[lang].includes(w)) score[lang]++;
+      if (/ñ|¿|¡/.test(w)) score.es += 2;
+      if (/ção|ções|ões|ã|õ|lh|nh/.test(w)) score.pt += 2;
+    }
+    // Empate: el idioma en que se muestra Google y, si no, el del navegador.
+    let fallback = (html.lang || '').slice(0, 2).toLowerCase();
+    if (!(fallback in score)) {
+      try { fallback = (chrome.i18n.getUILanguage() || '').slice(0, 2).toLowerCase(); } catch (_) { /* sin chrome.i18n */ }
+    }
+    if (!(fallback in score)) fallback = 'es';
+    let best = fallback;
+    for (const lang of Object.keys(score)) if (score[lang] > score[best]) best = lang;
+    return best;
+  }
+
+  /** Fuentes principales para esta búsqueda, sin las que la persona desactivó. */
+  function mainSources(q) {
+    const list = CFG.MAIN_SOURCES[queryLang(q)] || CFG.MAIN_SOURCES.es;
+    const allowed = list.filter((d) => !state.sources || U.isSourceAllowed(d, state.sources));
+    const words = q.trim().split(/\s+/).filter(Boolean).length;
+    // Cada «site:x» cuenta como una palabra y cada «OR» también.
+    const room = Math.floor((MAX_QUERY_WORDS - words + 1) / 2);
+    return allowed.slice(0, Math.max(0, room));
+  }
+
+  function searchUrl(q) {
+    const url = new URL(location.href);
+    url.searchParams.set('q', q);
+    url.searchParams.delete('start');
+    url.hash = '';
+    return url.href;
+  }
+
+  /** Enlace a la página siguiente: el de Google si está, si no se arma con «start». */
+  function nextPage() {
+    const start = Math.max(0, parseInt(PARAMS.get('start') || '0', 10) || 0);
+    const page = Math.floor(start / 10) + 2;
+    const own = document.querySelector('a#pnnext[href]');
+    if (own) return { href: own.href, page };
+    const url = new URL(location.href);
+    url.searchParams.set('start', String(start + 10));
+    url.hash = '';
+    return { href: url.href, page };
+  }
+
+  const CARD_CSS = `
+    :host { all: initial; display: block; margin: 20px 0 28px; max-width: 652px; }
+    .card {
+      --bg: #fffaf4; --fg: #3b2a20; --muted: #6f5a4b; --line: #ead9c8; --accent: #a8461b; --accent-fg: #fff;
+      --soft: #f7ebde; --focus: #c4622d;
+      position: relative; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .card.dark {
+      --bg: #2a221d; --fg: #f4ebe3; --muted: #c2b2a5; --line: #4a3b31; --accent: #f2a774; --accent-fg: #2a1a10;
+      --soft: #3a2e26; --focus: #f2a774;
+    }
+    .tag { font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--accent); margin: 0 28px 4px 0; }
+    h2, h3 { margin: 0 28px 6px 0; font-size: 16px; line-height: 1.35; font-weight: 700; }
+    h3 { font-size: 15px; margin-right: 0; }
+    p { margin: 0 0 12px; }
+    .hint { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+    .part + .part { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 14px; }
+    a.btn {
+      display: inline-block; text-decoration: none; font-weight: 600; border-radius: 999px;
+      padding: 7px 16px; border: 1px solid var(--accent); color: var(--accent); background: transparent;
+    }
+    a.btn.primary { background: var(--accent); color: var(--accent-fg); }
+    a.btn:hover { background: var(--soft); color: var(--accent); }
+    a.btn.primary:hover { filter: brightness(1.08); background: var(--accent); color: var(--accent-fg); }
+    a.link { color: var(--accent); font-weight: 600; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .close {
+      position: absolute; top: 8px; right: 8px; font: inherit; font-size: 18px; line-height: 1; color: var(--muted);
+      background: transparent; border: 0; border-radius: 999px; padding: 4px 8px; cursor: pointer;
+    }
+    .close:hover { background: var(--soft); }
+    @media print { :host { display: none; } }
+  `;
+
+  function el(tag, props, text) {
+    const node = document.createElement(tag);
+    if (props) for (const k of Object.keys(props)) node.setAttribute(k, props[k]);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function buildCard(info) {
+    const host = el('div', { 'data-ari-card': '' });
+    const shadow = host.attachShadow({ mode: 'closed' });
+    const style = el('style', null, CARD_CSS);
+    const card = el('section', { class: 'card' + (pageIsDark() ? ' dark' : ''), 'aria-label': U.t('researchCardRegion') });
+    card.append(el('p', { class: 'tag' }, U.t('noticeResearch')));
+
+    const close = el('button', { type: 'button', class: 'close', 'aria-label': U.t('noticeClose'), title: U.t('noticeClose') }, '×');
+    close.addEventListener('click', () => {
+      state.cardClosed = true;
+      updateResearchCard();
+    });
+    card.append(close);
+
+    if (info.siteMode) {
+      const part = el('div', { class: 'part' });
+      part.append(el('h2', null, U.t('researchCardSiteActive')), el('p', null, U.t('researchCardSiteBody')),
+        el('a', { class: 'btn primary', href: searchUrl(info.base) }, U.t('researchCardBack')));
+      card.append(part);
+    } else {
+      const few = el('div', { class: 'part' });
+      const title = info.count === 0 ? U.t('researchCardNone')
+        : info.count === 1 ? U.t('researchCardOne') : U.t('researchCardFew', [String(info.count)]);
+      few.append(el('h2', null, title), el('p', null, U.t('researchCardMore')),
+        el('a', { class: 'btn primary', href: info.next.href }, U.t('researchCardNext', [String(info.next.page)])));
+      card.append(few);
+
+      if (info.main.length) {
+        const main = el('div', { class: 'part' });
+        const group = '(' + info.main.map((d) => 'site:' + d).join(' OR ') + ')';
+        main.append(el('h3', null, U.t('researchCardMainTitle')),
+          el('p', null, U.t('researchCardMainBody', [String(info.main.length), info.main.join(', ')])),
+          el('a', { class: 'btn', href: searchUrl(info.base + ' ' + group) }, U.t('researchCardMainButton')));
+        card.append(main);
+      }
+    }
+
+    const scholar = el('div', { class: 'part' });
+    const url = new URL(CFG.SCHOLAR_URL);
+    url.searchParams.set('q', info.base);
+    scholar.append(el('a', { class: 'link', href: url.href, target: '_blank', rel: 'noopener noreferrer' },
+      U.t('researchCardScholar') + ' ↗'), el('p', { class: 'hint' }, U.t('researchCardScholarHint')));
+    card.append(scholar);
+
+    shadow.append(style, card);
+    return host;
+  }
+
+  function removeCard() {
+    if (state.card) state.card.remove();
+    state.card = null;
+    state.lastCard = '';
+  }
+
+  function updateResearchCard() {
+    const rso = document.getElementById('rso');
+    const q = (PARAMS.get('q') || '').trim();
+    const research = IS_SEARCH && !IS_VERTICAL && state.ready && state.settings.enabled && state.types.has('research');
+    // Antes de que termine de cargar, los resultados aún están llegando.
+    if (!research || state.revealed || state.cardClosed || !rso || !q || document.readyState === 'loading') {
+      removeCard();
+      return;
+    }
+    const siteMode = SITE_GROUP_RE.test(q);
+    const count = visibleResults();
+    const fewResults = count <= CFG.RESEARCH_CARD_MAX_RESULTS &&
+      document.querySelector('[' + ATTR + '="research"]') !== null;
+    if (!siteMode && !fewResults) {
+      removeCard();
+      return;
+    }
+    const base = q.replace(SITE_GROUP_RE, '').trim() || q;
+    const info = { siteMode, count, base, next: nextPage(), main: siteMode ? [] : mainSources(base) };
+    const signature = [siteMode, count, info.next.href, info.main.join(' '), pageIsDark()].join('|');
+    if (state.card && state.card.isConnected && signature === state.lastCard) return;
+    removeCard();
+    state.card = buildCard(info);
+    state.lastCard = signature;
+    // Recordatorio de búsqueda con «site:» arriba; aviso de pocos resultados al final.
+    if (siteMode) rso.before(state.card);
+    else rso.after(state.card);
+  }
+
   // El aviso necesita <body>; si aún no existe, se reintenta al terminar de cargar.
-  document.addEventListener('DOMContentLoaded', () => updateNotice(), { once: true });
+  document.addEventListener('DOMContentLoaded', () => {
+    updateNotice();
+    updateResearchCard();
+  }, { once: true });
 
   loadAndApply();
 })();

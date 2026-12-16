@@ -87,6 +87,11 @@ Hazlas en Google real después de cargar la extensión sin empaquetar. Para cada
 - [ ] Con el modo activo desaparecen también todos los recuadros (resumen de IA, anuncios, «Más preguntas», videos, imágenes, mapas, foros, «También se buscó»), aunque esas opciones estén desmarcadas. Al apagarlo, vuelven según tus opciones.
 - [ ] Resultados de foros o redes que no muestran su dirección (por ejemplo, Reddit con «2 comentarios · hace 13 años») se ocultan.
 - [ ] En las pestañas Imágenes, Noticias y Shopping no se aplica.
+- [ ] Si quedan 3 resultados o menos, al final de la página aparece un recuadro: «Solo N resultados de tus fuentes en esta página», la explicación de que hay más en las páginas siguientes y el botón «Ver página 2 →» (lleva a la página 2, donde el modo sigue activo).
+- [ ] En el mismo recuadro, «Buscar solo en mis fuentes principales» repite la búsqueda con `(site:wikipedia.org OR site:britannica.com …)` agregado. Las fuentes cambian según el idioma de lo que escribiste (prueba «fotosíntesis», «photosynthesis» y «fotossíntese»). Si desactivaste `wikipedia.org`, no aparece en la lista.
+- [ ] En esa búsqueda con «site:», arriba aparece «Estás buscando solo en tus fuentes principales» y «Volver a la búsqueda normal» quita el «site:».
+- [ ] «Buscar papers en Google Académico ↗» abre Google Académico en una pestaña nueva con la misma búsqueda.
+- [ ] La × cierra el recuadro en esa página; «Mostrar» en el aviso también lo quita. Con el modo apagado no aparece nunca.
 - [ ] En opciones, la lupa encuentra «rae.es», «wikipedia» y el nombre de un grupo («lengua»). Si algo no está, aparece «Sugerir…» y abre el formulario de GitHub con el sitio ya escrito.
 - [ ] Desmarcar `wikipedia.org` oculta también `es.wikipedia.org` (queda gris en la lista). «Activar todas las oficiales» lo revierte.
 - [ ] Agregar una fuente propia (por ejemplo, `walmart.com.mx`) hace que sus resultados se vean. Agregar una que ya es oficial avisa que ya está.

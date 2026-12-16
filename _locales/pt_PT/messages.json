@@ -308,6 +308,67 @@
   "researchSupportLink": {
     "message": "pode pagar-me um café ☕"
   },
+  "researchCardRegion": {
+    "message": "Pesquisa sem IA: modo investigação",
+    "description": "Etiqueta accesible del recuadro"
+  },
+  "researchCardNone": {
+    "message": "Nenhum resultado das suas fontes nesta página"
+  },
+  "researchCardOne": {
+    "message": "Só 1 resultado das suas fontes nesta página"
+  },
+  "researchCardFew": {
+    "message": "Só $COUNT$ resultados das suas fontes nesta página",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchCardMore": {
+    "message": "O Google distribui os resultados por páginas de cerca de 10, e quase sempre há mais das suas fontes nas páginas seguintes. Continue a avançar para os ver: em cada página, o modo investigação também lhe mostrará só as suas fontes."
+  },
+  "researchCardNext": {
+    "message": "Ver página $PAGE$ →",
+    "placeholders": {
+      "page": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchCardMainTitle": {
+    "message": "Prefere páginas cheias de fontes fiáveis?"
+  },
+  "researchCardMainBody": {
+    "message": "Esta é outra forma de pesquisar: repete a sua pesquisa pedindo ao Google que procure só dentro de $COUNT$ fontes gerais ($LIST$). Assim, cada página traz resultados só delas. É útil para temas amplos, embora deixe de fora as outras fontes da sua lista. Na caixa de pesquisa verá o seu texto com «site:» acrescentado; para voltar, use o botão «Voltar à pesquisa normal».",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "list": {
+        "content": "$2"
+      }
+    }
+  },
+  "researchCardMainButton": {
+    "message": "Pesquisar só nas minhas fontes principais"
+  },
+  "researchCardScholar": {
+    "message": "Pesquisar artigos no Google Académico"
+  },
+  "researchCardScholarHint": {
+    "message": "O Google Académico é outro motor de pesquisa do Google, só de artigos científicos, teses e livros académicos. Abre num novo separador."
+  },
+  "researchCardSiteActive": {
+    "message": "Está a pesquisar só nas suas fontes principais"
+  },
+  "researchCardSiteBody": {
+    "message": "Esta pesquisa pede ao Google resultados só das suas fontes principais. Para pesquisar em todas as suas fontes, volte à pesquisa normal."
+  },
+  "researchCardBack": {
+    "message": "Voltar à pesquisa normal"
+  },
   "typeResearch": {
     "message": "Fora das suas fontes"
   },

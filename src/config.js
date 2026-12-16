@@ -39,6 +39,28 @@
    */
   const SUGGEST_SOURCE_URL = 'https://github.com/clarionida/buscar-sin-ia/issues/new?template=fuente.yml';
 
+  /**
+   * «Buscar solo en mis fuentes principales» (recuadro del modo investigación):
+   * repite la búsqueda con «site:» limitada a estas fuentes generales, según el
+   * idioma en que se escribió. Google acepta unas 32 palabras por búsqueda, así que
+   * se usan como máximo 12 (menos si la búsqueda es larga). Si la persona desactivó
+   * alguna en sus opciones, se salta. Todas deben estar en la lista oficial.
+   */
+  const MAIN_SOURCES = Object.freeze({
+    es: ['wikipedia.org', 'britannica.com', 'scielo.org', 'redalyc.org', 'dialnet.unirioja.es', 'unam.mx',
+      'theconversation.com', 'agenciasinc.es', 'culturacientifica.com', 'paho.org', 'rae.es', 'nationalgeographic.com.es'],
+    en: ['wikipedia.org', 'britannica.com', 'nature.com', 'science.org', 'nih.gov', 'smithsonianmag.com',
+      'scientificamerican.com', 'quantamagazine.org', 'theconversation.com', 'plato.stanford.edu', 'who.int', 'nationalgeographic.com'],
+    pt: ['wikipedia.org', 'britannica.com', 'scielo.br', 'fiocruz.br', 'usp.br', 'bvsalud.org',
+      'revistapesquisa.fapesp.br', 'cienciahoje.org.br', 'infopedia.pt', 'priberam.org', 'theconversation.com', 'ibge.gov.br']
+  });
+
+  /** Google Académico: el recuadro ofrece abrir ahí la misma búsqueda (solo un enlace). */
+  const SCHOLAR_URL = 'https://scholar.google.com/scholar';
+
+  /** Con el modo investigación, el recuadro aparece si quedan esta cantidad de resultados o menos. */
+  const RESEARCH_CARD_MAX_RESULTS = 3;
+
   /** Máximo de fuentes propias y de fuentes oficiales desactivadas por persona. */
   const MAX_CUSTOM_SOURCES = 300;
 
@@ -386,6 +408,9 @@
     ISSUES_URL,
     SUGGEST_SOURCE_URL,
     MAX_CUSTOM_SOURCES,
+    MAIN_SOURCES,
+    SCHOLAR_URL,
+    RESEARCH_CARD_MAX_RESULTS,
     DONATION_PROMPT_THRESHOLD,
     REVIEW_URL,
     REVIEW_PROMPT_DAYS,

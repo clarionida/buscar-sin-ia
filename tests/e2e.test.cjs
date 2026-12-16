@@ -220,10 +220,41 @@ const SHOTS = process.env.SHOTS_DIR;
   assert.strictEqual(kept.hidePeopleAlsoAsk, false, 'investigación: no cambia las opciones guardadas');
   assert.strictEqual(await vis(ar, 'n-nocite'), false, 'investigación: sin dirección visible (y otros sí la tienen) → oculto');
   assert.strictEqual(await vis(ar, 'n-pin'), false, 'investigación: enlace cifrado de Pinterest (cite) oculto');
+  // Recuadro de pocos resultados (sombra cerrada: se lee por el árbol de accesibilidad)
+  const cardInfo = async (pg) => {
+    const cdp = await pg.context().newCDPSession(pg);
+    const { nodes } = await cdp.send('Accessibility.getFullAXTree');
+    await cdp.detach();
+    const name = (n) => (n.name && n.name.value) || '';
+    const url = (n) => { const p = (n.properties || []).find((x) => x.name === 'url'); return p ? p.value.value : ''; };
+    return {
+      headings: nodes.filter((n) => n.role && n.role.value === 'heading').map(name),
+      links: nodes.filter((n) => n.role && n.role.value === 'link').map((n) => ({ name: name(n), url: url(n) })),
+      host: await pg.evaluate(() => { const h = document.querySelector('[data-ari-card]'); return h ? (h.previousElementSibling && h.previousElementSibling.id === 'rso' ? 'after' : h.nextElementSibling && h.nextElementSibling.id === 'rso' ? 'before' : 'other') : null; })
+    };
+  };
+  let card = await cardInfo(ar);
+  assert.strictEqual(card.host, 'after', 'recuadro: aparece después de los resultados');
+  assert.ok(card.headings.some((h) => /\b2\b/.test(h)), 'recuadro: dice cuántos quedan: ' + card.headings);
+  assert.ok(card.links.some((l) => /[?&]start=10\b/.test(l.url) && /2/.test(l.name)), 'recuadro: botón a la página 2');
+  const mainLink = card.links.find((l) => decodeURIComponent(l.url.replace(/\+/g, ' ')).includes('fotosintesis (site:wikipedia.org OR site:britannica.com OR site:scielo.org'));
+  assert.ok(mainLink, 'recuadro: fuentes principales en español: ' + JSON.stringify(card.links));
+  assert.ok(!/[?&]start=/.test(mainLink.url), 'recuadro: la búsqueda con site: empieza en la página 1');
+  assert.ok(card.links.some((l) => l.url.startsWith('https://scholar.google.com/scholar?q=fotosintesis')), 'recuadro: enlace a Google Académico');
+  // Búsqueda con «site:» → recordatorio arriba y botón para volver
+  const siteTab = await context.newPage();
+  await siteTab.goto(mainLink.url);
+  await siteTab.waitForTimeout(400);
+  card = await cardInfo(siteTab);
+  assert.strictEqual(card.host, 'before', 'recuadro site: arriba de los resultados');
+  const back = card.links.find((l) => /[?&]q=fotosintesis(&|$)/.test(l.url));
+  assert.ok(back, 'recuadro site: botón para volver a la búsqueda normal: ' + JSON.stringify(card.links));
+  await siteTab.close();
   // Fuente propia
   await setResearch({ researchCustom: ['walmart.com.mx'] });
   await ar.waitForTimeout(300);
   assert.strictEqual(await vis(ar, 'n-org3'), true, 'investigación: fuente propia visible');
+  assert.strictEqual(await ar.evaluate(() => !!document.querySelector('[data-ari-card]')), true, 'recuadro: sigue con 3 resultados');
   // Desactivar una oficial (y sus subdominios)
   await setResearch({ researchCustom: [], researchDisabled: ['wikipedia.org'] });
   await ar.waitForTimeout(300);
@@ -242,6 +273,7 @@ const SHOTS = process.env.SHOTS_DIR;
   await setResearch({ settings: { researchMode: false }, researchDisabled: [] });
   await ar.waitForTimeout(300);
   assert.strictEqual(await vis(ar, 'n-org3'), true, 'investigación apagada: todo visible');
+  assert.strictEqual(await ar.evaluate(() => !!document.querySelector('[data-ari-card]')), false, 'recuadro: desaparece al apagar el modo');
   assert.strictEqual(await vis(ar, 'n-paa'), true, 'investigación apagada: «Más preguntas» vuelve según tus opciones');
   assert.strictEqual(await vis(ar, 'n-nocite'), true, 'investigación apagada: resultado sin dirección visible');
   assert.strictEqual(await vis(ar, 'n-org1'), true, 'investigación apagada: Wikipedia visible');

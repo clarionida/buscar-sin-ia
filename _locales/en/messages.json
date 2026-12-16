@@ -308,6 +308,67 @@
   "researchSupportLink": {
     "message": "you can buy me a coffee ☕"
   },
+  "researchCardRegion": {
+    "message": "Search Without AI: research mode",
+    "description": "Etiqueta accesible del recuadro"
+  },
+  "researchCardNone": {
+    "message": "No results from your sources on this page"
+  },
+  "researchCardOne": {
+    "message": "Only 1 result from your sources on this page"
+  },
+  "researchCardFew": {
+    "message": "Only $COUNT$ results from your sources on this page",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchCardMore": {
+    "message": "Google spreads its results across pages of about 10, and there are almost always more from your sources on the next pages. Keep going to see them: on every page, research mode will also show only your sources."
+  },
+  "researchCardNext": {
+    "message": "See page $PAGE$ →",
+    "placeholders": {
+      "page": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchCardMainTitle": {
+    "message": "Prefer pages full of trusted sources?"
+  },
+  "researchCardMainBody": {
+    "message": "This is a different way to search: it repeats your search asking Google to look only within $COUNT$ general sources ($LIST$). Every page then brings results only from them. It’s handy for broad topics, though it leaves out the other sources on your list. You’ll see your text with “site:” added in the search box; to go back, use the “Back to the normal search” button.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "list": {
+        "content": "$2"
+      }
+    }
+  },
+  "researchCardMainButton": {
+    "message": "Search only my main sources"
+  },
+  "researchCardScholar": {
+    "message": "Search papers on Google Scholar"
+  },
+  "researchCardScholarHint": {
+    "message": "Google Scholar is a separate Google search engine just for scientific articles, theses and academic books. It opens in a new tab."
+  },
+  "researchCardSiteActive": {
+    "message": "You’re searching only your main sources"
+  },
+  "researchCardSiteBody": {
+    "message": "This search asks Google for results only from your main sources. To search all your sources, go back to the normal search."
+  },
+  "researchCardBack": {
+    "message": "Back to the normal search"
+  },
   "typeResearch": {
     "message": "Outside your sources"
   },

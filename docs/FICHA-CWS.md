@@ -49,6 +49,7 @@ MODO INVESTIGACIÓN (apagado de inicio)
 • Al activarlo también desaparecen todos los recuadros de la página: carruseles, preguntas, mapas, foros y búsquedas relacionadas.
 • Incluye un grupo, señalado como tal, con el sitio y la newsletter de la autora de la extensión. Puedes desactivarlo.
 • Busca en la lista, desactiva las fuentes que no te sirvan, agrega las tuyas o sugiere nuevas.
+• Si en una página quedan pocos resultados, un recuadro te explica por qué y te lleva a la página siguiente, a una búsqueda solo en las principales o a papers en el buscador académico.
 
 AVANZADO (apagado de inicio)
 • Modo «Solo Web»: abre tus búsquedas directamente en la vista «Web».
@@ -114,6 +115,7 @@ RESEARCH MODE (off by default)
 • Turning it on also removes every box on the page: carousels, questions, maps, forums and related searches.
 • Includes a clearly labeled group with the extension author’s website and newsletter. You can turn it off.
 • Search the list, turn off the sources you don’t need, add your own or suggest new ones.
+• If only a few results are left on a page, a card explains why and takes you to the next page, to a search limited to the main ones or to papers in the scholarly search engine.
 
 ADVANCED (off by default)
 • “Web only” mode: opens your searches straight in the “Web” view.
@@ -180,6 +182,7 @@ MODO PESQUISA (desativado no início)
 • Ao ativá-lo, também somem todos os quadros da página: carrosséis, perguntas, mapas, fóruns e pesquisas relacionadas.
 • Inclui um grupo, identificado como tal, com o site e a newsletter da autora da extensão. Dá para desativar.
 • Busque na lista, desative as fontes que não servem, adicione as suas ou sugira novas.
+• Se sobrarem poucos resultados numa página, um quadro explica o porquê e leva você à próxima página, a uma busca só nas principais ou a artigos no buscador acadêmico.
 
 AVANÇADO (desativado no início)
 • Modo “Somente Web”: abre suas buscas direto na visualização “Web”.
@@ -245,6 +248,7 @@ MODO INVESTIGAÇÃO (desativado de início)
 • Ao ativá-lo, desaparecem também todos os quadros da página: carrosséis, perguntas, mapas, fóruns e pesquisas relacionadas.
 • Inclui um grupo, identificado como tal, com o site e a newsletter da autora da extensão. Pode desativá-lo.
 • Pesquise na lista, desative as fontes que não lhe servem, adicione as suas ou sugira novas.
+• Se ficarem poucos resultados numa página, um quadro explica porquê e leva-o à página seguinte, a uma pesquisa só nas principais ou a artigos no motor de pesquisa académico.
 
 AVANÇADO (desativado de início)
 • Modo «Só Web»: abre as suas pesquisas diretamente na vista «Web».
