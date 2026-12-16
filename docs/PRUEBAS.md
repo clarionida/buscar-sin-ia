@@ -152,6 +152,9 @@ Repite 1, 2 y 3 en: google.com.mx · google.es · google.com.ar · google.com.co
 - [ ] Al llegar a 200, aparece una vez en el popup. «No volver a mostrar» lo cierra para siempre, también tras reiniciar Chrome.
 - [ ] «Apoyar» abre el link y tampoco vuelve a aparecer el mensaje.
 - [ ] No hay nada de donaciones en la página de Google.
+- [ ] Reseña: no aparece antes de 30 días desde la instalación ni con menos de 50 elementos ocultados.
+- [ ] Después, aparece una vez en el popup. «Dejar una reseña» abre la página de reseñas de la tienda; esa opción y «No, gracias» lo cierran para siempre.
+- [ ] Nunca aparece en la misma apertura del popup que el mensaje de donación.
 
 ## Privacidad
 - [ ] En DevTools → Network, filtrando por la extensión, no hay peticiones de red.

@@ -462,6 +462,19 @@
   "donatePromptBody": {
     "message": "This extension is free and will stay free. If it’s helped you, you can support it with a coffee. Totally optional."
   },
+  "reviewPromptTitle": {
+    "message": "Is Search Without AI working for you?",
+    "description": "Mensaje único para pedir una reseña"
+  },
+  "reviewPromptBody": {
+    "message": "A review on the Chrome Web Store helps more people find it. It takes a minute and can be as short as you like."
+  },
+  "reviewPromptGo": {
+    "message": "Leave a review"
+  },
+  "reviewPromptDismiss": {
+    "message": "No, thanks"
+  },
   "donateSupport": {
     "message": "Support"
   },

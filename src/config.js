@@ -45,6 +45,16 @@
   /** El mensaje amable de donación aparece UNA sola vez al llegar a este total. */
   const DONATION_PROMPT_THRESHOLD = 200;
 
+  /**
+   * Mensaje para pedir una reseña: una sola vez, en el popup, a quien lleva al menos
+   * REVIEW_PROMPT_DAYS días con la extensión y REVIEW_PROMPT_MIN_HIDDEN elementos ocultados.
+   * Nunca se muestra al mismo tiempo que el mensaje de donación. Sin pedir 5 estrellas
+   * ni dar nada a cambio (política de la Chrome Web Store).
+   */
+  const REVIEW_URL = 'https://chromewebstore.google.com/detail/buscar-sin-ia-oculta-res%C3%BA/hmbaofnfomhejkchpkagegccghmdhjjc/reviews';
+  const REVIEW_PROMPT_DAYS = 30;
+  const REVIEW_PROMPT_MIN_HIDDEN = 50;
+
   /** Límite de la lista de sitios bloqueados (chrome.storage.sync admite 8 KB por elemento). */
   const MAX_BLOCKED_SITES = 300;
 
@@ -368,6 +378,9 @@
     SUGGEST_SOURCE_URL,
     MAX_CUSTOM_SOURCES,
     DONATION_PROMPT_THRESHOLD,
+    REVIEW_URL,
+    REVIEW_PROMPT_DAYS,
+    REVIEW_PROMPT_MIN_HIDDEN,
     MAX_BLOCKED_SITES,
     DEFAULT_BEFORE_DATE,
     MIN_BEFORE_DATE,

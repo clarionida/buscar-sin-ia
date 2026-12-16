@@ -53,6 +53,18 @@
       <span class="note" data-i18n="popupCounterLabel">Elementos ocultados en total</span>
     </section>
 
+    <section class="card donate-card" id="reviewPrompt" hidden aria-labelledby="reviewTitle">
+      <h2 id="reviewTitle" class="donate-title" data-i18n="reviewPromptTitle">¿Te está sirviendo Buscar sin IA?</h2>
+      <p data-i18n="reviewPromptBody"></p>
+      <div class="row">
+        <a class="btn primary" id="reviewGo" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="reviewPromptGo">Dejar una reseña</span>
+          <span class="visually-hidden" data-i18n="newTabHint"></span>
+        </a>
+        <button type="button" class="btn subtle" id="reviewDismiss" data-i18n="reviewPromptDismiss">No, gracias</button>
+      </div>
+    </section>
+
     <section class="card donate-card" id="donatePrompt" hidden aria-labelledby="donateTitle">
       <h2 id="donateTitle" class="donate-title"></h2>
       <p data-i18n="donatePromptBody"></p>

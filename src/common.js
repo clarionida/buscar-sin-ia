@@ -158,11 +158,12 @@
 
   /** Lee configuración, sitios bloqueados y estado del aviso de donación. */
   async function loadState() {
-    const data = await chrome.storage.sync.get(['settings', 'blockedSites', 'donationPromptDismissed', 'researchCustom', 'researchDisabled']);
+    const data = await chrome.storage.sync.get(['settings', 'blockedSites', 'donationPromptDismissed', 'reviewPromptDismissed', 'researchCustom', 'researchDisabled']);
     return {
       settings: sanitizeSettings(data.settings),
       blockedSites: sanitizeSites(data.blockedSites),
       donationPromptDismissed: data.donationPromptDismissed === true,
+      reviewPromptDismissed: data.reviewPromptDismissed === true,
       researchCustom: sanitizeSites(data.researchCustom, CFG.MAX_CUSTOM_SOURCES),
       researchDisabled: sanitizeSites(data.researchDisabled, officialSources().length || CFG.MAX_CUSTOM_SOURCES)
     };

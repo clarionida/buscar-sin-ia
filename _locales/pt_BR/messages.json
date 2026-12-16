@@ -462,6 +462,19 @@
   "donatePromptBody": {
     "message": "Esta extensão é grátis e vai continuar assim. Se ela te ajudou, você pode apoiar com um café. É totalmente opcional."
   },
+  "reviewPromptTitle": {
+    "message": "O Busca sem IA está sendo útil?",
+    "description": "Mensaje único para pedir una reseña"
+  },
+  "reviewPromptBody": {
+    "message": "Uma avaliação na Chrome Web Store ajuda mais pessoas a encontrá-la. Leva um minuto e pode ser tão curta quanto você quiser."
+  },
+  "reviewPromptGo": {
+    "message": "Deixar uma avaliação"
+  },
+  "reviewPromptDismiss": {
+    "message": "Não, obrigado"
+  },
   "donateSupport": {
     "message": "Apoiar"
   },

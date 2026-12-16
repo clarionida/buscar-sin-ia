@@ -52,8 +52,11 @@ async function ensureDefaults() {
   if (!Array.isArray(data.blockedSites)) patch.blockedSites = [];
   if (Object.keys(patch).length) await chrome.storage.sync.set(patch);
 
-  const { stats } = await chrome.storage.local.get('stats');
+  const { stats, installedAt } = await chrome.storage.local.get(['stats', 'installedAt']);
   if (!stats) await chrome.storage.local.set({ stats: U.emptyStats() });
+  // Fecha de instalación (o de la primera actualización que la registra): solo sirve
+  // para decidir cuándo mostrar, una vez, el mensaje de reseña. Nunca sale del navegador.
+  if (!Number.isSafeInteger(installedAt)) await chrome.storage.local.set({ installedAt: Date.now() });
 }
 
 async function addStats(counts) {
