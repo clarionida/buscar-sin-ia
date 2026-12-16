@@ -44,7 +44,7 @@ Tú eliges qué quieres ocultar. Cada opción se activa o se desactiva con una c
 - En las opciones puedes buscar una fuente con la lupa, desactivar las que no te sirvan, agregar las tuyas o sugerir una para la lista oficial.
 
 **Modo enfoque** *(apagado desde el inicio)*
-- Para leer los resultados con calma: letra más grande (normal, grande o muy grande), más espacio entre líneas y entre resultados, y sin columna derecha, imágenes, íconos, pie de página ni animaciones.
+- Para leer los resultados con calma: letra más grande (normal, grande o muy grande), un poco más de espacio entre resultados, y sin columna derecha, pie de página ni animaciones. Los íconos de cada sitio se quedan.
 - Opcional: **letra para dislexia** ([OpenDyslexic](https://opendyslexic.org), licencia SIL OFL 1.1). Va dentro de la extensión, en `fonts/`, y se activa o desactiva con una casilla.
 
 **Avanzado** *(apagado desde el inicio)*

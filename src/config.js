@@ -108,7 +108,7 @@
     beforeDate: DEFAULT_BEFORE_DATE,
     researchMode: false,        // Modo investigación: solo resultados de fuentes confiables (src/sources.js).
     focusMode: false,           // Modo enfoque: resultados más grandes y sin distracciones (solo estilo).
-    focusTextSize: 'normal',    // 'normal' | 'large' | 'xlarge' (ver FOCUS_TEXT_SIZES).
+    focusTextSize: 'large',     // 'normal' | 'large' | 'xlarge' (ver FOCUS_TEXT_SIZES). Grande de inicio: así se nota al activarlo.
     focusDyslexicFont: false    // Letra OpenDyslexic (fonts/, va dentro de la extensión).
   });
 

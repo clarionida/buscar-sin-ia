@@ -21,7 +21,7 @@ assert.ok(U.hostMatches('pinterest.com', ['pinterest.com']));
 assert.ok(!U.hostMatches('notpinterest.com', ['pinterest.com']));
 assert.ok(!U.hostMatches('pinterest.com.mx', ['pinterest.com']));
 assert.deepStrictEqual(U.sanitizeSites(['a.com', 'A.com', 'bad', 'b.org']), ['a.com', 'b.org']);
-assert.strictEqual(U.sanitizeSettings({ focusTextSize: 'gigante' }).focusTextSize, 'normal', 'tamaño de enfoque inválido → normal');
+assert.strictEqual(U.sanitizeSettings({ focusTextSize: 'gigante' }).focusTextSize, 'large', 'tamaño de enfoque inválido → el predeterminado (grande)');
 assert.strictEqual(U.sanitizeSettings({ focusTextSize: 'xlarge' }).focusTextSize, 'xlarge');
 assert.strictEqual(U.sanitizeSettings({}).focusMode, false, 'enfoque apagado de inicio');
 const s = U.sanitizeSettings({ hideAds: 'yes', webOnly: true, beforeDate: '2023-02-30', extra: 1 });

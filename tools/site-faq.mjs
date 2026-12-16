@@ -63,7 +63,7 @@ const FAQ = {
     ] },
     { title: 'Lectura y otras extensiones', items: [
       ['¿Hay un modo de lectura o con menos distracciones?',
-        `Sí, para los resultados de Google: el «Modo enfoque» de la extensión ${ES} agranda la letra (normal, grande o muy grande), da más espacio entre líneas y resultados, y quita la columna derecha, las imágenes, los íconos y las animaciones. No oculta ningún resultado. Viene desactivado.`],
+        `Sí, para los resultados de Google: el «Modo enfoque» de la extensión ${ES} agranda la letra (normal, grande o muy grande), deja un poco más de espacio entre resultados, y quita la columna derecha, el pie de página y las animaciones. No oculta ningún resultado. Viene desactivado.`],
       ['¿Tiene letra para dislexia?',
         `Sí. Dentro del «Modo enfoque», la extensión ${ES} incluye la letra OpenDyslexic, pensada para que las letras no se confundan ni se den vuelta. Viene dentro de la extensión, no se descarga nada, y la activas o desactivas con una casilla en las opciones.`],
       ['¿Y para leer un artículo sin distracciones en cualquier página?',
@@ -134,7 +134,7 @@ const FAQ = {
     ] },
     { title: 'Leitura e outras extensões', items: [
       ['Tem um modo de leitura ou com menos distrações?',
-        `Sim, para os resultados do Google: o «Modo foco» da extensão ${PT} aumenta a letra (normal, grande ou muito grande), dá mais espaço entre linhas e resultados, e tira a coluna da direita, as imagens, os ícones e as animações. Não oculta nenhum resultado. Vem desativado.`],
+        `Sim, para os resultados do Google: o «Modo foco» da extensão ${PT} aumenta a letra (normal, grande ou muito grande), deixa um pouco mais de espaço entre os resultados, e tira a coluna da direita, o rodapé e as animações. Não oculta nenhum resultado. Vem desativado.`],
       ['Tem letra para dislexia?',
         `Sim. Dentro do «Modo foco», a extensão ${PT} inclui a letra OpenDyslexic, pensada para que as letras não se confundam nem se invertam. Vem dentro da extensão, nada é baixado, e você ativa ou desativa com uma caixa nas opções.`],
       ['E para ler um artigo sem distrações em qualquer página?',
@@ -205,7 +205,7 @@ const FAQ = {
     ] },
     { title: 'Reading and other extensions', items: [
       ['Is there a reading mode or a less distracting view?',
-        `Yes, for Google results: the ${EN} extension’s “Focus mode” makes the text bigger (normal, large or extra large), adds space between lines and results, and removes the right-hand column, images, icons and animations. It doesn’t hide any result. It’s off by default.`],
+        `Yes, for Google results: the ${EN} extension’s “Focus mode” makes the text bigger (normal, large or extra large), adds a bit more space between results, and removes the right-hand column, the footer and animations. It doesn’t hide any result. It’s off by default.`],
       ['Does it have a dyslexia-friendly font?',
         `Yes. Inside “Focus mode”, the ${EN} extension includes the OpenDyslexic font, designed so letters are harder to mix up or flip. It ships inside the extension, nothing is downloaded, and you turn it on or off with a checkbox in the options.`],
       ['What about reading an article without distractions on any site?',

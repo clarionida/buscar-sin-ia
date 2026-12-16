@@ -52,7 +52,7 @@ MODO INVESTIGACIÓN (apagado de inicio)
 • Si en una página quedan pocos resultados, un recuadro te explica por qué y te lleva a la página siguiente, a una búsqueda solo en las principales o a papers en el buscador académico.
 
 MODO ENFOQUE (apagado de inicio)
-• Para leer con calma: letra más grande, más espacio y sin columna derecha, imágenes, íconos ni animaciones.
+• Para leer con calma: letra más grande, un poco más de espacio y sin columna derecha, pie de página ni animaciones.
 • Letra opcional para dislexia (OpenDyslexic), incluida en la extensión. La activas o desactivas cuando quieras.
 
 AVANZADO (apagado de inicio)
@@ -122,7 +122,7 @@ RESEARCH MODE (off by default)
 • If only a few results are left on a page, a card explains why and takes you to the next page, to a search limited to the main ones or to papers in the scholarly search engine.
 
 FOCUS MODE (off by default)
-• Read calmly: bigger text, more space and no right-hand column, images, icons or animations.
+• Read calmly: bigger text, a bit more space and no right-hand column, footer or animations.
 • Optional dyslexia-friendly font (OpenDyslexic), included in the extension. Turn it on or off whenever you like.
 
 ADVANCED (off by default)
@@ -193,7 +193,7 @@ MODO PESQUISA (desativado no início)
 • Se sobrarem poucos resultados numa página, um quadro explica o porquê e leva você à próxima página, a uma busca só nas principais ou a artigos no buscador acadêmico.
 
 MODO FOCO (desativado no início)
-• Para ler com calma: letra maior, mais espaço e sem coluna da direita, imagens, ícones nem animações.
+• Para ler com calma: letra maior, um pouco mais de espaço e sem coluna da direita, rodapé nem animações.
 • Letra opcional para dislexia (OpenDyslexic), incluída na extensão. Ative ou desative quando quiser.
 
 AVANÇADO (desativado no início)
@@ -263,7 +263,7 @@ MODO INVESTIGAÇÃO (desativado de início)
 • Se ficarem poucos resultados numa página, um quadro explica porquê e leva-o à página seguinte, a uma pesquisa só nas principais ou a artigos no motor de pesquisa académico.
 
 MODO FOCO (desativado de início)
-• Para ler com calma: letra maior, mais espaço e sem coluna da direita, imagens, ícones nem animações.
+• Para ler com calma: letra maior, um pouco mais de espaço e sem coluna da direita, rodapé nem animações.
 • Letra opcional para dislexia (OpenDyslexic), incluída na extensão. Ative ou desative quando quiser.
 
 AVANÇADO (desativado de início)

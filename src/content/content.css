@@ -53,21 +53,15 @@ html[data-ari-focus] #gb :is(a[href*="/about/products"], a[href*="labs.google"])
   display: none !important;
 }
 
-/* Imágenes, miniaturas e íconos dentro de los resultados. */
-html[data-ari-focus] [data-ari-result] :is(img, g-img, svg, video) {
-  display: none !important;
-}
-
-/* Más aire entre resultados y entre líneas. */
+/* Un poco más de aire entre resultados y entre las líneas del texto de cada uno.
+ * Solo se toca el texto descriptivo (data-sncf), no el título ni el nombre del
+ * sitio, porque esos bloques tienen alturas fijas y se desacomodan. Los íconos de
+ * cada sitio se dejan: ayudan a reconocer de dónde viene cada resultado. */
 html[data-ari-focus] [data-ari-result] {
-  margin-bottom: 34px !important;
+  margin-bottom: 14px !important;
 }
-html[data-ari-focus] [data-ari-result] :is(span, em, cite, a) {
-  line-height: 1.65 !important;
-}
-html[data-ari-focus] [data-ari-result] h3 {
-  line-height: 1.4 !important;
-  margin-bottom: 4px !important;
+html[data-ari-focus] [data-ari-result] [data-sncf] :is(span, em, b) {
+  line-height: 1.6 !important;
 }
 
 /* Tamaño de letra: se agranda toda la columna, así no se desacomoda nada. */

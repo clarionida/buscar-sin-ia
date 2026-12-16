@@ -516,11 +516,15 @@
     }
   }
 
-  /** Cuántos resultados normales siguen visibles en la columna central. */
+  /**
+   * Cuántos resultados normales se ven en la columna central. Solo cuenta los que
+   * ocupan lugar en la página: Google deja títulos guardados sin mostrar (por
+   * ejemplo, en bloques que se despliegan al volver de un resultado).
+   */
   function visibleResults() {
     let n = 0;
     for (const h3 of document.querySelectorAll(D.organicTitle)) {
-      if (!h3.closest(SEL.organicExclude) && inArea(h3, 'main')) n++;
+      if (!h3.closest(SEL.organicExclude) && inArea(h3, 'main') && h3.getClientRects().length > 0) n++;
     }
     return n;
   }

@@ -214,19 +214,19 @@
     "message": "You’ll only see results from the sources below, including the ones you add. All Google boxes are hidden too (AI Overviews, ads, shopping, questions, videos, images, maps, forums and related searches), even if they’re unticked above."
   },
   "researchWarning": {
-    "message": "Note: this mode doesn’t change what Google finds, it only hides what doesn’t come from these sources. So some searches will show few results or none. If that happens, go to page 2 of Google or click “Show” in the notice at the bottom left to see everything."
+    "message": "Note: this mode doesn’t change what Google finds, it only hides what doesn’t come from these sources, so sometimes only a few results will be left. When that happens, a card at the end of the page gives you ways to find more, and “Show” (bottom left) reveals everything."
   },
   "groupFocus": {
     "message": "Focus mode"
   },
   "focusIntro": {
-    "message": "To read results calmly: bigger text, more space and nothing distracting around them. It only changes how Google’s results page looks; it doesn’t hide any result."
+    "message": "To read results calmly: bigger text (or a dyslexia-friendly font), a bit more space and nothing distracting around them. It only changes how Google’s results page looks; it doesn’t hide any result."
   },
   "optFocusName": {
     "message": "Turn on focus mode"
   },
   "optFocusDesc": {
-    "message": "More space between lines and results. Removes the right-hand column, result images and icons, the footer, the apps and Labs buttons, and animations."
+    "message": "Makes text bigger and adds a bit more space between results. Removes the right-hand column, the footer, the apps and Labs buttons, and animations. Each site’s icon stays."
   },
   "focusSizeLabel": {
     "message": "Text size"
@@ -256,13 +256,13 @@
     "message": "Focus mode"
   },
   "popupFocusDesc": {
-    "message": "Bigger results, no distractions. Text size and dyslexia font in “More options”."
+    "message": "Bigger, easier-to-read text."
   },
   "popupResearchName": {
     "message": "Research mode"
   },
   "popupResearchDesc": {
-    "message": "Trusted sources only (science, encyclopedias, universities…) and no Google boxes."
+    "message": "Trusted sources only, no extra boxes."
   },
   "researchOfficialTitle": {
     "message": "Official sources"
@@ -540,6 +540,12 @@
   },
   "optionsSubtitle": {
     "message": "Choose what to hide from your Google searches. Changes apply instantly, even in open tabs."
+  },
+  "popupModesTitle": {
+    "message": "Modes"
+  },
+  "popupMoreOptionsDesc": {
+    "message": "Videos, forums, blocked sites, sources, text size and more"
   },
   "popupMoreOptions": {
     "message": "More options"

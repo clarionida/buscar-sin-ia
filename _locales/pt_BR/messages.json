@@ -214,19 +214,19 @@
     "message": "Você só verá resultados das fontes abaixo, inclusive as que você adicionar. Além disso, todos os quadros do Google são ocultados (resumos de IA, anúncios, compras, perguntas, vídeos, imagens, mapas, fóruns e pesquisas relacionadas), mesmo que estejam desmarcados acima."
   },
   "researchWarning": {
-    "message": "Atenção: este modo não muda o que o Google encontra, só esconde o que não vem destas fontes. Por isso, algumas pesquisas vão mostrar poucos resultados ou nenhum. Se acontecer, vá para a página 2 do Google ou clique em “Mostrar” no aviso do canto inferior esquerdo para ver tudo."
+    "message": "Atenção: este modo não muda o que o Google encontra, só esconde o que não vem destas fontes, então às vezes vão sobrar poucos resultados. Quando acontecer, um quadro no fim da página dará opções para encontrar mais, e “Mostrar” (embaixo à esquerda) exibe tudo."
   },
   "groupFocus": {
     "message": "Modo foco"
   },
   "focusIntro": {
-    "message": "Para ler os resultados com calma: letra maior, mais espaço e nada em volta que distraia. Só muda a aparência da página de resultados do Google; não oculta nenhum resultado."
+    "message": "Para ler os resultados com calma: letra maior (ou para dislexia), um pouco mais de espaço e nada em volta que distraia. Só muda a aparência da página de resultados do Google; não oculta nenhum resultado."
   },
   "optFocusName": {
     "message": "Ativar o modo foco"
   },
   "optFocusDesc": {
-    "message": "Mais espaço entre linhas e entre resultados. Tira a coluna da direita, as imagens e ícones dos resultados, o rodapé, os botões de apps e Labs, e as animações."
+    "message": "Aumenta a letra e deixa um pouco mais de espaço entre os resultados. Tira a coluna da direita, o rodapé, os botões de apps e Labs, e as animações. Os ícones de cada site ficam."
   },
   "focusSizeLabel": {
     "message": "Tamanho da letra"
@@ -256,13 +256,13 @@
     "message": "Modo foco"
   },
   "popupFocusDesc": {
-    "message": "Resultados maiores e sem distrações. Tamanho e letra para dislexia em “Mais opções”."
+    "message": "Letra maior e mais fácil de ler."
   },
   "popupResearchName": {
     "message": "Modo pesquisa"
   },
   "popupResearchDesc": {
-    "message": "Só fontes confiáveis (ciência, enciclopédias, universidades…) e sem quadros do Google."
+    "message": "Só fontes confiáveis, sem quadros."
   },
   "researchOfficialTitle": {
     "message": "Fontes oficiais"
@@ -540,6 +540,12 @@
   },
   "optionsSubtitle": {
     "message": "Escolha o que ocultar nas suas buscas no Google. As mudanças valem na hora, inclusive nas abas abertas."
+  },
+  "popupModesTitle": {
+    "message": "Modos"
+  },
+  "popupMoreOptionsDesc": {
+    "message": "Vídeos, fóruns, sites bloqueados, fontes, tamanho da letra e mais"
   },
   "popupMoreOptions": {
     "message": "Mais opções"

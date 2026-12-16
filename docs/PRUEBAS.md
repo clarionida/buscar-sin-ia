@@ -98,7 +98,7 @@ Hazlas en Google real después de cargar la extensión sin empaquetar. Para cada
 - [ ] Exportar e importar conserva tus fuentes propias y las desactivadas. «Restablecer valores predeterminados» las borra.
 
 ## 8b. Modo enfoque (desactivado)
-- [ ] Actívalo en el panel. Sin recargar: desaparecen la columna derecha (panel de información), el pie de página y los botones de apps y de Labs de arriba a la derecha; los resultados tienen más espacio entre sí y entre líneas, y sin imágenes ni íconos.
+- [ ] Actívalo en el panel. Sin recargar: la letra se ve «Grande» y desaparecen la columna derecha (panel de información), el pie de página y los botones de apps y de Labs de arriba a la derecha. Los resultados tienen un poco más de espacio entre sí, sin huecos raros alrededor del título, y conservan el ícono de cada sitio.
 - [ ] La caja de búsqueda, las pestañas y «Siguiente» siguen ahí. Ningún resultado se oculta y el contador no sube por esto.
 - [ ] En opciones, «Grande» y «Muy grande» agrandan toda la columna de resultados sin que se desacomode.
 - [ ] «Letra para dislexia» cambia los resultados (y el aviso y el recuadro del modo investigación) a OpenDyslexic; al desmarcarla vuelve la letra de Google sin salir del modo enfoque. Con el modo enfoque apagado, el tamaño y la letra aparecen desactivados.
