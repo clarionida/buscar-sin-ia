@@ -58,3 +58,27 @@ legend + * { clear: both; }
   .warning, .date-row, .pad-date { margin-left: 12px; }
 }
 .page-footer .report { font-size: 13px; margin-top: 6px; }
+
+/* Modo investigación */
+.group .sub { font-size: 14px; margin: 18px 12px 4px; }
+.source-search { position: relative; margin-top: 8px; }
+.source-search .lupa { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; pointer-events: none; }
+.source-search input {
+  width: 100%; font: inherit; padding: 8px 12px 8px 36px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--text);
+}
+.source-groups details { border: 1px solid var(--line); border-radius: 10px; margin: 6px 0; background: var(--bg); }
+.source-groups summary { cursor: pointer; padding: 8px 12px; font-weight: 600; display: flex; gap: 8px; justify-content: space-between; }
+.source-groups summary .n { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.source-list { list-style: none; margin: 0; padding: 4px 12px 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 2px 12px; }
+.source-list label { display: flex; align-items: center; gap: 8px; padding: 3px 0; font-size: 13.5px; cursor: pointer; overflow-wrap: anywhere; }
+.source-list input { accent-color: var(--accent); width: 16px; height: 16px; flex: none; }
+.source-list .grp { color: var(--muted); font-size: 12px; }
+.source-results { border: 1px solid var(--line); border-radius: 10px; background: var(--bg); margin-top: 6px; }
+.suggest { margin-top: 16px; }
+.source-results > p { margin: 10px 12px; }
+.date-hint { margin-top: 8px; }
+.date-hint .note { margin: 0 0 4px; }
+.date-hint .btn { font-size: 13px; padding: 4px 10px; }
+.date-hint .btn[aria-pressed="true"] { background: var(--accent-soft); }
+.date-hint .btn:disabled { opacity: .5; cursor: default; }

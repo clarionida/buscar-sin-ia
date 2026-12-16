@@ -20,7 +20,7 @@
  */
 'use strict';
 
-importScripts('config.js', 'common.js', 'dnr-rules.js');
+importScripts('config.js', 'sources.js', 'common.js', 'dnr-rules.js');
 
 const CFG = self.ARI_CONFIG;
 const U = self.ARI;

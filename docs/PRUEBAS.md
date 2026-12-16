@@ -79,6 +79,18 @@ Hazlas en Google real después de cargar la extensión sin empaquetar. Para cada
 - [ ] Con `&hl=en`, «People also search for» también desaparece.
 - [ ] Al desactivarla, reaparece sin recargar.
 
+## 8a. Modo investigación (desactivado)
+- [ ] Actívalo en el panel. Busca «se escribe aparte o a parte»: solo quedan resultados de la lista (RAE, Fundéu, WordReference…); los demás se ocultan.
+- [ ] Busca «affect vs effect» y «mas ou más»: quedan diccionarios en inglés (Merriam-Webster, Cambridge…) y en portugués (Priberam, Ciberdúvidas…).
+- [ ] El aviso dice «Modo investigación · Se ocultaron N elementos». Si no queda ningún resultado de tus fuentes, dice «Ningún resultado de esta página es de tus fuentes».
+- [ ] «Mostrar» enseña los resultados ocultos con borde punteado.
+- [ ] «Más preguntas», videos, mapas, etc. siguen las demás opciones: el modo investigación solo filtra los resultados normales.
+- [ ] En las pestañas Imágenes, Noticias y Shopping no se aplica.
+- [ ] En opciones, la lupa encuentra «rae.es», «wikipedia» y el nombre de un grupo («lengua»). Si algo no está, aparece «Sugerir…» y abre el formulario de GitHub con el sitio ya escrito.
+- [ ] Desmarcar `wikipedia.org` oculta también `es.wikipedia.org` (queda gris en la lista). «Activar todas las oficiales» lo revierte.
+- [ ] Agregar una fuente propia (por ejemplo, `walmart.com.mx`) hace que sus resultados se vean. Agregar una que ya es oficial avisa que ya está.
+- [ ] Exportar e importar conserva tus fuentes propias y las desactivadas. «Restablecer valores predeterminados» las borra.
+
 ## 8. Mis sitios bloqueados
 - [ ] Agrega `pinterest.com`: desaparecen los resultados de `www.pinterest.com`, `es.pinterest.com` y `ar.pinterest.com`.
 - [ ] `pinterest.com.mx` **no** se bloquea si no está en la lista.

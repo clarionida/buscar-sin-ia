@@ -120,6 +120,51 @@
         <p id="siteEmpty" class="note pad" data-i18n="sitesEmpty"></p>
       </section>
 
+      <!-- Modo investigación -->
+      <section class="group research" aria-labelledby="g-research" id="research">
+        <h2 id="g-research"><span aria-hidden="true">🔎 </span><span data-i18n="groupResearch">Modo investigación</span></h2>
+        <p class="desc pad" data-i18n="researchIntro"></p>
+        <label class="option">
+          <input type="checkbox" data-setting="researchMode" aria-describedby="d-research w-research">
+          <span class="name" data-i18n="optResearchName"></span>
+          <span class="desc" id="d-research" data-i18n="optResearchDesc"></span>
+        </label>
+        <p class="warning" id="w-research" data-i18n="researchWarning"></p>
+
+        <h3 class="sub" data-i18n="researchOfficialTitle">Fuentes oficiales</h3>
+        <p class="desc pad" data-i18n="researchOfficialDesc"></p>
+        <p id="sourceCount" class="note pad" aria-live="polite"></p>
+        <div class="source-search pad">
+          <label for="sourceSearch" class="visually-hidden" data-i18n="researchSearchLabel">Buscar una fuente</label>
+          <span class="lupa" aria-hidden="true">🔍</span>
+          <input id="sourceSearch" type="search" autocomplete="off" spellcheck="false"
+                 data-i18n-placeholder="researchSearchPlaceholder" aria-describedby="sourceSearchStatus">
+        </div>
+        <p id="sourceSearchStatus" class="status pad" role="status" aria-live="polite"></p>
+        <div id="sourceResults" class="source-results pad" hidden></div>
+        <div id="sourceGroups" class="source-groups pad"></div>
+        <div class="row pad">
+          <button type="button" class="btn" id="sourcesEnableAll" data-i18n="researchEnableAll">Activar todas las oficiales</button>
+        </div>
+
+        <h3 class="sub" data-i18n="researchCustomTitle">Tus fuentes</h3>
+        <p class="desc pad" data-i18n="researchCustomDesc"></p>
+        <form id="customForm" class="site-form" novalidate>
+          <label for="customInput" class="visually-hidden" data-i18n="researchCustomLabel">Fuente para agregar</label>
+          <input id="customInput" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+                 data-i18n-placeholder="researchCustomPlaceholder" aria-describedby="customStatus">
+          <button type="submit" class="btn primary" data-i18n="sitesAdd">Agregar</button>
+        </form>
+        <p id="customStatus" class="status pad" role="status" aria-live="polite"></p>
+        <ul id="customList" class="site-list"></ul>
+        <p id="customEmpty" class="note pad" data-i18n="researchCustomEmpty"></p>
+
+        <p class="pad suggest">
+          <a id="suggestSource" target="_blank" rel="noopener noreferrer" aria-describedby="suggestHint" data-i18n="researchSuggest">Sugerir una fuente para la lista oficial</a>
+        </p>
+        <p id="suggestHint" class="note pad" data-i18n="researchSuggestHint"></p>
+      </section>
+
       <!-- Avanzado -->
       <fieldset class="group advanced">
         <legend><h2 data-i18n="groupAdvanced">Avanzado</h2></legend>
@@ -139,6 +184,13 @@
         <div class="date-row">
           <label for="beforeDate" data-i18n="beforeDateLabel">Mostrar resultados anteriores al</label>
           <input type="date" id="beforeDate" aria-describedby="dateStatus">
+        </div>
+        <div class="date-hint pad-date">
+          <p class="note" id="dateHint" data-i18n="beforeDateHint"></p>
+          <div class="row">
+            <button type="button" class="btn subtle" data-date="2022-11-30" aria-describedby="dateHint" data-i18n="beforeDateUseChatGPT">30 nov 2022 (salida de ChatGPT)</button>
+            <button type="button" class="btn subtle" data-date="2020-01-01" aria-describedby="dateHint" data-i18n="beforeDateUseSafe">1 ene 2020 (lo más seguro)</button>
+          </div>
         </div>
         <p id="dateStatus" class="status error pad-date" role="status" aria-live="polite"></p>
         <p class="warning" id="w-date" data-i18n="beforeDateWarning"></p>
@@ -185,6 +237,7 @@
     </footer>
   </div>
   <script src="../src/config.js"></script>
+  <script src="../src/sources.js"></script>
   <script src="../src/common.js"></script>
   <script src="../ui/i18n-dom.js"></script>
   <script src="options.js"></script>

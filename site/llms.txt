@@ -13,5 +13,6 @@
 - [Instalar desde la Chrome Web Store](https://chromewebstore.google.com/detail/buscar-sin-ia-oculta-res%C3%BA/hmbaofnfomhejkchpkagegccghmdhjjc)
 - [Página en español](https://clarionida.com/buscar-sin-ia/)
 - [English page](https://clarionida.com/buscar-sin-ia/en/)
+- [Página em português](https://clarionida.com/buscar-sin-ia/pt/)
 - [Código y documentación (GitHub)](https://github.com/clarionida/buscar-sin-ia)
 - [Política de privacidad](https://github.com/clarionida/buscar-sin-ia/blob/main/PRIVACY.md)

@@ -4,7 +4,8 @@
  * Depende de src/config.js (globalThis.ARI_CONFIG).
  *
  * Almacenamiento:
- *   chrome.storage.sync  → "settings", "blockedSites", "donationPromptDismissed"
+ *   chrome.storage.sync  → "settings", "blockedSites", "donationPromptDismissed",
+ *                          "researchCustom" (fuentes propias), "researchDisabled" (oficiales desactivadas)
  *   chrome.storage.local → "stats" (contador local; nunca sale del navegador)
  */
 (function (root) {
@@ -71,8 +72,9 @@
   }
 
   /** Limpia una lista de dominios: normaliza, quita repetidos y aplica el límite. */
-  function sanitizeSites(list) {
+  function sanitizeSites(list, max) {
     if (!Array.isArray(list)) return [];
+    const limit = max || CFG.MAX_BLOCKED_SITES;
     const out = [];
     const seen = new Set();
     for (const item of list) {
@@ -80,10 +82,54 @@
       if (d && !seen.has(d)) {
         seen.add(d);
         out.push(d);
-        if (out.length >= CFG.MAX_BLOCKED_SITES) break;
+        if (out.length >= limit) break;
       }
     }
     return out;
+  }
+
+  // ------------------------------------------------------ modo investigación
+
+  /** Todos los dominios de la lista oficial (src/sources.js). */
+  function officialSources() {
+    const src = root.ARI_SOURCES;
+    if (!src) return [];
+    return src.groups.flatMap((g) => g.domains);
+  }
+
+  /**
+   * Índice de fuentes de una persona: oficiales, oficiales que desactivó y propias.
+   * Se consulta con isSourceAllowed(host, índice).
+   */
+  function sourceIndex(state) {
+    return {
+      official: new Set(officialSources()),
+      disabled: new Set(state.researchDisabled || []),
+      custom: new Set(state.researchCustom || [])
+    };
+  }
+
+  /**
+   * true si el resultado viene de una fuente permitida. Las propias siempre cuentan;
+   * una oficial deja de contar si la persona desactivó ese dominio o uno padre
+   * (desactivar wikipedia.org también desactiva es.wikipedia.org).
+   */
+  function isSourceAllowed(host, idx) {
+    if (hostInSet(host, idx.custom)) return true;
+    return hostInSet(host, idx.official) && !hostInSet(host, idx.disabled);
+  }
+
+  /** true si host o alguno de sus dominios padre está en el Set (es.wikipedia.org → wikipedia.org). */
+  function hostInSet(host, set) {
+    if (!host || !set || !set.size) return false;
+    let h = host.toLowerCase().replace(/\.$/, '').replace(/^www\./, '');
+    for (;;) {
+      if (set.has(h)) return true;
+      const dot = h.indexOf('.');
+      if (dot < 0) return false;
+      h = h.slice(dot + 1);
+      if (!h.includes('.')) return false; // no comparar contra el TLD solo
+    }
   }
 
   /** true si host es el dominio bloqueado o uno de sus subdominios. */
@@ -112,11 +158,13 @@
 
   /** Lee configuración, sitios bloqueados y estado del aviso de donación. */
   async function loadState() {
-    const data = await chrome.storage.sync.get(['settings', 'blockedSites', 'donationPromptDismissed']);
+    const data = await chrome.storage.sync.get(['settings', 'blockedSites', 'donationPromptDismissed', 'researchCustom', 'researchDisabled']);
     return {
       settings: sanitizeSettings(data.settings),
       blockedSites: sanitizeSites(data.blockedSites),
-      donationPromptDismissed: data.donationPromptDismissed === true
+      donationPromptDismissed: data.donationPromptDismissed === true,
+      researchCustom: sanitizeSites(data.researchCustom, CFG.MAX_CUSTOM_SOURCES),
+      researchDisabled: sanitizeSites(data.researchDisabled, officialSources().length || CFG.MAX_CUSTOM_SOURCES)
     };
   }
 
@@ -200,6 +248,10 @@
     loadState,
     updateSettings,
     saveBlockedSites,
+    officialSources,
+    sourceIndex,
+    isSourceAllowed,
+    hostInSet,
     enabledTypes,
     emptyStats,
     sanitizeStats,

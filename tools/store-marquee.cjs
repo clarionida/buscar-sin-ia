@@ -13,7 +13,8 @@ const lang = args.lang || 'es';
 const out = path.resolve(args.out || `store/marquesina-1400x560-${lang}.png`);
 const T = {
   es: { name: 'Buscar sin IA', tag: 'Google como antes: solo resultados con links.', list: ['Sin resúmenes de IA', 'Sin anuncios', 'Sin rastreo · Gratis'] },
-  en: { name: 'Search Without AI', tag: 'Google like it used to be: just results with links.', list: ['No AI Overviews', 'No ads', 'No tracking · Free'] }
+  en: { name: 'Search Without AI', tag: 'Google like it used to be: just results with links.', list: ['No AI Overviews', 'No ads', 'No tracking · Free'] },
+  pt: { name: 'Busca sem IA', tag: 'O Google como antes: só resultados com links.', list: ['Sem resumos de IA', 'Sem anúncios', 'Sem rastreio · Grátis'] }
 }[lang];
 const svg = fs.readFileSync(path.join(__dirname, '..', 'icons', 'icon.svg'), 'utf8');
 const shot = args.despues ? 'data:image/png;base64,' + fs.readFileSync(args.despues).toString('base64') : null;

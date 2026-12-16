@@ -40,6 +40,14 @@
       </label>
     </section>
 
+    <section class="card research" aria-label="Modo investigación" data-i18n-aria-label="popupResearchName">
+      <label class="option">
+        <input type="checkbox" data-setting="researchMode" aria-describedby="d-research">
+        <span class="name"><span aria-hidden="true">🔎 </span><span data-i18n="popupResearchName">Modo investigación</span></span>
+        <span class="desc" id="d-research" data-i18n="popupResearchDesc"></span>
+      </label>
+    </section>
+
     <section class="counter card" aria-live="polite">
       <span class="count" id="total">0</span>
       <span class="note" data-i18n="popupCounterLabel">Elementos ocultados en total</span>
@@ -69,6 +77,7 @@
     </footer>
   </main>
   <script src="../src/config.js"></script>
+  <script src="../src/sources.js"></script>
   <script src="../src/common.js"></script>
   <script src="../ui/i18n-dom.js"></script>
   <script src="popup.js"></script>

@@ -4,10 +4,18 @@
     <loc>https://clarionida.com/buscar-sin-ia/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://clarionida.com/buscar-sin-ia/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://clarionida.com/buscar-sin-ia/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://clarionida.com/buscar-sin-ia/pt/"/>
   </url>
   <url>
     <loc>https://clarionida.com/buscar-sin-ia/en/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://clarionida.com/buscar-sin-ia/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://clarionida.com/buscar-sin-ia/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://clarionida.com/buscar-sin-ia/pt/"/>
+  </url>
+  <url>
+    <loc>https://clarionida.com/buscar-sin-ia/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://clarionida.com/buscar-sin-ia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://clarionida.com/buscar-sin-ia/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://clarionida.com/buscar-sin-ia/pt/"/>
   </url>
 </urlset>

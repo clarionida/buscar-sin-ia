@@ -201,6 +201,115 @@
       }
     }
   },
+  "groupResearch": {
+    "message": "Modo investigación"
+  },
+  "researchIntro": {
+    "message": "Muestra solo resultados de fuentes confiables de todas las áreas del conocimiento: enciclopedias, revistas científicas, medicina y salud, ciencias naturales y sociales, historia, filosofía, literatura, arte, universidades, bibliotecas, diccionarios y prensa de calidad. Los demás resultados normales se ocultan."
+  },
+  "optResearchName": {
+    "message": "Activar el modo investigación"
+  },
+  "optResearchDesc": {
+    "message": "Solo verás resultados de las fuentes de abajo, incluidas las que agregues tú."
+  },
+  "researchWarning": {
+    "message": "Google muestra unos 10 resultados por página y no todos son de estas fuentes: a veces verás pocos o ninguno. Pasa a la página siguiente o pulsa «Mostrar» en el aviso para ver todo."
+  },
+  "popupResearchName": {
+    "message": "Modo investigación"
+  },
+  "popupResearchDesc": {
+    "message": "Solo fuentes confiables: ciencia, enciclopedias, universidades y más."
+  },
+  "researchOfficialTitle": {
+    "message": "Fuentes oficiales"
+  },
+  "researchOfficialDesc": {
+    "message": "Lista revisada por Clariónida. Se actualiza con cada versión de la extensión. Desmarca las que no quieras usar: solo cambia para ti."
+  },
+  "researchCount": {
+    "message": "$ACTIVE$ de $TOTAL$ fuentes oficiales activas",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "researchSearchLabel": {
+    "message": "Buscar una fuente"
+  },
+  "researchSearchPlaceholder": {
+    "message": "por ejemplo, wikipedia o nature.com"
+  },
+  "researchMatches": {
+    "message": "Coincidencias: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchNoMatch": {
+    "message": "«$QUERY$» no está en la lista oficial.",
+    "placeholders": {
+      "query": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchEnableAll": {
+    "message": "Activar todas las oficiales"
+  },
+  "researchCustomTitle": {
+    "message": "Tus fuentes"
+  },
+  "researchCustomDesc": {
+    "message": "Agrega sitios que tú consideras confiables. Solo cuentan para ti."
+  },
+  "researchCustomLabel": {
+    "message": "Fuente para agregar"
+  },
+  "researchCustomPlaceholder": {
+    "message": "por ejemplo, misitio.com"
+  },
+  "researchCustomEmpty": {
+    "message": "No hay fuentes propias todavía."
+  },
+  "researchAlreadyOfficial": {
+    "message": "$SITE$ ya está en la lista oficial.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchSuggest": {
+    "message": "Sugerir una fuente para la lista oficial"
+  },
+  "researchSuggestThis": {
+    "message": "Sugerir «$QUERY$»",
+    "placeholders": {
+      "query": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchSuggestHint": {
+    "message": "Se abre un formulario en GitHub, en una pestaña nueva (necesitas una cuenta gratuita). Clariónida revisa cada sugerencia."
+  },
+  "typeResearch": {
+    "message": "Fuera de tus fuentes"
+  },
+  "noticeResearch": {
+    "message": "Modo investigación"
+  },
+  "noticeResearchEmpty": {
+    "message": "Ningún resultado de esta página es de tus fuentes"
+  },
   "advancedIntro": {
     "message": "Estas opciones cambian la dirección de tus búsquedas. Están apagadas de inicio; actívalas solo si sabes lo que hacen."
   },
@@ -224,6 +333,15 @@
   },
   "beforeDateWarning": {
     "message": "Google estima la fecha de cada página a su manera: algunas páginas sin fecha clara pueden desaparecer y otras más nuevas pueden colarse. Si eliges otro rango en «Herramientas», se respeta el tuyo."
+  },
+  "beforeDateHint": {
+    "message": "¿Qué fecha poner? ChatGPT salió el 30 de noviembre de 2022 y desde entonces creció mucho el contenido hecho con IA. Para ir a lo más seguro, usa el 1 de enero de 2020, cuando casi no existía."
+  },
+  "beforeDateUseChatGPT": {
+    "message": "30 nov 2022 (salida de ChatGPT)"
+  },
+  "beforeDateUseSafe": {
+    "message": "1 ene 2020 (lo más seguro)"
   },
   "beforeDateInvalid": {
     "message": "Elige una fecha entre el 4 de septiembre de 1998 y hoy."

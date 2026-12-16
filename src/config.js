@@ -33,6 +33,15 @@
    */
   const ISSUES_URL = 'https://github.com/clarionida/buscar-sin-ia/issues/new?template=problema.yml';
 
+  /**
+   * Formulario para sugerir una fuente para la lista oficial del modo investigación.
+   * Usa la plantilla .github/ISSUE_TEMPLATE/fuente.yml. La lista la decide Clariónida.
+   */
+  const SUGGEST_SOURCE_URL = 'https://github.com/clarionida/buscar-sin-ia/issues/new?template=fuente.yml';
+
+  /** Máximo de fuentes propias y de fuentes oficiales desactivadas por persona. */
+  const MAX_CUSTOM_SOURCES = 300;
+
   /** El mensaje amable de donación aparece UNA sola vez al llegar a este total. */
   const DONATION_PROMPT_THRESHOLD = 200;
 
@@ -64,13 +73,14 @@
     showPageNotice: true,       // Aviso pequeño "Se ocultaron N elementos · Mostrar".
     webOnly: false,             // 9. Modo "Solo Web" (udm=14) con declarativeNetRequest.
     beforeDateEnabled: false,   // 10. Filtro "Solo contenido anterior a la IA".
-    beforeDate: DEFAULT_BEFORE_DATE
+    beforeDate: DEFAULT_BEFORE_DATE,
+    researchMode: false         // Modo investigación: solo resultados de fuentes confiables (src/sources.js).
   });
 
   /** Tipos de bloque que se cuentan y se pueden ocultar. */
   const BLOCK_TYPES = Object.freeze([
     'aiOverview', 'aiMode', 'ads', 'shopping',
-    'peopleAlsoAsk', 'videos', 'images', 'places', 'forums', 'relatedSearches', 'blockedSites'
+    'peopleAlsoAsk', 'videos', 'images', 'places', 'forums', 'relatedSearches', 'blockedSites', 'research'
   ]);
 
   /** Qué opción activa cada tipo. "blockedSites" se activa si la lista no está vacía. */
@@ -85,7 +95,8 @@
     relatedSearches: 'hideRelatedSearches',
     images: 'hideImages',
     places: 'hidePlaces',
-    blockedSites: null
+    blockedSites: null,
+    research: 'researchMode'
   });
 
   /**
@@ -354,6 +365,8 @@
   root.ARI_CONFIG = Object.freeze({
     DONATION_URL,
     ISSUES_URL,
+    SUGGEST_SOURCE_URL,
+    MAX_CUSTOM_SOURCES,
     DONATION_PROMPT_THRESHOLD,
     MAX_BLOCKED_SITES,
     DEFAULT_BEFORE_DATE,

@@ -1,0 +1,63 @@
+name: Sugerir una fuente / Suggest a source
+description: Propón un sitio confiable para la lista oficial del modo investigación. / Suggest a trustworthy site for the research mode list.
+title: "[Fuente] "
+labels: ["fuente"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ¡Gracias! Clariónida revisa cada sugerencia y decide si la agrega en una próxima versión.
+        Thanks! Every suggestion is reviewed before it's added in a future version.
+  - type: input
+    id: dominio
+    attributes:
+      label: Sitio / Site
+      description: El dominio, por ejemplo «rae.es». / The domain, for example “merriam-webster.com”.
+      placeholder: ejemplo.org
+    validations:
+      required: true
+  - type: dropdown
+    id: grupo
+    attributes:
+      label: Tema / Topic
+      options:
+        - Enciclopedias y obras de referencia
+        - Editoriales y revistas académicas
+        - Preprints y repositorios abiertos
+        - Índices y portales de revistas (Iberoamérica)
+        - Medicina y salud
+        - Psicología y neurociencia
+        - Biología, naturaleza y ciencias de la Tierra
+        - Veterinaria
+        - Divulgación científica en inglés
+        - Divulgación científica en español
+        - Ciencia, salud y datos en portugués
+        - Ciencias sociales, antropología y datos
+        - Arqueología e historia
+        - Filosofía, ideas y ensayo en inglés
+        - Literatura, poesía y traducción
+        - Ensayo, cultura y crítica en español
+        - Cultura en portugués
+        - Arte, museos y crítica de arte
+        - Música y cine
+        - Bibliotecas, archivos y libros abiertos
+        - Universidades y centros de investigación
+        - Lengua española: ortografía, gramática y léxico
+        - Lengua inglesa: ortografía, gramática y léxico
+        - Lengua portuguesa: ortografía, gramática y léxico
+        - Lingüística y diccionarios multilingües
+        - Prensa de calidad
+        - Otro / Other
+    validations:
+      required: true
+  - type: textarea
+    id: motivo
+    attributes:
+      label: ¿Por qué es confiable? / Why is it trustworthy?
+      description: Quién lo publica, si tiene revisión editorial o académica, para qué búsquedas te sirve. / Who publishes it, editorial or peer review, what searches it helps with.
+    validations:
+      required: true
+  - type: input
+    id: idioma
+    attributes:
+      label: Idioma de Chrome / Chrome language
