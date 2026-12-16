@@ -9,6 +9,7 @@
 - **Qué envía:** nada. La extensión no hace peticiones de red, no tiene analítica, no usa cookies propias ni carga código remoto.
 - **Búsquedas:** no se registran. Los modos avanzados («Solo Web» y «Antes de la IA») solo agregan un parámetro a la dirección de tu búsqueda en Google, dentro de tu navegador.
 - **Recuadro del modo investigación:** sus botones («Ver página siguiente», «Buscar solo en mis fuentes principales», «Buscar papers en Google Académico») son enlaces normales a Google y a Google Académico que solo se abren si haces clic.
+- **Modo enfoque:** solo cambia el aspecto de la página de resultados. La letra para dislexia (OpenDyslexic) va dentro de la extensión y no se descarga de ningún sitio.
 - **Donaciones:** el link de donación abre Stripe solo si haces clic. Lo que hagas ahí se rige por la política de Stripe.
 - **Reportar un problema:** el link «Reportar un problema» abre un formulario de GitHub solo si haces clic. Trae rellenadas la versión de la extensión, la de Chrome y el idioma. No se envía nada hasta que tú lo publiques, y lo que publiques ahí es público y se rige por la política de GitHub.
 - **Borrar tus datos:** desinstala la extensión, o usa «Restablecer valores predeterminados» y «Reiniciar contador» en sus opciones.

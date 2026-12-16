@@ -153,6 +153,9 @@
       out[key] = typeof v === typeof def ? v : def;
     }
     out.beforeDate = sanitizeBeforeDate(out.beforeDate);
+    if (!Object.prototype.hasOwnProperty.call(CFG.FOCUS_TEXT_SIZES, out.focusTextSize)) {
+      out.focusTextSize = CFG.DEFAULT_SETTINGS.focusTextSize;
+    }
     return out;
   }
 

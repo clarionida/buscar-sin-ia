@@ -39,6 +39,23 @@
       btn.disabled = !state.settings.beforeDateEnabled;
       btn.setAttribute('aria-pressed', String(state.settings.beforeDate === btn.dataset.date));
     }
+    // Modo enfoque: tamaño y letra solo se usan con el modo encendido.
+    const focusOn = state.settings.focusMode;
+    for (const radio of document.querySelectorAll('input[name="focusTextSize"]')) {
+      radio.checked = state.settings.focusTextSize === radio.value;
+      radio.disabled = !focusOn;
+    }
+    $('focusDyslexicFont').disabled = !focusOn;
+    $('focusNeedsOn').hidden = focusOn;
+  }
+
+  for (const radio of document.querySelectorAll('input[name="focusTextSize"]')) {
+    radio.addEventListener('change', async () => {
+      if (!radio.checked) return;
+      state.settings = await U.updateSettings({ focusTextSize: radio.value });
+      renderSettings();
+      flashSaved();
+    });
   }
 
   for (const input of document.querySelectorAll('input[data-setting]')) {

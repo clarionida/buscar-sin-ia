@@ -51,6 +51,10 @@ MODO INVESTIGACIÓN (apagado de inicio)
 • Busca en la lista, desactiva las fuentes que no te sirvan, agrega las tuyas o sugiere nuevas.
 • Si en una página quedan pocos resultados, un recuadro te explica por qué y te lleva a la página siguiente, a una búsqueda solo en las principales o a papers en el buscador académico.
 
+MODO ENFOQUE (apagado de inicio)
+• Para leer con calma: letra más grande, más espacio y sin columna derecha, imágenes, íconos ni animaciones.
+• Letra opcional para dislexia (OpenDyslexic), incluida en la extensión. La activas o desactivas cuando quieras.
+
 AVANZADO (apagado de inicio)
 • Modo «Solo Web»: abre tus búsquedas directamente en la vista «Web».
 • «Solo contenido anterior a la IA»: agrega un filtro de fecha que tú eliges.
@@ -116,6 +120,10 @@ RESEARCH MODE (off by default)
 • Includes a clearly labeled group with the extension author’s website and newsletter. You can turn it off.
 • Search the list, turn off the sources you don’t need, add your own or suggest new ones.
 • If only a few results are left on a page, a card explains why and takes you to the next page, to a search limited to the main ones or to papers in the scholarly search engine.
+
+FOCUS MODE (off by default)
+• Read calmly: bigger text, more space and no right-hand column, images, icons or animations.
+• Optional dyslexia-friendly font (OpenDyslexic), included in the extension. Turn it on or off whenever you like.
 
 ADVANCED (off by default)
 • “Web only” mode: opens your searches straight in the “Web” view.
@@ -184,6 +192,10 @@ MODO PESQUISA (desativado no início)
 • Busque na lista, desative as fontes que não servem, adicione as suas ou sugira novas.
 • Se sobrarem poucos resultados numa página, um quadro explica o porquê e leva você à próxima página, a uma busca só nas principais ou a artigos no buscador acadêmico.
 
+MODO FOCO (desativado no início)
+• Para ler com calma: letra maior, mais espaço e sem coluna da direita, imagens, ícones nem animações.
+• Letra opcional para dislexia (OpenDyslexic), incluída na extensão. Ative ou desative quando quiser.
+
 AVANÇADO (desativado no início)
 • Modo “Somente Web”: abre suas buscas direto na visualização “Web”.
 • “Só conteúdo anterior à IA”: adiciona um filtro de data que você escolhe.
@@ -249,6 +261,10 @@ MODO INVESTIGAÇÃO (desativado de início)
 • Inclui um grupo, identificado como tal, com o site e a newsletter da autora da extensão. Pode desativá-lo.
 • Pesquise na lista, desative as fontes que não lhe servem, adicione as suas ou sugira novas.
 • Se ficarem poucos resultados numa página, um quadro explica porquê e leva-o à página seguinte, a uma pesquisa só nas principais ou a artigos no motor de pesquisa académico.
+
+MODO FOCO (desativado de início)
+• Para ler com calma: letra maior, mais espaço e sem coluna da direita, imagens, ícones nem animações.
+• Letra opcional para dislexia (OpenDyslexic), incluída na extensão. Ative ou desative quando quiser.
 
 AVANÇADO (desativado de início)
 • Modo «Só Web»: abre as suas pesquisas diretamente na vista «Web».

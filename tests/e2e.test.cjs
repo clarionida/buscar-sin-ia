@@ -294,6 +294,49 @@ const SHOTS = process.env.SHOTS_DIR;
   await setResearch({ settings: { researchMode: false } });
   await ar.waitForTimeout(200);
 
+  // 7e) Modo enfoque
+  const setSettings = (patch) => sw.evaluate(async (p) => {
+    const { settings } = await chrome.storage.sync.get('settings');
+    await chrome.storage.sync.set({ settings: Object.assign({}, settings, p) });
+  }, patch);
+  const focus = await context.newPage();
+  await focus.goto('https://www.google.es/search?q=tacos');
+  await focus.waitForTimeout(300);
+  assert.strictEqual(await focus.evaluate(() => document.documentElement.hasAttribute('data-ari-focus')), false, 'enfoque: apagado de inicio');
+  assert.strictEqual(await vis(focus, 'rhs'), true, 'enfoque apagado: columna derecha visible');
+  await setSettings({ focusMode: true, focusTextSize: 'large', focusDyslexicFont: true });
+  await focus.waitForTimeout(400);
+  const f = await focus.evaluate(async () => {
+    await document.fonts.ready;
+    const h3 = document.querySelector('[data-ari-result] h3');
+    return {
+      attr: document.documentElement.getAttribute('data-ari-focus'),
+      dys: document.documentElement.hasAttribute('data-ari-dyslexic'),
+      results: document.querySelectorAll('[data-ari-result]').length,
+      nested: document.querySelectorAll('[data-ari-result] [data-ari-result]').length,
+      zoom: getComputedStyle(document.getElementById('center_col')).zoom,
+      font: h3 ? getComputedStyle(h3).fontFamily : '',
+      loaded: document.fonts.check('16px "ARI OpenDyslexic"') && [...document.fonts].some((x) => x.family.includes('OpenDyslexic') && x.status === 'loaded')
+    };
+  });
+  assert.strictEqual(f.attr, 'large', 'enfoque: tamaño grande');
+  assert.strictEqual(f.dys, true, 'enfoque: letra para dislexia');
+  assert.ok(f.results >= 2 && f.nested === 0, 'enfoque: resultados marcados uno por uno: ' + JSON.stringify(f));
+  assert.strictEqual(String(f.zoom), '1.15', 'enfoque: columna agrandada');
+  assert.ok(f.font.includes('ARI OpenDyslexic') && f.loaded, 'enfoque: OpenDyslexic cargada desde la extensión: ' + JSON.stringify(f));
+  assert.strictEqual(await vis(focus, 'rhs'), false, 'enfoque: sin columna derecha');
+  // La letra se puede apagar sin salir del modo enfoque
+  await setSettings({ focusDyslexicFont: false });
+  await focus.waitForTimeout(300);
+  assert.strictEqual(await focus.evaluate(() => document.documentElement.hasAttribute('data-ari-dyslexic')), false, 'enfoque: letra para dislexia apagada');
+  assert.ok(!(await focus.evaluate(() => getComputedStyle(document.querySelector('[data-ari-result] h3')).fontFamily)).includes('OpenDyslexic'), 'enfoque: vuelve la letra de Google');
+  // Apagar el modo
+  await setSettings({ focusMode: false, focusTextSize: 'normal' });
+  await focus.waitForTimeout(300);
+  assert.strictEqual(await focus.evaluate(() => document.querySelectorAll('[data-ari-result]').length), 0, 'enfoque apagado: sin marcas');
+  assert.strictEqual(await vis(focus, 'rhs'), true, 'enfoque apagado: vuelve la columna derecha');
+  await focus.close();
+
   // 8) Contador local
   await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
   await page.waitForTimeout(2500);

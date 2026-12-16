@@ -11,6 +11,9 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const REPORT = 'https://github.com/clarionida/buscar-sin-ia/issues/new?template=problema.yml';
+// Extensiones de otras organizaciones que combinan bien (no son nuestras; sin enlaces de afiliado).
+const UNP = 'https://unpaywall.org/products/extension';
+const ZOT = 'https://www.zotero.org/download/connectors';
 const STORE = 'https://chromewebstore.google.com/detail/buscar-sin-ia-oculta-res%C3%BA/hmbaofnfomhejkchpkagegccghmdhjjc';
 
 // El nombre siempre va como «la extensión Buscar sin IA» y en negritas: así se
@@ -57,6 +60,18 @@ const FAQ = {
         `Es una opción avanzada de la extensión ${ES} que abre tus búsquedas directamente en la vista «Web» de Google, que muestra solo resultados con links. Para eso agrega <code>udm=14</code> a la dirección de la búsqueda. Este modo también quita otros paneles, como la ficha de información o el clima. Imágenes, Noticias, Videos, Maps y Shopping siguen igual. Viene apagado.`],
       ['¿Puedo ver solo páginas anteriores a la IA, por ejemplo de antes de 2023?',
         `Sí. La opción «Solo contenido anterior a la IA» de la extensión ${ES} agrega a tus búsquedas el filtro de fecha de Google para mostrar páginas publicadas antes del día que elijas (de inicio, el 1 de enero de 2023). Google estima la fecha de cada página, así que puede no ser exacto. Viene apagada.`]
+    ] },
+    { title: 'Lectura y otras extensiones', items: [
+      ['¿Hay un modo de lectura o con menos distracciones?',
+        `Sí, para los resultados de Google: el «Modo enfoque» de la extensión ${ES} agranda la letra (normal, grande o muy grande), da más espacio entre líneas y resultados, y quita la columna derecha, las imágenes, los íconos y las animaciones. No oculta ningún resultado. Viene desactivado.`],
+      ['¿Tiene letra para dislexia?',
+        `Sí. Dentro del «Modo enfoque», la extensión ${ES} incluye la letra OpenDyslexic, pensada para que las letras no se confundan ni se den vuelta. Viene dentro de la extensión, no se descarga nada, y la activas o desactivas con una casilla en las opciones.`],
+      ['¿Y para leer un artículo sin distracciones en cualquier página?',
+        `La extensión ${ES} solo actúa en Google, para no pedir permiso de leer todos tus sitios. Pero ya existe gratis en el navegador. <strong>Chrome:</strong> clic derecho en un artículo → «Abrir en modo de lectura», o menú ⋮ → Más herramientas → Modo de lectura. Se abre a un lado, con la letra, el tamaño y los colores que quieras, y hasta lo lee en voz alta. <strong>Brave:</strong> trae «Speedreader», el ícono que aparece en la barra de direcciones cuando abres un artículo.`],
+      ['¿Funciona junto con Unpaywall?',
+        `Sí, y combinan muy bien. El modo investigación de la extensión ${ES} te deja solo resultados de fuentes confiables, como revistas científicas y repositorios académicos. Cuando abres un artículo de pago, <a href="${UNP}">Unpaywall</a> busca si existe una copia gratuita y legal (por ejemplo, la que el autor subió a su universidad) y te la muestra con una pestaña verde a un lado. Unpaywall es una extensión gratuita de otra organización, no es nuestra, y ninguna de las dos comparte datos con la otra.`],
+      ['¿Qué otra extensión combina bien con el modo investigación?',
+        `<a href="${ZOT}">Zotero Connector</a>, gratuita y de código abierto (tampoco es nuestra). Cuando encuentras un buen artículo con el modo investigación de la extensión ${ES}, Zotero lo guarda con un clic junto con sus datos de cita, y después te arma la bibliografía en APA, MLA u otro formato. Se usa con el programa gratuito Zotero o con una cuenta en zotero.org.`]
     ] },
     { title: 'Uso, privacidad y compatibilidad', items: [
       ['¿La extensión Buscar sin IA es gratis?',
@@ -117,6 +132,18 @@ const FAQ = {
       ['Posso ver só páginas anteriores à IA, por exemplo de antes de 2023?',
         `Sim. A opção «Só conteúdo anterior à IA» da extensão ${PT} adiciona às suas pesquisas o filtro de data do Google para mostrar páginas publicadas antes do dia que você escolher (por padrão, 1º de janeiro de 2023). O Google estima a data de cada página, então pode não ser exato. Vem desativada.`]
     ] },
+    { title: 'Leitura e outras extensões', items: [
+      ['Tem um modo de leitura ou com menos distrações?',
+        `Sim, para os resultados do Google: o «Modo foco» da extensão ${PT} aumenta a letra (normal, grande ou muito grande), dá mais espaço entre linhas e resultados, e tira a coluna da direita, as imagens, os ícones e as animações. Não oculta nenhum resultado. Vem desativado.`],
+      ['Tem letra para dislexia?',
+        `Sim. Dentro do «Modo foco», a extensão ${PT} inclui a letra OpenDyslexic, pensada para que as letras não se confundam nem se invertam. Vem dentro da extensão, nada é baixado, e você ativa ou desativa com uma caixa nas opções.`],
+      ['E para ler um artigo sem distrações em qualquer página?',
+        `A extensão ${PT} só age no Google, para não pedir permissão de ler todos os seus sites. Mas isso já existe grátis no navegador. <strong>Chrome:</strong> clique com o botão direito num artigo → «Abrir no modo de leitura», ou menu ⋮ → Mais ferramentas → Modo de leitura. Abre ao lado, com a letra, o tamanho e as cores que você quiser, e até lê em voz alta. <strong>Brave:</strong> traz o «Speedreader», o ícone que aparece na barra de endereços quando você abre um artigo.`],
+      ['Funciona junto com o Unpaywall?',
+        `Sim, e combinam muito bem. O modo pesquisa da extensão ${PT} deixa só resultados de fontes confiáveis, como revistas científicas e repositórios acadêmicos. Quando você abre um artigo pago, o <a href="${UNP}">Unpaywall</a> procura se existe uma cópia gratuita e legal (por exemplo, a que o autor publicou na universidade) e mostra com uma aba verde ao lado. O Unpaywall é uma extensão gratuita de outra organização, não é nossa, e nenhuma das duas compartilha dados com a outra.`],
+      ['Que outra extensão combina bem com o modo pesquisa?',
+        `O <a href="${ZOT}">Zotero Connector</a>, grátis e de código aberto (também não é nosso). Quando você encontra um bom artigo com o modo pesquisa da extensão ${PT}, o Zotero salva com um clique junto com os dados de citação, e depois monta a bibliografia em ABNT, APA ou outro formato. Funciona com o programa gratuito Zotero ou com uma conta em zotero.org.`]
+    ] },
     { title: 'Uso, privacidade e compatibilidade', items: [
       ['A extensão Busca sem IA é grátis?',
         `Sim, a extensão ${PT} é 100% grátis: sem versão premium, sem funções bloqueadas e sem anúncios. As doações são opcionais.`],
@@ -175,6 +202,18 @@ const FAQ = {
         `It’s an advanced option of the ${EN} extension that opens your searches straight in Google’s “Web” view, which shows just results with links, by adding <code>udm=14</code> to the search address. It also removes other panels, like info cards or weather. Images, News, Videos, Maps and Shopping stay the same. It’s off by default.`],
       ['Can I see only pre-AI pages, for example from before 2023?',
         `Yes. The ${EN} extension’s “Only pre-AI content” option adds Google’s date filter to your searches to show pages published before the day you choose (January 1, 2023 by default). Google estimates each page’s date, so it may not be exact. It’s off by default.`]
+    ] },
+    { title: 'Reading and other extensions', items: [
+      ['Is there a reading mode or a less distracting view?',
+        `Yes, for Google results: the ${EN} extension’s “Focus mode” makes the text bigger (normal, large or extra large), adds space between lines and results, and removes the right-hand column, images, icons and animations. It doesn’t hide any result. It’s off by default.`],
+      ['Does it have a dyslexia-friendly font?',
+        `Yes. Inside “Focus mode”, the ${EN} extension includes the OpenDyslexic font, designed so letters are harder to mix up or flip. It ships inside the extension, nothing is downloaded, and you turn it on or off with a checkbox in the options.`],
+      ['What about reading an article without distractions on any site?',
+        `The ${EN} extension only works on Google, so it doesn’t have to ask to read all your sites. But your browser already does this for free. <strong>Chrome:</strong> right-click an article → “Open in reading mode”, or menu ⋮ → More tools → Reading mode. It opens on the side with the font, size and colors you like, and it can even read aloud. <strong>Brave:</strong> has “Speedreader”, the icon that shows up in the address bar when you open an article.`],
+      ['Does it work alongside Unpaywall?',
+        `Yes, and they go together well. The ${EN} extension’s research mode leaves only results from trusted sources, such as scientific journals and academic repositories. When you open a paywalled article, <a href="${UNP}">Unpaywall</a> checks whether a free, legal copy exists (for example, one the author posted at their university) and shows it with a green tab on the side. Unpaywall is a free extension from another organization, not ours, and neither shares data with the other.`],
+      ['What other extension goes well with research mode?',
+        `<a href="${ZOT}">Zotero Connector</a>, free and open source (not ours either). When you find a good article with the ${EN} extension’s research mode, Zotero saves it in one click along with its citation data, and later builds your bibliography in APA, MLA or another style. It works with the free Zotero app or a zotero.org account.`]
     ] },
     { title: 'Usage, privacy and compatibility', items: [
       ['Is the Search Without AI extension free?',

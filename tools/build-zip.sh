@@ -10,7 +10,7 @@ mkdir -p dist
 rm -f "$OUT"
 node -e "JSON.parse(require('fs').readFileSync('manifest.json','utf8'))"   # manifest válido
 for f in _locales/*/messages.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))"; done
-zip -r -X -q "$OUT" manifest.json _locales src popup options ui \
+zip -r -X -q "$OUT" manifest.json _locales src popup options ui fonts \
   icons/icon16.png icons/icon32.png icons/icon48.png icons/icon128.png \
   -x '*.DS_Store' -x '*/.*'
 echo "Listo: $OUT"

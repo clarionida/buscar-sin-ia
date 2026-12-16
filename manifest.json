@@ -140,5 +140,58 @@
       "run_at": "document_start",
       "all_frames": false
     }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/*.woff2"
+      ],
+      "matches": [
+        "https://www.google.com/*",
+        "https://www.google.com.mx/*",
+        "https://www.google.es/*",
+        "https://www.google.com.ar/*",
+        "https://www.google.com.co/*",
+        "https://www.google.co/*",
+        "https://www.google.cl/*",
+        "https://www.google.com.pe/*",
+        "https://www.google.co.ve/*",
+        "https://www.google.com.ec/*",
+        "https://www.google.com.bo/*",
+        "https://www.google.com.py/*",
+        "https://www.google.com.uy/*",
+        "https://www.google.co.cr/*",
+        "https://www.google.com.pa/*",
+        "https://www.google.com.gt/*",
+        "https://www.google.hn/*",
+        "https://www.google.com.sv/*",
+        "https://www.google.com.ni/*",
+        "https://www.google.com.do/*",
+        "https://www.google.com.pr/*",
+        "https://www.google.com.cu/*",
+        "https://www.google.gq/*",
+        "https://www.google.ad/*",
+        "https://www.google.com.br/*",
+        "https://www.google.pt/*",
+        "https://www.google.co.ao/*",
+        "https://www.google.co.mz/*",
+        "https://www.google.cv/*",
+        "https://www.google.co.uk/*",
+        "https://www.google.ca/*",
+        "https://www.google.com.au/*",
+        "https://www.google.co.nz/*",
+        "https://www.google.ie/*",
+        "https://www.google.co.in/*",
+        "https://www.google.co.za/*",
+        "https://www.google.de/*",
+        "https://www.google.fr/*",
+        "https://www.google.it/*",
+        "https://www.google.nl/*",
+        "https://www.google.be/*",
+        "https://www.google.ch/*",
+        "https://www.google.at/*"
+      ],
+      "use_dynamic_url": true
+    }
   ]
 }

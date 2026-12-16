@@ -216,6 +216,48 @@
   "researchWarning": {
     "message": "Note: this mode doesn’t change what Google finds, it only hides what doesn’t come from these sources. So some searches will show few results or none. If that happens, go to page 2 of Google or click “Show” in the notice at the bottom left to see everything."
   },
+  "groupFocus": {
+    "message": "Focus mode"
+  },
+  "focusIntro": {
+    "message": "To read results calmly: bigger text, more space and nothing distracting around them. It only changes how Google’s results page looks; it doesn’t hide any result."
+  },
+  "optFocusName": {
+    "message": "Turn on focus mode"
+  },
+  "optFocusDesc": {
+    "message": "More space between lines and results. Removes the right-hand column, result images and icons, the footer, the apps and Labs buttons, and animations."
+  },
+  "focusSizeLabel": {
+    "message": "Text size"
+  },
+  "focusSizeNormal": {
+    "message": "Normal"
+  },
+  "focusSizeLarge": {
+    "message": "Large"
+  },
+  "focusSizeXlarge": {
+    "message": "Extra large"
+  },
+  "optDyslexicName": {
+    "message": "Dyslexia-friendly font (OpenDyslexic)"
+  },
+  "optDyslexicDesc": {
+    "message": "Letters with heavier bottoms and more distinct shapes, so they’re harder to mix up or flip. It ships inside the extension: nothing is downloaded."
+  },
+  "focusFontCredit": {
+    "message": "OpenDyslexic by Abbie Gonzalez, licensed under the SIL Open Font License 1.1."
+  },
+  "focusNeedsOn": {
+    "message": "Turn on focus mode to use these options."
+  },
+  "popupFocusName": {
+    "message": "Focus mode"
+  },
+  "popupFocusDesc": {
+    "message": "Bigger results, no distractions. Text size and dyslexia font in “More options”."
+  },
   "popupResearchName": {
     "message": "Research mode"
   },

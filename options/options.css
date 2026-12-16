@@ -83,3 +83,23 @@ legend + * { clear: both; }
 .date-hint .btn[aria-pressed="true"] { background: var(--accent-soft); }
 .date-hint .btn:disabled { opacity: .5; cursor: default; }
 .research-support { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 13.5px; color: var(--muted); }
+
+/* Modo enfoque */
+@font-face {
+  font-family: "ARI OpenDyslexic";
+  src: url("../fonts/OpenDyslexic-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+.focus-size { border: 0; padding: 0; margin: 6px 12px 10px 42px; }
+.focus-size legend { float: none; width: auto; font-weight: 600; margin-bottom: 6px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px;
+}
+.chip:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.chip:has(input:disabled) { opacity: .55; cursor: default; }
+.chip:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dyslexic-sample { font-family: "ARI OpenDyslexic", system-ui, sans-serif; }
+.option:has(input:disabled) { opacity: .6; }
+@media (max-width: 520px) { .focus-size { margin-left: 12px; } }

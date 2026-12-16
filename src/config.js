@@ -106,8 +106,14 @@
     webOnly: false,             // 9. Modo "Solo Web" (udm=14) con declarativeNetRequest.
     beforeDateEnabled: false,   // 10. Filtro "Solo contenido anterior a la IA".
     beforeDate: DEFAULT_BEFORE_DATE,
-    researchMode: false         // Modo investigación: solo resultados de fuentes confiables (src/sources.js).
+    researchMode: false,        // Modo investigación: solo resultados de fuentes confiables (src/sources.js).
+    focusMode: false,           // Modo enfoque: resultados más grandes y sin distracciones (solo estilo).
+    focusTextSize: 'normal',    // 'normal' | 'large' | 'xlarge' (ver FOCUS_TEXT_SIZES).
+    focusDyslexicFont: false    // Letra OpenDyslexic (fonts/, va dentro de la extensión).
   });
+
+  /** Tamaños de letra del modo enfoque: valor guardado → zoom de la columna de resultados. */
+  const FOCUS_TEXT_SIZES = Object.freeze({ normal: 1, large: 1.15, xlarge: 1.3 });
 
   /** Tipos de bloque que se cuentan y se pueden ocultar. */
   const BLOCK_TYPES = Object.freeze([
@@ -419,6 +425,7 @@
     DEFAULT_BEFORE_DATE,
     MIN_BEFORE_DATE,
     DEFAULT_SETTINGS,
+    FOCUS_TEXT_SIZES,
     BLOCK_TYPES,
     RESEARCH_HIDES,
     TYPE_SETTING,

@@ -43,6 +43,10 @@ Tú eliges qué quieres ocultar. Cada opción se activa o se desactiva con una c
 - Al activarlo también se ocultan todos los recuadros de Google (resúmenes de IA, anuncios, compras, preguntas, videos, imágenes, mapas, foros y búsquedas relacionadas), sin cambiar tus otras opciones.
 - En las opciones puedes buscar una fuente con la lupa, desactivar las que no te sirvan, agregar las tuyas o sugerir una para la lista oficial.
 
+**Modo enfoque** *(apagado desde el inicio)*
+- Para leer los resultados con calma: letra más grande (normal, grande o muy grande), más espacio entre líneas y entre resultados, y sin columna derecha, imágenes, íconos, pie de página ni animaciones.
+- Opcional: **letra para dislexia** ([OpenDyslexic](https://opendyslexic.org), licencia SIL OFL 1.1). Va dentro de la extensión, en `fonts/`, y se activa o desactiva con una casilla.
+
 **Avanzado** *(apagado desde el inicio)*
 - **Solo Web:** abre tus búsquedas directamente en la vista «Web» de Google.
 - **Solo contenido anterior a la IA:** agrega un filtro de fecha que tú eliges.
@@ -132,6 +136,7 @@ src/background.js             Service worker: reglas DNR y contador local
 src/content/content.js        Detección, MutationObserver y aviso en la página
 src/content/content.css       Ocultamiento en document_start
 popup/  options/  ui/         Interfaz (popup, opciones, estilos compartidos)
+fonts/                        OpenDyslexic (modo enfoque) y su licencia OFL.txt
 icons/                        icon.svg, icon-small.svg y PNG de 16/32/48/128
 store/                        Ícono de 512 px, capturas y mosaicos para la tienda
 site/                         Página web en es/en/pt (GitHub Pages), publicada por .github/workflows/pages.yml

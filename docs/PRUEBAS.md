@@ -97,6 +97,14 @@ Hazlas en Google real después de cargar la extensión sin empaquetar. Para cada
 - [ ] Agregar una fuente propia (por ejemplo, `walmart.com.mx`) hace que sus resultados se vean. Agregar una que ya es oficial avisa que ya está.
 - [ ] Exportar e importar conserva tus fuentes propias y las desactivadas. «Restablecer valores predeterminados» las borra.
 
+## 8b. Modo enfoque (desactivado)
+- [ ] Actívalo en el panel. Sin recargar: desaparecen la columna derecha (panel de información), el pie de página y los botones de apps y de Labs de arriba a la derecha; los resultados tienen más espacio entre sí y entre líneas, y sin imágenes ni íconos.
+- [ ] La caja de búsqueda, las pestañas y «Siguiente» siguen ahí. Ningún resultado se oculta y el contador no sube por esto.
+- [ ] En opciones, «Grande» y «Muy grande» agrandan toda la columna de resultados sin que se desacomode.
+- [ ] «Letra para dislexia» cambia los resultados (y el aviso y el recuadro del modo investigación) a OpenDyslexic; al desmarcarla vuelve la letra de Google sin salir del modo enfoque. Con el modo enfoque apagado, el tamaño y la letra aparecen desactivados.
+- [ ] En la pestaña Imágenes, Shopping o Noticias no cambia nada.
+- [ ] En DevTools → Red no aparece ninguna descarga de internet: la letra sale de `chrome-extension://…/fonts/`.
+
 ## 8. Mis sitios bloqueados
 - [ ] Agrega `pinterest.com`: desaparecen los resultados de `www.pinterest.com`, `es.pinterest.com` y `ar.pinterest.com`.
 - [ ] `pinterest.com.mx` **no** se bloquea si no está en la lista.

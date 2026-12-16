@@ -216,6 +216,48 @@
   "researchWarning": {
     "message": "Atenção: este modo não muda o que o Google encontra, só esconde o que não vem destas fontes. Por isso, algumas pesquisas vão mostrar poucos resultados ou nenhum. Se acontecer, avance para a página 2 do Google ou carregue em “Mostrar” no aviso do canto inferior esquerdo para ver tudo."
   },
+  "groupFocus": {
+    "message": "Modo foco"
+  },
+  "focusIntro": {
+    "message": "Para ler os resultados com calma: letra maior, mais espaço e nada à volta que distraia. Só muda o aspeto da página de resultados do Google; não oculta nenhum resultado."
+  },
+  "optFocusName": {
+    "message": "Ativar o modo foco"
+  },
+  "optFocusDesc": {
+    "message": "Mais espaço entre linhas e entre resultados. Retira a coluna da direita, as imagens e ícones dos resultados, o rodapé, os botões de apps e Labs, e as animações."
+  },
+  "focusSizeLabel": {
+    "message": "Tamanho da letra"
+  },
+  "focusSizeNormal": {
+    "message": "Normal"
+  },
+  "focusSizeLarge": {
+    "message": "Grande"
+  },
+  "focusSizeXlarge": {
+    "message": "Muito grande"
+  },
+  "optDyslexicName": {
+    "message": "Letra para dislexia (OpenDyslexic)"
+  },
+  "optDyslexicDesc": {
+    "message": "Letras com a base mais grossa e formas diferentes entre si, para que não se confundam nem se invertam. Vem dentro da extensão: não se transfere nada."
+  },
+  "focusFontCredit": {
+    "message": "OpenDyslexic, de Abbie Gonzalez, com licença SIL Open Font License 1.1."
+  },
+  "focusNeedsOn": {
+    "message": "Ative o modo foco para usar estas opções."
+  },
+  "popupFocusName": {
+    "message": "Modo foco"
+  },
+  "popupFocusDesc": {
+    "message": "Resultados maiores e sem distrações. Tamanho e letra para dislexia em «Mais opções»."
+  },
   "popupResearchName": {
     "message": "Modo investigação"
   },

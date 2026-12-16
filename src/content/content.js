@@ -91,6 +91,7 @@
     settings: Object.assign({}, CFG.DEFAULT_SETTINGS),
     blockedSites: [],
     sources: null,              // índice de fuentes del modo investigación
+    focus: false,               // modo enfoque activo en esta página
     hostsKnown: false,          // en esta página se pudo leer el sitio de algún resultado
     types: new Set(),
     revealed: false,
@@ -525,9 +526,71 @@
   }
 
   function scanNode(rootNode) {
-    scanSelectors(rootNode);
-    scanLabels(rootNode);
-    scanResults(rootNode);
+    if (state.types.size) {
+      scanSelectors(rootNode);
+      scanLabels(rootNode);
+      scanResults(rootNode);
+    }
+    if (state.focus) markResults(rootNode);
+  }
+
+  // ------------------------------------------------------------ modo enfoque
+  // El modo enfoque es casi todo CSS (content.css, html[data-ari-focus]). Aquí solo
+  // se marca cada resultado con data-ari-result, para darles espacio entre sí sin
+  // depender de las clases de Google, y se carga la letra para dislexia si hace falta.
+  const RESULT_ATTR = 'data-ari-result';
+
+  function markResults(rootNode) {
+    if (rootNode.nodeType !== 1) return;
+    const titles = qsaWithSelf(rootNode, D.organicTitle);
+    if (rootNode.matches('h3') && rootNode.closest('a[href]')) titles.push(rootNode);
+    for (const h3 of titles) {
+      if (h3.closest('[' + RESULT_ATTR + ']') || h3.closest(SEL.organicExclude) || !inArea(h3, 'main')) continue;
+      // Sube mientras el contenedor tenga un solo título: ese es el resultado completo.
+      let node = h3.closest('a[href]');
+      for (let parent = node.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
+        if (parent.matches(SEL.roots) || parent.querySelectorAll(D.organicTitle).length > 1) break;
+        node = parent;
+      }
+      if (node && node !== html && node !== document.body && !node.matches(SEL.roots)) node.setAttribute(RESULT_ATTR, '');
+    }
+  }
+
+  function unmarkResults() {
+    for (const el of document.querySelectorAll('[' + RESULT_ATTR + ']')) el.removeAttribute(RESULT_ATTR);
+  }
+
+  let dyslexicLoaded = false;
+  function loadDyslexicFont() {
+    if (dyslexicLoaded || typeof FontFace !== 'function') return;
+    dyslexicLoaded = true;
+    // La letra va dentro de la extensión (fonts/); no se descarga nada de internet.
+    try {
+      for (const [file, weight] of [['OpenDyslexic-Regular.woff2', '400'], ['OpenDyslexic-Bold.woff2', '700']]) {
+        const face = new FontFace('ARI OpenDyslexic', 'url("' + chrome.runtime.getURL('fonts/' + file) + '") format("woff2")',
+          { weight, style: 'normal', display: 'swap' });
+        document.fonts.add(face);
+        face.load().catch(() => {});
+      }
+    } catch (_) { /* extensión recargada */ }
+  }
+
+  function applyFocus() {
+    const s = state.settings;
+    state.focus = IS_SEARCH && !IS_VERTICAL && s.enabled && s.focusMode;
+    if (state.focus) {
+      html.setAttribute('data-ari-focus', s.focusTextSize || 'normal');
+      if (s.focusDyslexicFont) {
+        html.setAttribute('data-ari-dyslexic', '');
+        loadDyslexicFont();
+      } else {
+        html.removeAttribute('data-ari-dyslexic');
+      }
+    } else {
+      html.removeAttribute('data-ari-focus');
+      html.removeAttribute('data-ari-dyslexic');
+      unmarkResults();
+    }
   }
 
   // ------------------------------------------------- MutationObserver agrupado
@@ -537,7 +600,7 @@
 
   function processPending() {
     state.rafId = 0;
-    if (!state.ready || !state.settings.enabled || state.types.size === 0) {
+    if (!state.ready || !state.settings.enabled || (state.types.size === 0 && !state.focus)) {
       state.pending.clear();
       return;
     }
@@ -560,7 +623,7 @@
   }
 
   const observer = new MutationObserver((records) => {
-    if (state.ready && (!state.settings.enabled || state.types.size === 0)) return;
+    if (state.ready && (!state.settings.enabled || (state.types.size === 0 && !state.focus))) return;
     for (const record of records) {
       for (const node of record.addedNodes) {
         if (node === state.notice || node === state.card) continue;
@@ -583,7 +646,8 @@
     unhideAll();
     state.pending.clear();
     if (!state.settings.enabled) setReveal(false);
-    if (state.types.size) scanNode(html);
+    applyFocus();
+    if (state.types.size || state.focus) scanNode(html);
     updateNotice();
     updateResearchCard();
   }
@@ -671,6 +735,7 @@
     .close { color: var(--muted); font-weight: 400; font-size: 16px; line-height: 1; padding: 2px 7px; }
     @media (prefers-reduced-motion: no-preference) { .pill { animation: in .18s ease-out; } }
     @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    :host-context(html[data-ari-focus][data-ari-dyslexic]) .pill { font-family: "ARI OpenDyslexic", system-ui, sans-serif; font-size: 12px; }
     @media print { :host { display: none; } }
   `;
 
@@ -857,6 +922,8 @@
       background: transparent; border: 0; border-radius: 999px; padding: 4px 8px; cursor: pointer;
     }
     .close:hover { background: var(--soft); }
+    :host-context(html[data-ari-focus][data-ari-dyslexic]) .card { font-family: "ARI OpenDyslexic", system-ui, sans-serif; }
+    :host-context(html[data-ari-focus]) .card { line-height: 1.65; }
     @media print { :host { display: none; } }
   `;
 
