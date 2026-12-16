@@ -18,6 +18,7 @@ const STORE = 'https://chromewebstore.google.com/detail/buscar-sin-ia-oculta-res
 // y los buscadores suelen citar una respuesta suelta).
 const ES = '<strong>Buscar sin IA</strong>';
 const EN = '<strong>Search Without AI</strong>';
+const PT = '<strong>Busca sem IA</strong>';
 
 const FAQ = {
   es: [
@@ -76,6 +77,65 @@ const FAQ = {
         `Google cambia su página seguido. La extensión ${ES} se revisa cada mes y se actualiza cuando hace falta. Si algo deja de ocultarse, puedes <a href="${REPORT}">reportarlo</a> desde el link «Reportar un problema» de las opciones.`],
       ['¿En qué se diferencia Buscar sin IA de otras extensiones?',
         `La extensión ${ES} está pensada primero en español, no solo quita la IA (también anuncios, compras y otras secciones), te deja elegir qué ocultar una por una, incluye una lista de sitios bloqueados, no rastrea nada y su código es público en GitHub.`]
+    ] }
+  ],
+
+  pt: [
+    { title: 'Inteligência artificial', items: [
+      ['Como tiro o resumo de IA do Google?',
+        `Instale a extensão grátis ${PT} no Chrome pela <a href="${STORE}">Chrome Web Store</a>. A partir daí, o quadro «Visão geral criada por IA» («AI Overview») deixa de aparecer nas suas pesquisas no Google, e o resto dos resultados continua igual.`],
+      ['Como tiro o «Modo IA» do Google?',
+        `A extensão ${PT} oculta a guia «Modo IA» da barra de guias e o botão ao lado da caixa de pesquisa. Já vem ativado.`],
+      ['Dá para desativar a IA do Google sem instalar nada?',
+        `O Google não tem um botão para desligá-la. Você pode escolher a guia «Web» em cada pesquisa ou criar um mecanismo de pesquisa personalizado com o parâmetro <code>udm=14</code>. A extensão ${PT} faz isso automaticamente e deixa você escolher o que ocultar.`]
+    ] },
+    { title: 'Anúncios e compras', items: [
+      ['Como tiro os anúncios do Google?',
+        `A extensão ${PT} oculta os anúncios e os resultados patrocinados («Patrocinado») do topo e do fim da página de resultados. Já vem ativado, então você só vê os resultados normais.`],
+      ['É um bloqueador de anúncios como o AdBlock ou o uBlock?',
+        `Não exatamente. A extensão ${PT} só limpa a página de resultados do Google: não bloqueia anúncios em outros sites nem no YouTube. Também não bloqueia conexões: só oculta o que você não quer ver. Se você já usa um bloqueador de anúncios, pode usar os dois ao mesmo tempo.`],
+      ['Posso ocultar os produtos, preços e lojas dos resultados?',
+        `Sim. Na extensão ${PT}, ative «Ocultar blocos de compras» e somem as grades e carrosséis de produtos com preços, mesmo sem título. A guia «Shopping» do Google continua funcionando normalmente caso você queira comprar algo.`]
+    ] },
+    { title: 'Outras seções do Google', items: [
+      ['Como tiro «As pessoas também perguntam»?',
+        `Nas opções da extensão ${PT}, ative «Ocultar “As pessoas também perguntam”». A lista de perguntas expansíveis some e os resultados sobem.`],
+      ['Posso ocultar os vídeos, as imagens e os mapas do Google?',
+        `Sim. A extensão ${PT} permite ocultar cada um separadamente: carrosséis de vídeos e vídeos curtos, quadros de imagens entre os resultados e o bloco de lugares com o mapa e os estabelecimentos próximos. As guias «Vídeos» e «Imagens» e o Google Maps continuam funcionando.`],
+      ['Como tiro as pesquisas relacionadas?',
+        `Na extensão ${PT}, ative «Ocultar “Pesquisas relacionadas”». Somem as sugestões do fim da página e o quadro que aparece embaixo de um resultado quando você volta. A paginação continua.`],
+      ['Como tiro «Discussões e fóruns» ou os resultados do Reddit?',
+        `A opção «Ocultar “Discussões e fóruns”» da extensão ${PT} remove o bloco de conversas do Reddit, Quora e outros fóruns. Se você também não quiser ver os resultados normais do Reddit, adicione <code>reddit.com</code> aos seus sites bloqueados.`]
+    ] },
+    { title: 'Sites bloqueados', items: [
+      ['Posso bloquear sites como o Pinterest nos resultados do Google?',
+        `Sim. Na extensão ${PT}, abra «Meus sites bloqueados» e digite o domínio, por exemplo <code>pinterest.com</code>. Os resultados dele somem das suas pesquisas, inclusive os dos subdomínios (br.pinterest.com…). Você pode adicionar até 300 sites e removê-los quando quiser.`]
+    ] },
+    { title: 'Opções avançadas', items: [
+      ['O que é o modo «Somente Web» (udm=14)?',
+        `É uma opção avançada da extensão ${PT} que abre suas pesquisas direto na visualização «Web» do Google, que mostra só resultados com links. Para isso, adiciona <code>udm=14</code> ao endereço da pesquisa. Esse modo também remove outros painéis, como o painel de informações ou o clima. Imagens, Notícias, Vídeos, Maps e Shopping continuam iguais. Vem desativado.`],
+      ['Posso ver só páginas anteriores à IA, por exemplo de antes de 2023?',
+        `Sim. A opção «Só conteúdo anterior à IA» da extensão ${PT} adiciona às suas pesquisas o filtro de data do Google para mostrar páginas publicadas antes do dia que você escolher (por padrão, 1º de janeiro de 2023). O Google estima a data de cada página, então pode não ser exato. Vem desativada.`]
+    ] },
+    { title: 'Uso, privacidade e compatibilidade', items: [
+      ['A extensão Busca sem IA é grátis?',
+        `Sim, a extensão ${PT} é 100% grátis: sem versão premium, sem funções bloqueadas e sem anúncios. As doações são opcionais.`],
+      ['Ela coleta meus dados ou minhas pesquisas?',
+        `Não. A extensão ${PT} não coleta, não envia e não vende nenhum dado, não faz requisições à internet e não tem análise de uso. Só lê a página de resultados do Google no seu navegador para ocultar o que você escolheu.`],
+      ['Posso ver o que foi ocultado ou pausar a extensão?',
+        `Sim. Com a extensão ${PT}, aparece um aviso pequeno na página do Google, «N itens ocultados · Mostrar», que deixa você ver o que foi ocultado, marcado com uma borda pontilhada. E o botão do ícone na barra pausa tudo na hora, sem perder sua configuração.`],
+      ['Minha configuração fica salva em todos os meus computadores?',
+        `Se você usa a sincronização do Chrome, as opções e os sites bloqueados da extensão ${PT} ficam salvos na sua conta e aparecem nos seus outros computadores. Você também pode exportá-los para um arquivo e importá-los em outro navegador.`],
+      ['Funciona com o Google do meu país?',
+        `Sim. A extensão ${PT} funciona em mais de 40 domínios do Google, como google.com.br, google.pt, google.com, google.es e google.com.mx, com o Google em português, espanhol ou inglês.`],
+      ['Funciona no Edge, Brave ou Opera?',
+        `Esses navegadores são baseados no Chrome e aceitam as extensões dele, então a extensão ${PT} deve funcionar, embora tenha sido testada no Chrome. Ela só age quando você pesquisa no Google.`],
+      ['Funciona no celular?',
+        `Não. O Chrome para Android e para iPhone não aceita extensões, então a extensão ${PT} funciona só no Chrome do computador.`],
+      ['O que acontece se o Google mudar a página?',
+        `O Google muda a página com frequência. A extensão ${PT} é revisada todo mês e atualizada quando necessário. Se algo deixar de ser ocultado, você pode <a href="${REPORT}">relatar</a> pelo link «Relatar um problema» nas opções.`],
+      ['Qual a diferença entre o Busca sem IA e outras extensões?',
+        `A extensão ${PT} foi pensada primeiro para quem fala espanhol e português, não tira só a IA (também anúncios, compras e outras seções), deixa você escolher o que ocultar um por um, inclui uma lista de sites bloqueados, não rastreia nada e tem o código público no GitHub.`]
     ] }
   ],
 
@@ -160,7 +220,7 @@ function jsonld(groups) {
   return JSON.stringify(data, null, 2);
 }
 
-for (const [lang, file] of [['es', 'site/index.html'], ['en', 'site/en/index.html']]) {
+for (const [lang, file] of [['es', 'site/index.html'], ['en', 'site/en/index.html'], ['pt', 'site/pt/index.html']]) {
   const path = join(ROOT, file);
   let html = readFileSync(path, 'utf8');
   const groups = FAQ[lang];

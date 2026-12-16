@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Busca sem IA: oculte os resumos de IA e os anúncios do Google (extensão grátis para Chrome)</title>
+  <meta name="description" content="Extensão grátis para Chrome que oculta a «Visão geral criada por IA», o Modo IA, os anúncios, os produtos e outras seções do Google, e bloqueia os sites que você não quer ver. Só resultados com links. Sem rastreio.">
+  <link rel="canonical" href="https://clarionida.com/buscar-sin-ia/pt/">
+  <link rel="alternate" hreflang="es" href="https://clarionida.com/buscar-sin-ia/">
+  <link rel="alternate" hreflang="en" href="https://clarionida.com/buscar-sin-ia/en/">
+  <link rel="alternate" hreflang="pt" href="https://clarionida.com/buscar-sin-ia/pt/">
+  <link rel="alternate" hreflang="x-default" href="https://clarionida.com/buscar-sin-ia/">
+  <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../img/icon32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../img/icon512.png">
+  <meta name="theme-color" content="#c4622d">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="es_MX">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="Busca sem IA">
+  <meta property="og:title" content="Busca sem IA: o Google como antes, só resultados com links">
+  <meta property="og:description" content="Extensão grátis para Chrome que oculta os resumos de IA, o Modo IA, os anúncios e outros quadros do Google. Sem rastreio.">
+  <meta property="og:url" content="https://clarionida.com/buscar-sin-ia/pt/">
+  <meta property="og:image" content="https://clarionida.com/buscar-sin-ia/img/compartir-pt.jpg">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="560">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Busca sem IA",
+    "alternateName": ["Buscar sin IA", "Search Without AI"],
+    "description": "Extensão grátis para Chrome que oculta os resumos de IA, o Modo IA, os anúncios e outros quadros da página de resultados do Google, para você ver só os resultados com links. Não coleta dados.",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Google Chrome (computador)",
+    "inLanguage": ["pt", "es", "en"],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://clarionida.com/buscar-sin-ia/pt/",
+    "image": "https://clarionida.com/buscar-sin-ia/img/icon512.png",
+    "screenshot": "https://clarionida.com/buscar-sin-ia/img/antes-despues-pt.jpg",
+    "softwareVersion": "1.3.3",
+    "author": { "@type": "Person", "name": "Clariónida" },
+    "installUrl": "https://chromewebstore.google.com/detail/buscar-sin-ia-oculta-res%C3%BA/hmbaofnfomhejkchpkagegccghmdhjjc",
+    "sameAs": ["https://chromewebstore.google.com/detail/buscar-sin-ia-oculta-res%C3%BA/hmbaofnfomhejkchpkagegccghmdhjjc", "https://github.com/clarionida/buscar-sin-ia"]
+  }
+  </script>
+  <script type="application/ld+json" id="faq-jsonld">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Como tiro o resumo de IA do Google?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Instale a extensão grátis Busca sem IA no Chrome pela Chrome Web Store. A partir daí, o quadro «Visão geral criada por IA» («AI Overview») deixa de aparecer nas suas pesquisas no Google, e o resto dos resultados continua igual."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Como tiro o «Modo IA» do Google?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A extensão Busca sem IA oculta a guia «Modo IA» da barra de guias e o botão ao lado da caixa de pesquisa. Já vem ativado."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Dá para desativar a IA do Google sem instalar nada?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "O Google não tem um botão para desligá-la. Você pode escolher a guia «Web» em cada pesquisa ou criar um mecanismo de pesquisa personalizado com o parâmetro udm=14. A extensão Busca sem IA faz isso automaticamente e deixa você escolher o que ocultar."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Como tiro os anúncios do Google?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A extensão Busca sem IA oculta os anúncios e os resultados patrocinados («Patrocinado») do topo e do fim da página de resultados. Já vem ativado, então você só vê os resultados normais."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "É um bloqueador de anúncios como o AdBlock ou o uBlock?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Não exatamente. A extensão Busca sem IA só limpa a página de resultados do Google: não bloqueia anúncios em outros sites nem no YouTube. Também não bloqueia conexões: só oculta o que você não quer ver. Se você já usa um bloqueador de anúncios, pode usar os dois ao mesmo tempo."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Posso ocultar os produtos, preços e lojas dos resultados?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. Na extensão Busca sem IA, ative «Ocultar blocos de compras» e somem as grades e carrosséis de produtos com preços, mesmo sem título. A guia «Shopping» do Google continua funcionando normalmente caso você queira comprar algo."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Como tiro «As pessoas também perguntam»?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nas opções da extensão Busca sem IA, ative «Ocultar “As pessoas também perguntam”». A lista de perguntas expansíveis some e os resultados sobem."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Posso ocultar os vídeos, as imagens e os mapas do Google?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. A extensão Busca sem IA permite ocultar cada um separadamente: carrosséis de vídeos e vídeos curtos, quadros de imagens entre os resultados e o bloco de lugares com o mapa e os estabelecimentos próximos. As guias «Vídeos» e «Imagens» e o Google Maps continuam funcionando."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Como tiro as pesquisas relacionadas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Na extensão Busca sem IA, ative «Ocultar “Pesquisas relacionadas”». Somem as sugestões do fim da página e o quadro que aparece embaixo de um resultado quando você volta. A paginação continua."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Como tiro «Discussões e fóruns» ou os resultados do Reddit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A opção «Ocultar “Discussões e fóruns”» da extensão Busca sem IA remove o bloco de conversas do Reddit, Quora e outros fóruns. Se você também não quiser ver os resultados normais do Reddit, adicione reddit.com aos seus sites bloqueados."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Posso bloquear sites como o Pinterest nos resultados do Google?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. Na extensão Busca sem IA, abra «Meus sites bloqueados» e digite o domínio, por exemplo pinterest.com. Os resultados dele somem das suas pesquisas, inclusive os dos subdomínios (br.pinterest.com…). Você pode adicionar até 300 sites e removê-los quando quiser."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "O que é o modo «Somente Web» (udm=14)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "É uma opção avançada da extensão Busca sem IA que abre suas pesquisas direto na visualização «Web» do Google, que mostra só resultados com links. Para isso, adiciona udm=14 ao endereço da pesquisa. Esse modo também remove outros painéis, como o painel de informações ou o clima. Imagens, Notícias, Vídeos, Maps e Shopping continuam iguais. Vem desativado."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Posso ver só páginas anteriores à IA, por exemplo de antes de 2023?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. A opção «Só conteúdo anterior à IA» da extensão Busca sem IA adiciona às suas pesquisas o filtro de data do Google para mostrar páginas publicadas antes do dia que você escolher (por padrão, 1º de janeiro de 2023). O Google estima a data de cada página, então pode não ser exato. Vem desativada."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "A extensão Busca sem IA é grátis?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim, a extensão Busca sem IA é 100% grátis: sem versão premium, sem funções bloqueadas e sem anúncios. As doações são opcionais."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ela coleta meus dados ou minhas pesquisas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Não. A extensão Busca sem IA não coleta, não envia e não vende nenhum dado, não faz requisições à internet e não tem análise de uso. Só lê a página de resultados do Google no seu navegador para ocultar o que você escolheu."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Posso ver o que foi ocultado ou pausar a extensão?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. Com a extensão Busca sem IA, aparece um aviso pequeno na página do Google, «N itens ocultados · Mostrar», que deixa você ver o que foi ocultado, marcado com uma borda pontilhada. E o botão do ícone na barra pausa tudo na hora, sem perder sua configuração."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Minha configuração fica salva em todos os meus computadores?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Se você usa a sincronização do Chrome, as opções e os sites bloqueados da extensão Busca sem IA ficam salvos na sua conta e aparecem nos seus outros computadores. Você também pode exportá-los para um arquivo e importá-los em outro navegador."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Funciona com o Google do meu país?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sim. A extensão Busca sem IA funciona em mais de 40 domínios do Google, como google.com.br, google.pt, google.com, google.es e google.com.mx, com o Google em português, espanhol ou inglês."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Funciona no Edge, Brave ou Opera?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Esses navegadores são baseados no Chrome e aceitam as extensões dele, então a extensão Busca sem IA deve funcionar, embora tenha sido testada no Chrome. Ela só age quando você pesquisa no Google."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Funciona no celular?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Não. O Chrome para Android e para iPhone não aceita extensões, então a extensão Busca sem IA funciona só no Chrome do computador."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "O que acontece se o Google mudar a página?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "O Google muda a página com frequência. A extensão Busca sem IA é revisada todo mês e atualizada quando necessário. Se algo deixar de ser ocultado, você pode relatar pelo link «Relatar um problema» nas opções."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Qual a diferença entre o Busca sem IA e outras extensões?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A extensão Busca sem IA foi pensada primeiro para quem fala espanhol e português, não tira só a IA (também anúncios, compras e outras seções), deixa você escolher o que ocultar um por um, inclui uma lista de sites bloqueados, não rastreia nada e tem o código público no GitHub."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="../img/icon.svg" width="36" height="36" alt="">Busca sem IA</a>
+      <nav class="nav" aria-label="Seções">
+        <a href="#o-que-oculta">O que oculta</a>
+        <a href="#privacidade">Privacidade</a>
+        <a href="#perguntas">Perguntas</a>
+        <a href="#instalar">Instalar</a>
+        <a href="https://github.com/clarionida/buscar-sin-ia">GitHub</a>
+        <a class="lang" href="../" hreflang="es" lang="es">Español</a>
+        <a class="lang" href="../en/" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <div class="hero wrap">
+      <h1>Tire a IA do Google e volte a ver só links</h1>
+      <p class="lead">Busca sem IA é uma extensão <strong>grátis</strong> para Chrome que oculta os resumos de IA, o Modo IA, os anúncios e outros quadros do Google. Você escolhe o que ocultar.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://chromewebstore.google.com/detail/buscar-sin-ia-oculta-res%C3%BA/hmbaofnfomhejkchpkagegccghmdhjjc">Adicionar ao Chrome: é grátis</a>
+        <a class="btn" href="#o-que-oculta">Ver o que oculta</a>
+      </div>
+      <ul class="badges">
+        <li>100% grátis</li>
+        <li>Sem rastreio</li>
+        <li>Sem contas</li>
+        <li>Código público</li>
+      </ul>
+      <figure class="shot">
+        <img src="../img/antes-despues-pt.jpg" width="1280" height="800" alt="A mesma pesquisa no Google, lado a lado. Antes: um anúncio, o quadro de resumo de IA e a guia Modo IA. Depois, com Busca sem IA: só os resultados com links.">
+        <figcaption>A mesma pesquisa, antes e depois. Capturas reais (Google em espanhol).</figcaption>
+      </figure>
+    </div>
+
+    <section id="o-que-oculta">
+      <div class="wrap">
+        <h2>O que você pode ocultar</h2>
+        <p class="intro">Cada opção é uma caixa que você ativa ou desativa. As mudanças valem na hora, sem recarregar.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Inteligência artificial</h3>
+            <ul>
+              <li>Resumos de IA <span class="tag">ativado</span></li>
+              <li>Guia e botão do «Modo IA» <span class="tag">ativado</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Publicidade e compras</h3>
+            <ul>
+              <li>Anúncios e resultados patrocinados <span class="tag">ativado</span></li>
+              <li>Grades e carrosséis de produtos</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Outras seções do Google</h3>
+            <ul>
+              <li>«As pessoas também perguntam»</li>
+              <li>Vídeos e vídeos curtos</li>
+              <li>Imagens entre os resultados</li>
+              <li>Mapas e estabelecimentos próximos</li>
+              <li>«Discussões e fóruns»</li>
+              <li>Pesquisas relacionadas</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>E mais</h3>
+            <ul>
+              <li>Sua lista de <strong>sites bloqueados</strong> (por exemplo, pinterest.com)</li>
+              <li>Modo «Somente Web»</li>
+              <li>Filtro «só conteúdo anterior à IA»</li>
+              <li>Um botão para pausar tudo</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works">
+      <div class="wrap split">
+        <div>
+          <h2>Simples assim</h2>
+          <ol class="steps">
+            <li><strong>Instale</strong> no Chrome. Já vem pronta: oculta os resumos de IA, o Modo IA e os anúncios.</li>
+            <li><strong>Pesquise</strong> no Google como sempre. No canto inferior esquerdo você verá quantos itens foram ocultados.</li>
+            <li><strong>Ajuste</strong> o que quiser pelo ícone da barra ou em «Mais opções».</li>
+          </ol>
+        </div>
+        <img src="../img/interfaz-pt.jpg" width="1280" height="800" loading="lazy" alt="Painel e página de opções do Busca sem IA, com caixas para escolher o que ocultar e o contador de itens ocultados.">
+      </div>
+    </section>
+
+    <section id="privacidade">
+      <div class="wrap">
+        <div class="privacy">
+          <h2>Sua privacidade em primeiro lugar</h2>
+          <ul>
+            <li><strong>Não coleta, não envia e não vende nenhum dado.</strong></li>
+            <li>Não faz requisições à internet, não tem análise de uso e não carrega código externo.</li>
+            <li>Só lê a página de resultados do Google no seu navegador, o necessário para ocultar o que você escolheu.</li>
+            <li>Suas opções ficam salvas com a sincronização do Chrome. O contador fica só no seu navegador.</li>
+            <li>O código é público: qualquer pessoa pode revisá-lo no <a href="https://github.com/clarionida/buscar-sin-ia">GitHub</a>.</li>
+          </ul>
+          <p><a href="https://github.com/clarionida/buscar-sin-ia/blob/main/PRIVACY.md">Ler a política de privacidade completa</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="perguntas" class="faq">
+      <div class="wrap">
+        <h2>Perguntas frequentes</h2>
+        <!-- FAQ:INICIO -->
+        <h3>Inteligência artificial</h3>
+        <details>
+          <summary>Como tiro o resumo de IA do Google?</summary>
+          <p>Instale a extensão grátis <strong>Busca sem IA</strong> no Chrome pela <a href="https://chromewebstore.google.com/detail/buscar-sin-ia-oculta-res%C3%BA/hmbaofnfomhejkchpkagegccghmdhjjc">Chrome Web Store</a>. A partir daí, o quadro «Visão geral criada por IA» («AI Overview») deixa de aparecer nas suas pesquisas no Google, e o resto dos resultados continua igual.</p>
+        </details>
+        <details>
+          <summary>Como tiro o «Modo IA» do Google?</summary>
+          <p>A extensão <strong>Busca sem IA</strong> oculta a guia «Modo IA» da barra de guias e o botão ao lado da caixa de pesquisa. Já vem ativado.</p>
+        </details>
+        <details>
+          <summary>Dá para desativar a IA do Google sem instalar nada?</summary>
+          <p>O Google não tem um botão para desligá-la. Você pode escolher a guia «Web» em cada pesquisa ou criar um mecanismo de pesquisa personalizado com o parâmetro <code>udm=14</code>. A extensão <strong>Busca sem IA</strong> faz isso automaticamente e deixa você escolher o que ocultar.</p>
+        </details>
+        <h3>Anúncios e compras</h3>
+        <details>
+          <summary>Como tiro os anúncios do Google?</summary>
+          <p>A extensão <strong>Busca sem IA</strong> oculta os anúncios e os resultados patrocinados («Patrocinado») do topo e do fim da página de resultados. Já vem ativado, então você só vê os resultados normais.</p>
+        </details>
+        <details>
+          <summary>É um bloqueador de anúncios como o AdBlock ou o uBlock?</summary>
+          <p>Não exatamente. A extensão <strong>Busca sem IA</strong> só limpa a página de resultados do Google: não bloqueia anúncios em outros sites nem no YouTube. Também não bloqueia conexões: só oculta o que você não quer ver. Se você já usa um bloqueador de anúncios, pode usar os dois ao mesmo tempo.</p>
+        </details>
+        <details>
+          <summary>Posso ocultar os produtos, preços e lojas dos resultados?</summary>
+          <p>Sim. Na extensão <strong>Busca sem IA</strong>, ative «Ocultar blocos de compras» e somem as grades e carrosséis de produtos com preços, mesmo sem título. A guia «Shopping» do Google continua funcionando normalmente caso você queira comprar algo.</p>
+        </details>
+        <h3>Outras seções do Google</h3>
+        <details>
+          <summary>Como tiro «As pessoas também perguntam»?</summary>
+          <p>Nas opções da extensão <strong>Busca sem IA</strong>, ative «Ocultar “As pessoas também perguntam”». A lista de perguntas expansíveis some e os resultados sobem.</p>
+        </details>
+        <details>
+          <summary>Posso ocultar os vídeos, as imagens e os mapas do Google?</summary>
+          <p>Sim. A extensão <strong>Busca sem IA</strong> permite ocultar cada um separadamente: carrosséis de vídeos e vídeos curtos, quadros de imagens entre os resultados e o bloco de lugares com o mapa e os estabelecimentos próximos. As guias «Vídeos» e «Imagens» e o Google Maps continuam funcionando.</p>
+        </details>
+        <details>
+          <summary>Como tiro as pesquisas relacionadas?</summary>
+          <p>Na extensão <strong>Busca sem IA</strong>, ative «Ocultar “Pesquisas relacionadas”». Somem as sugestões do fim da página e o quadro que aparece embaixo de um resultado quando você volta. A paginação continua.</p>
+        </details>
+        <details>
+          <summary>Como tiro «Discussões e fóruns» ou os resultados do Reddit?</summary>
+          <p>A opção «Ocultar “Discussões e fóruns”» da extensão <strong>Busca sem IA</strong> remove o bloco de conversas do Reddit, Quora e outros fóruns. Se você também não quiser ver os resultados normais do Reddit, adicione <code>reddit.com</code> aos seus sites bloqueados.</p>
+        </details>
+        <h3>Sites bloqueados</h3>
+        <details>
+          <summary>Posso bloquear sites como o Pinterest nos resultados do Google?</summary>
+          <p>Sim. Na extensão <strong>Busca sem IA</strong>, abra «Meus sites bloqueados» e digite o domínio, por exemplo <code>pinterest.com</code>. Os resultados dele somem das suas pesquisas, inclusive os dos subdomínios (br.pinterest.com…). Você pode adicionar até 300 sites e removê-los quando quiser.</p>
+        </details>
+        <h3>Opções avançadas</h3>
+        <details>
+          <summary>O que é o modo «Somente Web» (udm=14)?</summary>
+          <p>É uma opção avançada da extensão <strong>Busca sem IA</strong> que abre suas pesquisas direto na visualização «Web» do Google, que mostra só resultados com links. Para isso, adiciona <code>udm=14</code> ao endereço da pesquisa. Esse modo também remove outros painéis, como o painel de informações ou o clima. Imagens, Notícias, Vídeos, Maps e Shopping continuam iguais. Vem desativado.</p>
+        </details>
+        <details>
+          <summary>Posso ver só páginas anteriores à IA, por exemplo de antes de 2023?</summary>
+          <p>Sim. A opção «Só conteúdo anterior à IA» da extensão <strong>Busca sem IA</strong> adiciona às suas pesquisas o filtro de data do Google para mostrar páginas publicadas antes do dia que você escolher (por padrão, 1º de janeiro de 2023). O Google estima a data de cada página, então pode não ser exato. Vem desativada.</p>
+        </details>
+        <h3>Uso, privacidade e compatibilidade</h3>
+        <details>
+          <summary>A extensão Busca sem IA é grátis?</summary>
+          <p>Sim, a extensão <strong>Busca sem IA</strong> é 100% grátis: sem versão premium, sem funções bloqueadas e sem anúncios. As doações são opcionais.</p>
+        </details>
+        <details>
+          <summary>Ela coleta meus dados ou minhas pesquisas?</summary>
+          <p>Não. A extensão <strong>Busca sem IA</strong> não coleta, não envia e não vende nenhum dado, não faz requisições à internet e não tem análise de uso. Só lê a página de resultados do Google no seu navegador para ocultar o que você escolheu.</p>
+        </details>
+        <details>
+          <summary>Posso ver o que foi ocultado ou pausar a extensão?</summary>
+          <p>Sim. Com a extensão <strong>Busca sem IA</strong>, aparece um aviso pequeno na página do Google, «N itens ocultados · Mostrar», que deixa você ver o que foi ocultado, marcado com uma borda pontilhada. E o botão do ícone na barra pausa tudo na hora, sem perder sua configuração.</p>
+        </details>
+        <details>
+          <summary>Minha configuração fica salva em todos os meus computadores?</summary>
+          <p>Se você usa a sincronização do Chrome, as opções e os sites bloqueados da extensão <strong>Busca sem IA</strong> ficam salvos na sua conta e aparecem nos seus outros computadores. Você também pode exportá-los para um arquivo e importá-los em outro navegador.</p>
+        </details>
+        <details>
+          <summary>Funciona com o Google do meu país?</summary>
+          <p>Sim. A extensão <strong>Busca sem IA</strong> funciona em mais de 40 domínios do Google, como google.com.br, google.pt, google.com, google.es e google.com.mx, com o Google em português, espanhol ou inglês.</p>
+        </details>
+        <details>
+          <summary>Funciona no Edge, Brave ou Opera?</summary>
+          <p>Esses navegadores são baseados no Chrome e aceitam as extensões dele, então a extensão <strong>Busca sem IA</strong> deve funcionar, embora tenha sido testada no Chrome. Ela só age quando você pesquisa no Google.</p>
+        </details>
+        <details>
+          <summary>Funciona no celular?</summary>
+          <p>Não. O Chrome para Android e para iPhone não aceita extensões, então a extensão <strong>Busca sem IA</strong> funciona só no Chrome do computador.</p>
+        </details>
+        <details>
+          <summary>O que acontece se o Google mudar a página?</summary>
+          <p>O Google muda a página com frequência. A extensão <strong>Busca sem IA</strong> é revisada todo mês e atualizada quando necessário. Se algo deixar de ser ocultado, você pode <a href="https://github.com/clarionida/buscar-sin-ia/issues/new?template=problema.yml">relatar</a> pelo link «Relatar um problema» nas opções.</p>
+        </details>
+        <details>
+          <summary>Qual a diferença entre o Busca sem IA e outras extensões?</summary>
+          <p>A extensão <strong>Busca sem IA</strong> foi pensada primeiro para quem fala espanhol e português, não tira só a IA (também anúncios, compras e outras seções), deixa você escolher o que ocultar um por um, inclui uma lista de sites bloqueados, não rastreia nada e tem o código público no GitHub.</p>
+        </details>
+        <!-- FAQ:FIN -->
+      </div>
+    </section>
+
+    <section id="instalar" class="install">
+      <div class="wrap">
+        <h2>Instalar</h2>
+        <p><a class="btn primary" href="https://chromewebstore.google.com/detail/buscar-sin-ia-oculta-res%C3%BA/hmbaofnfomhejkchpkagegccghmdhjjc">Adicionar ao Chrome pela Chrome Web Store</a></p>
+        <p>Instala com um clique e se atualiza sozinha. É a forma recomendada.</p>
+        <p>Se preferir, você também pode instalar manualmente:</p>
+        <ol>
+          <li>Baixe o projeto: <a href="https://github.com/clarionida/buscar-sin-ia/archive/refs/heads/main.zip">baixar .zip</a>.</li>
+          <li>Descompacte e guarde a pasta em um lugar fixo, por exemplo em Documentos.</li>
+          <li>No Chrome, abra <code>chrome://extensions</code> e ative o <strong>Modo do desenvolvedor</strong> (canto superior direito).</li>
+          <li>Clique em <strong>Carregar sem compactação</strong> e escolha a pasta que contém o arquivo <code>manifest.json</code>.</li>
+          <li>Fixe o ícone pelo menu da peça de quebra-cabeça.</li>
+        </ol>
+        <p class="note">Não apague nem mova a pasta depois: o Chrome a usa de lá.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <nav aria-label="Links">
+        <a href="https://donate.stripe.com/bJeeVfgHU7Npa1A59ocAo00">Foi útil? Me pague um café ☕</a>
+        <a href="https://github.com/clarionida/buscar-sin-ia/issues/new?template=problema.yml">Relatar um problema</a>
+        <a href="https://github.com/clarionida/buscar-sin-ia/blob/main/PRIVACY.md">Privacidade</a>
+        <a href="https://github.com/clarionida/buscar-sin-ia">Código no GitHub</a>
+      </nav>
+      <p>Tudo é grátis. Doar é opcional.</p>
+      <p class="made">Feito com carinho por Clariónida</p>
+      <p class="tm">Extensão independente, sem relação com a Google LLC. Google e Chrome são marcas comerciais da Google LLC.</p>
+    </div>
+  </footer>
+</body>
+</html>
