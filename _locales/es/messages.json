@@ -301,6 +301,13 @@
   "researchSuggestHint": {
     "message": "Se abre un formulario en GitHub, en una pestaña nueva (necesitas una cuenta gratuita). Clariónida revisa cada sugerencia."
   },
+  "researchSupportText": {
+    "message": "Mantener esta lista lleva trabajo. Si te sirve,",
+    "description": "Línea discreta de apoyo al final del modo investigación"
+  },
+  "researchSupportLink": {
+    "message": "puedes invitarme un café ☕"
+  },
   "typeResearch": {
     "message": "Fuera de tus fuentes"
   },

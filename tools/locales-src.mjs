@@ -93,6 +93,8 @@ const M = [
   ['researchSuggest', '', 'Sugerir una fuente para la lista oficial', 'Suggest a source for the official list', 'Sugerir uma fonte para a lista oficial'],
   ['researchSuggestThis', '', 'Sugerir «$QUERY$»', 'Suggest “$QUERY$”', 'Sugerir “$QUERY$”', { query: '$1' }],
   ['researchSuggestHint', '', 'Se abre un formulario en GitHub, en una pestaña nueva (necesitas una cuenta gratuita). Clariónida revisa cada sugerencia.', 'A GitHub form opens in a new tab (you need a free account). Clariónida reviews every suggestion.', 'Abre um formulário no GitHub, em uma nova aba (você precisa de uma conta gratuita). Clariónida revisa cada sugestão.'],
+  ['researchSupportText', 'Línea discreta de apoyo al final del modo investigación', 'Mantener esta lista lleva trabajo. Si te sirve,', 'Keeping this list up to date takes work. If it helps you,', 'Manter esta lista dá trabalho. Se ela te ajuda,'],
+  ['researchSupportLink', '', 'puedes invitarme un café ☕', 'you can buy me a coffee ☕', 'você pode me pagar um café ☕'],
   ['typeResearch', '', 'Fuera de tus fuentes', 'Outside your sources', 'Fora das suas fontes'],
   ['noticeResearch', '', 'Modo investigación', 'Research mode', 'Modo pesquisa'],
   ['noticeResearchEmpty', '', 'Ningún resultado de esta página es de tus fuentes', 'No result on this page is from your sources', 'Nenhum resultado desta página é das suas fontes'],
@@ -198,6 +200,8 @@ const PT_PT = {
   researchSuggestHint: 'Abre um formulário no GitHub, num novo separador (precisa de uma conta gratuita). Clariónida revê cada sugestão.',
   researchOfficialDesc: 'Lista revista por Clariónida. É atualizada a cada versão da extensão. Desmarque as que não quiser usar: só muda para si.',
   researchCustomDesc: 'Adicione sites que considera confiáveis. Só contam para si.',
+  researchSupportText: 'Manter esta lista dá trabalho. Se lhe é útil,',
+  researchSupportLink: 'pode pagar-me um café ☕',
   optResearchDesc: 'Só verá resultados das fontes abaixo, incluindo as que adicionar.',
   researchWarning: 'Atenção: este modo não muda o que o Google encontra, só esconde o que não vem destas fontes. Por isso, algumas pesquisas vão mostrar poucos resultados ou nenhum. Se acontecer, avance para a página 2 do Google ou carregue em “Mostrar” no aviso do canto inferior esquerdo para ver tudo.'
 };

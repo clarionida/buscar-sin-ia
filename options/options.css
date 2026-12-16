@@ -82,3 +82,4 @@ legend + * { clear: both; }
 .date-hint .btn { font-size: 13px; padding: 4px 10px; }
 .date-hint .btn[aria-pressed="true"] { background: var(--accent-soft); }
 .date-hint .btn:disabled { opacity: .5; cursor: default; }
+.research-support { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 13.5px; color: var(--muted); }
