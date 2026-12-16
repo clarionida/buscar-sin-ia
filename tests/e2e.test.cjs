@@ -198,6 +198,45 @@ const SHOTS = process.env.SHOTS_DIR;
   await ar.waitForTimeout(300);
   assert.strictEqual(await vis(ar, 'n-related'), true, '«También se buscó» vuelve a verse');
 
+  // 7d) Modo investigación: solo resultados de fuentes confiables
+  const setResearch = (patch) => sw.evaluate(async (p) => {
+    const data = await chrome.storage.sync.get('settings');
+    const next = { settings: Object.assign({}, data.settings, p.settings || {}) };
+    if (p.researchCustom) next.researchCustom = p.researchCustom;
+    if (p.researchDisabled) next.researchDisabled = p.researchDisabled;
+    await chrome.storage.sync.set(next);
+  }, patch);
+  await setResearch({ settings: { researchMode: true }, researchCustom: [], researchDisabled: [] });
+  await ar.waitForTimeout(300);
+  assert.strictEqual(await vis(ar, 'n-org1'), true, 'investigación: Wikipedia (fuente oficial) visible');
+  assert.strictEqual(await vis(ar, 'n-org2'), true, 'investigación: National Geographic (fuente oficial) visible');
+  assert.strictEqual(await vis(ar, 'n-org3'), false, 'investigación: Walmart (fuera de las fuentes) oculto');
+  assert.strictEqual(await ar.evaluate(() => document.getElementById('n-org3').getAttribute('data-ari-hidden')), 'research');
+  assert.strictEqual(await vis(ar, 'n-paa'), true, 'investigación: no toca «Más preguntas»');
+  // Fuente propia
+  await setResearch({ researchCustom: ['walmart.com.mx'] });
+  await ar.waitForTimeout(300);
+  assert.strictEqual(await vis(ar, 'n-org3'), true, 'investigación: fuente propia visible');
+  // Desactivar una oficial (y sus subdominios)
+  await setResearch({ researchCustom: [], researchDisabled: ['wikipedia.org'] });
+  await ar.waitForTimeout(300);
+  assert.strictEqual(await vis(ar, 'n-org1'), false, 'investigación: es.wikipedia.org oculto al desactivar wikipedia.org');
+  assert.strictEqual(await vis(ar, 'n-org2'), true, 'investigación: las demás oficiales siguen');
+  // Apagar el modo
+  await setResearch({ settings: { researchMode: false }, researchDisabled: [] });
+  await ar.waitForTimeout(300);
+  assert.strictEqual(await vis(ar, 'n-org3'), true, 'investigación apagada: todo visible');
+  assert.strictEqual(await vis(ar, 'n-org1'), true, 'investigación apagada: Wikipedia visible');
+  // En la pestaña Shopping no se aplica
+  await setResearch({ settings: { researchMode: true } });
+  const shop2 = await context.newPage();
+  await shop2.goto('https://www.google.com.ar/search?q=fotosintesis&udm=28');
+  await shop2.waitForTimeout(400);
+  assert.strictEqual(await vis(shop2, 'n-org3'), true, 'investigación: no se aplica en la pestaña Shopping');
+  await shop2.close();
+  await setResearch({ settings: { researchMode: false } });
+  await ar.waitForTimeout(200);
+
   // 8) Contador local
   await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
   await page.waitForTimeout(2500);

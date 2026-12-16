@@ -38,6 +38,10 @@ Tú eliges qué quieres ocultar. Cada opción se activa o se desactiva con una c
 **Mis sitios bloqueados**
 - Escribe un sitio (por ejemplo, `pinterest.com`) y sus resultados desaparecen, también los de sus subdominios.
 
+**Modo investigación** *(apagado desde el inicio)*
+- Muestra solo resultados de **fuentes confiables**: enciclopedias, diccionarios y academias de la lengua (español, inglés y portugués), revistas científicas, universidades, museos y prensa de calidad. Son más de 480 sitios.
+- En las opciones puedes buscar una fuente con la lupa, desactivar las que no te sirvan, agregar las tuyas o sugerir una para la lista oficial.
+
 **Avanzado** *(apagado desde el inicio)*
 - **Solo Web:** abre tus búsquedas directamente en la vista «Web» de Google.
 - **Solo contenido anterior a la IA:** agrega un filtro de fecha que tú eliges.
@@ -129,7 +133,9 @@ src/content/content.css       Ocultamiento en document_start
 popup/  options/  ui/         Interfaz (popup, opciones, estilos compartidos)
 icons/                        icon.svg, icon-small.svg y PNG de 16/32/48/128
 store/                        Ícono de 512 px, capturas y mosaicos para la tienda
-site/                         Página web (GitHub Pages), publicada por .github/workflows/pages.yml
+site/                         Página web en es/en/pt (GitHub Pages), publicada por .github/workflows/pages.yml
+sources/fuentes-confiables.goggle  ★ Lista oficial del modo investigación (formato Goggle, también sirve en Brave)
+src/sources.js                Esa lista convertida para la extensión (generada, no se edita a mano)
 tools/                        Generadores y empaquetado (no van en el .zip)
 tests/                        Pruebas automáticas y páginas de prueba
 docs/                         Guías (ver abajo)
@@ -144,6 +150,9 @@ npm test                         # pruebas: dominios, reglas DNR y extensión re
 node tools/locales-src.mjs       # regenera _locales a partir de una sola fuente
 node tools/sync-manifest.mjs     # actualiza los dominios de Google en manifest.json
 node tools/render-icons.cjs      # exporta los íconos PNG desde los SVG
+node tools/build-sources.mjs     # convierte sources/fuentes-confiables.goggle en src/sources.js
+node tools/site-faq.mjs          # regenera las preguntas frecuentes de la página web (es/en/pt)
+python3 tools/check-listing.py   # revisa las descripciones de la tienda (sin dominios ni repeticiones)
 bash tools/build-zip.sh          # crea dist/buscar-sin-ia-<versión>.zip para la tienda
 ```
 

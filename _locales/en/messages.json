@@ -201,6 +201,115 @@
       }
     }
   },
+  "groupResearch": {
+    "message": "Research mode"
+  },
+  "researchIntro": {
+    "message": "Shows only results from trusted sources: encyclopedias, dictionaries, scientific journals, universities, museums and quality press. Other regular results are hidden."
+  },
+  "optResearchName": {
+    "message": "Turn on research mode"
+  },
+  "optResearchDesc": {
+    "message": "You’ll only see results from the sources below, including the ones you add."
+  },
+  "researchWarning": {
+    "message": "Google shows about 10 results per page and not all come from these sources: sometimes you’ll see few or none. Go to the next page or click “Show” in the notice to see everything."
+  },
+  "popupResearchName": {
+    "message": "Research mode"
+  },
+  "popupResearchDesc": {
+    "message": "Only results from trusted sources."
+  },
+  "researchOfficialTitle": {
+    "message": "Official sources"
+  },
+  "researchOfficialDesc": {
+    "message": "List reviewed by Clariónida. It’s updated with each version of the extension. Untick the ones you don’t want: it only changes for you."
+  },
+  "researchCount": {
+    "message": "$ACTIVE$ of $TOTAL$ official sources on",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "researchSearchLabel": {
+    "message": "Search for a source"
+  },
+  "researchSearchPlaceholder": {
+    "message": "for example, merriam-webster or wikipedia"
+  },
+  "researchMatches": {
+    "message": "Matches: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchNoMatch": {
+    "message": "“$QUERY$” isn’t on the official list.",
+    "placeholders": {
+      "query": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchEnableAll": {
+    "message": "Turn on all official sources"
+  },
+  "researchCustomTitle": {
+    "message": "Your sources"
+  },
+  "researchCustomDesc": {
+    "message": "Add sites you consider trustworthy. They only count for you."
+  },
+  "researchCustomLabel": {
+    "message": "Source to add"
+  },
+  "researchCustomPlaceholder": {
+    "message": "for example, mysite.com"
+  },
+  "researchCustomEmpty": {
+    "message": "No sources of your own yet."
+  },
+  "researchAlreadyOfficial": {
+    "message": "$SITE$ is already on the official list.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchSuggest": {
+    "message": "Suggest a source for the official list"
+  },
+  "researchSuggestThis": {
+    "message": "Suggest “$QUERY$”",
+    "placeholders": {
+      "query": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchSuggestHint": {
+    "message": "A GitHub form opens in a new tab (you need a free account). Clariónida reviews every suggestion."
+  },
+  "typeResearch": {
+    "message": "Outside your sources"
+  },
+  "noticeResearch": {
+    "message": "Research mode"
+  },
+  "noticeResearchEmpty": {
+    "message": "No result on this page is from your sources"
+  },
   "advancedIntro": {
     "message": "These options change the address of your searches. They start off; turn them on only if you know what they do."
   },

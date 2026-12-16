@@ -90,6 +90,7 @@
     ready: false,
     settings: Object.assign({}, CFG.DEFAULT_SETTINGS),
     blockedSites: [],
+    sources: null,              // índice de fuentes del modo investigación
     types: new Set(),
     revealed: false,
     noticeClosed: false,
@@ -200,19 +201,32 @@
     return false;
   }
 
-  /** Contenedor de un resultado normal (para sitios bloqueados). */
+  /**
+   * Por qué ocultar un resultado normal, o null si se queda:
+   *   "blockedSites" → es de un sitio que la persona bloqueó.
+   *   "research"     → el modo investigación está activo y no es de sus fuentes.
+   */
+  function classifyResult(link) {
+    const host = linkHost(link).replace(/^www\./, '');
+    if (!host) return null;
+    if (state.types.has('blockedSites') && U.hostMatches(host, state.blockedSites)) return 'blockedSites';
+    if (state.types.has('research') && state.sources && !U.isSourceAllowed(host, state.sources)) return 'research';
+    return null;
+  }
+
+  /** Contenedor de un resultado normal (sitios bloqueados y modo investigación). */
   function findResultRoot(link) {
     let node = link;
     for (;;) {
       const parent = node.parentElement;
       if (!parent || parent === document.body || parent === html) return null;
       if (parent.matches(SEL.roots) || parent.querySelector(SEL.roots)) return node;
-      // Si el padre trae otro resultado que no está bloqueado, o un bloque con
+      // Si el padre trae otro resultado que se queda visible, o un bloque con
       // encabezado propio (p. ej. "Otras preguntas"), nos quedamos aquí.
       let foreign = false;
       for (const h3 of parent.querySelectorAll(D.organicTitle)) {
         const a = h3.closest('a[href]');
-        if (a && !U.hostMatches(linkHost(a).replace(/^www\./, ''), state.blockedSites)) {
+        if (a && !node.contains(a) && !classifyResult(a)) {
           foreign = true;
           break;
         }
@@ -425,8 +439,10 @@
     }
   }
 
-  function scanBlockedSites(rootNode) {
-    if (!state.types.has('blockedSites') || rootNode.nodeType !== 1) return;
+  /** Resultados normales: sitios bloqueados y modo investigación. */
+  function scanResults(rootNode) {
+    if (rootNode.nodeType !== 1) return;
+    if (!state.types.has('blockedSites') && !state.types.has('research')) return;
     const titles = qsaWithSelf(rootNode, D.organicTitle);
     // El nodo nuevo puede ser un h3 suelto dentro de un link ya existente.
     if (rootNode.matches('h3') && rootNode.closest('a[href]')) titles.push(rootNode);
@@ -434,17 +450,28 @@
       const link = h3.closest('a[href]');
       if (!link || link.closest(HIDDEN_SEL) || link.closest(SEL.nav)) continue;
       if (!inArea(link, 'all')) continue;
-      const host = linkHost(link).replace(/^www\./, '');
-      if (!U.hostMatches(host, state.blockedSites)) continue;
+      const type = classifyResult(link);
+      if (!type) continue;
+      // Las respuestas desplegadas de «Otras preguntas» no son resultados sueltos.
+      if (type === 'research' && h3.closest(SEL.organicExclude)) continue;
       const box = findResultRoot(link);
-      if (box) hide(box, 'blockedSites');
+      if (box) hide(box, type);
     }
+  }
+
+  /** Cuántos resultados normales siguen visibles en la columna central. */
+  function visibleResults() {
+    let n = 0;
+    for (const h3 of document.querySelectorAll(D.organicTitle)) {
+      if (!h3.closest(SEL.organicExclude) && inArea(h3, 'main')) n++;
+    }
+    return n;
   }
 
   function scanNode(rootNode) {
     scanSelectors(rootNode);
     scanLabels(rootNode);
-    scanBlockedSites(rootNode);
+    scanResults(rootNode);
   }
 
   // ------------------------------------------------- MutationObserver agrupado
@@ -508,6 +535,7 @@
       const st = await U.loadState();
       state.settings = st.settings;
       state.blockedSites = st.blockedSites;
+      state.sources = U.sourceIndex(st);
     } catch (_) {
       // Si no se puede leer (p. ej. extensión recién actualizada), quedan los predeterminados.
     }
@@ -517,7 +545,9 @@
 
   try {
     chrome.storage.onChanged.addListener((changes, area) => {
-      if (area === 'sync' && (changes.settings || changes.blockedSites)) loadAndApply();
+      if (area === 'sync' && (changes.settings || changes.blockedSites || changes.researchCustom || changes.researchDisabled)) {
+        loadAndApply();
+      }
     });
   } catch (_) { /* contexto invalidado */ }
 
@@ -571,6 +601,8 @@
     }
     .pill.dark { --bg: #2a221d; --fg: #f4ebe3; --muted: #c2b2a5; --line: #4a3b31; --accent: #f2a774; --focus: #f2a774; }
     .msg { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mode { font-weight: 700; color: var(--accent); white-space: nowrap; }
+    .mode::after { content: " ·"; color: var(--muted); font-weight: 400; }
     .sep { color: var(--muted); }
     button {
       font: inherit; color: var(--accent); background: transparent; border: 0; cursor: pointer;
@@ -595,6 +627,9 @@
     pill.setAttribute('role', 'status');
     pill.setAttribute('aria-live', 'polite');
     pill.setAttribute('aria-label', U.t('noticeRegion'));
+    const mode = document.createElement('span');
+    mode.className = 'mode';
+    mode.hidden = true;
     const msg = document.createElement('span');
     msg.className = 'msg';
     const sep = document.createElement('span');
@@ -618,9 +653,9 @@
       state.noticeClosed = true;
       updateNotice();
     });
-    pill.append(msg, sep, toggle, close);
+    pill.append(mode, msg, sep, toggle, close);
     shadow.append(style, pill);
-    host._ari = { msg, toggle };
+    host._ari = { mode, msg, toggle };
     return host;
   }
 
@@ -643,11 +678,18 @@
       state.notice = buildNotice();
       document.body.appendChild(state.notice);
     }
-    const key = (state.revealed ? 'noticeShowing' : 'noticeHidden') + (count === 1 ? 'One' : 'Many');
-    const signature = key + count;
+    const research = state.types.has('research');
+    // Modo investigación sin ningún resultado de tus fuentes en esta página.
+    const empty = research && !state.revealed && visibleResults() === 0 &&
+      document.querySelector('[' + ATTR + '="research"]') !== null;
+    const key = empty ? 'noticeResearchEmpty'
+      : (state.revealed ? 'noticeShowing' : 'noticeHidden') + (count === 1 ? 'One' : 'Many');
+    const signature = key + count + research;
     if (signature === state.lastNotice && !force) return;
     state.lastNotice = signature;
-    const { msg, toggle } = state.notice._ari;
+    const { mode, msg, toggle } = state.notice._ari;
+    mode.hidden = !research;
+    mode.textContent = U.t('noticeResearch');
     msg.textContent = U.t(key, [String(count)]);
     toggle.textContent = U.t(state.revealed ? 'noticeHide' : 'noticeShow');
     toggle.setAttribute('aria-pressed', String(state.revealed));

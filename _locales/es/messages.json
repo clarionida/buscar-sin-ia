@@ -201,6 +201,115 @@
       }
     }
   },
+  "groupResearch": {
+    "message": "Modo investigación"
+  },
+  "researchIntro": {
+    "message": "Muestra solo resultados de fuentes confiables: enciclopedias, diccionarios, revistas científicas, universidades, museos y prensa de calidad. Los demás resultados normales se ocultan."
+  },
+  "optResearchName": {
+    "message": "Activar el modo investigación"
+  },
+  "optResearchDesc": {
+    "message": "Solo verás resultados de las fuentes de abajo, incluidas las que agregues tú."
+  },
+  "researchWarning": {
+    "message": "Google muestra unos 10 resultados por página y no todos son de estas fuentes: a veces verás pocos o ninguno. Pasa a la página siguiente o pulsa «Mostrar» en el aviso para ver todo."
+  },
+  "popupResearchName": {
+    "message": "Modo investigación"
+  },
+  "popupResearchDesc": {
+    "message": "Solo resultados de fuentes confiables."
+  },
+  "researchOfficialTitle": {
+    "message": "Fuentes oficiales"
+  },
+  "researchOfficialDesc": {
+    "message": "Lista revisada por Clariónida. Se actualiza con cada versión de la extensión. Desmarca las que no quieras usar: solo cambia para ti."
+  },
+  "researchCount": {
+    "message": "$ACTIVE$ de $TOTAL$ fuentes oficiales activas",
+    "placeholders": {
+      "active": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "researchSearchLabel": {
+    "message": "Buscar una fuente"
+  },
+  "researchSearchPlaceholder": {
+    "message": "por ejemplo, rae.es o wikipedia"
+  },
+  "researchMatches": {
+    "message": "Coincidencias: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchNoMatch": {
+    "message": "«$QUERY$» no está en la lista oficial.",
+    "placeholders": {
+      "query": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchEnableAll": {
+    "message": "Activar todas las oficiales"
+  },
+  "researchCustomTitle": {
+    "message": "Tus fuentes"
+  },
+  "researchCustomDesc": {
+    "message": "Agrega sitios que tú consideras confiables. Solo cuentan para ti."
+  },
+  "researchCustomLabel": {
+    "message": "Fuente para agregar"
+  },
+  "researchCustomPlaceholder": {
+    "message": "por ejemplo, misitio.com"
+  },
+  "researchCustomEmpty": {
+    "message": "No hay fuentes propias todavía."
+  },
+  "researchAlreadyOfficial": {
+    "message": "$SITE$ ya está en la lista oficial.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchSuggest": {
+    "message": "Sugerir una fuente para la lista oficial"
+  },
+  "researchSuggestThis": {
+    "message": "Sugerir «$QUERY$»",
+    "placeholders": {
+      "query": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchSuggestHint": {
+    "message": "Se abre un formulario en GitHub, en una pestaña nueva (necesitas una cuenta gratuita). Clariónida revisa cada sugerencia."
+  },
+  "typeResearch": {
+    "message": "Fuera de tus fuentes"
+  },
+  "noticeResearch": {
+    "message": "Modo investigación"
+  },
+  "noticeResearchEmpty": {
+    "message": "Ningún resultado de esta página es de tus fuentes"
+  },
   "advancedIntro": {
     "message": "Estas opciones cambian la dirección de tus búsquedas. Están apagadas de inicio; actívalas solo si sabes lo que hacen."
   },

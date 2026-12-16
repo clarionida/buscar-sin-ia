@@ -43,6 +43,10 @@ OTRAS SECCIONES DE LA PÁGINA
 MIS SITIOS BLOQUEADOS
 • Escribe el sitio que no quieres ver (por ejemplo, Pinterest) y sus resultados desaparecen, también los de sus subdominios.
 
+MODO INVESTIGACIÓN (apagado de inicio)
+• Muestra solo resultados de fuentes confiables: enciclopedias, diccionarios, revistas científicas, universidades, museos y prensa de calidad.
+• Busca en la lista, desactiva las fuentes que no te sirvan, agrega las tuyas o sugiere nuevas.
+
 AVANZADO (apagado de inicio)
 • Modo «Solo Web»: abre tus búsquedas directamente en la vista «Web».
 • «Solo contenido anterior a la IA»: agrega un filtro de fecha que tú eliges.
@@ -100,6 +104,10 @@ OTHER SECTIONS OF THE PAGE
 
 MY BLOCKED SITES
 • Type a site you don’t want to see (for example, Pinterest) and its results disappear, subdomains included.
+
+RESEARCH MODE (off by default)
+• Shows only results from trusted sources: encyclopedias, dictionaries, scientific journals, universities, museums and quality press.
+• Search the list, turn off the sources you don’t need, add your own or suggest new ones.
 
 ADVANCED (off by default)
 • “Web only” mode: opens your searches straight in the “Web” view.
@@ -159,6 +167,10 @@ OUTRAS SEÇÕES DA PÁGINA
 
 MEUS SITES BLOQUEADOS
 • Digite o site que você não quer ver (por exemplo, Pinterest) e os resultados dele somem, inclusive dos subdomínios.
+
+MODO PESQUISA (desativado no início)
+• Mostra só resultados de fontes confiáveis: enciclopédias, dicionários, revistas científicas, universidades, museus e imprensa de qualidade.
+• Busque na lista, desative as fontes que não servem, adicione as suas ou sugira novas.
 
 AVANÇADO (desativado no início)
 • Modo “Somente Web”: abre suas buscas direto na visualização “Web”.

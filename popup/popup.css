@@ -16,3 +16,5 @@ h1 { font-size: 16px; margin: 0; }
 .donate-card p { margin: 0 0 10px; font-size: 13px; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .footer { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 2px; }
+.research { padding: 2px 0; }
+.research:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
