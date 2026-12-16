@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const REPORT = 'https://github.com/clarionida/buscar-sin-ia/issues/new?template=problema.yml';
+const STORE = 'https://chromewebstore.google.com/detail/buscar-sin-ia-oculta-res%C3%BA/hmbaofnfomhejkchpkagegccghmdhjjc';
 
 // El nombre siempre va como «la extensión Buscar sin IA» y en negritas: así se
 // entiende que es un nombre, y cada respuesta tiene sentido por sí sola (las IAs
@@ -22,7 +23,7 @@ const FAQ = {
   es: [
     { title: 'Inteligencia artificial', items: [
       ['¿Cómo quito el resumen de IA de Google?',
-        `Instala la extensión gratuita ${ES} en Chrome. Desde ese momento, el bloque «Resumen de IA», «Vista creada con IA» o «Visión general creada por IA» deja de aparecer en tus búsquedas de Google, y el resto de los resultados se queda igual.`],
+        `Instala la extensión gratuita ${ES} en Chrome desde la <a href="${STORE}">Chrome Web Store</a>. Desde ese momento, el bloque «Resumen de IA», «Vista creada con IA» o «Visión general creada por IA» deja de aparecer en tus búsquedas de Google, y el resto de los resultados se queda igual.`],
       ['¿Cómo quito el «Modo IA» de Google?',
         `La extensión ${ES} oculta la pestaña «Modo IA» de la barra de pestañas y su botón junto a la caja de búsqueda. Viene activado desde el inicio.`],
       ['¿Se puede desactivar la IA de Google sin instalar nada?',
@@ -81,7 +82,7 @@ const FAQ = {
   en: [
     { title: 'Artificial intelligence', items: [
       ['How do I remove the AI Overview from Google?',
-        `Install the free ${EN} extension in Chrome. From then on, the “AI Overview” box no longer appears in your Google searches, and the rest of the results stay the same.`],
+        `Install the free ${EN} extension in Chrome from the <a href="${STORE}">Chrome Web Store</a>. From then on, the “AI Overview” box no longer appears in your Google searches, and the rest of the results stay the same.`],
       ['How do I remove Google’s “AI Mode”?',
         `The ${EN} extension hides the “AI Mode” tab and its button next to the search box. It’s on by default.`],
       ['Can I turn off Google’s AI without installing anything?',
