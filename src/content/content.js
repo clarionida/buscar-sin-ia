@@ -129,6 +129,34 @@
     }
   }
 
+  const DOMAIN_RE = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
+
+  /**
+   * Dominio que Google muestra en el resultado («https://es.wikipedia.org › wiki › …»).
+   * Hace falta porque Google a veces usa enlaces intermedios cifrados
+   * («/goto?url=CAES…») que no dicen a qué sitio llevan.
+   */
+  function citeHost(link) {
+    let cite = link.querySelector('cite');
+    for (let p = link.parentElement, i = 0; !cite && p && i < 6; p = p.parentElement, i++) {
+      if (p.matches(SEL.roots)) break;
+      const cites = p.querySelectorAll('cite');
+      if (cites.length === 1) cite = cites[0];
+      else if (cites.length > 1) break; // ya abarca otros resultados
+    }
+    if (!cite) return '';
+    const text = (cite.textContent || '').trim().toLowerCase().replace(/^https?:\/\//, '');
+    const host = text.split(/[\s›/:?#]/)[0].replace(/^www\./, '');
+    return DOMAIN_RE.test(host) ? host : '';
+  }
+
+  /** Sitio real de un resultado normal: el del enlace o, si es un enlace de Google, el que muestra. */
+  function resultHost(link) {
+    const host = linkHost(link);
+    if (host && !isGoogleHost(host)) return host;
+    return citeHost(link);
+  }
+
   function isExternalLink(a) {
     const host = linkHost(a);
     return !!host && !isGoogleHost(host);
@@ -207,8 +235,9 @@
    *   "research"     → el modo investigación está activo y no es de sus fuentes.
    */
   function classifyResult(link) {
-    const host = linkHost(link).replace(/^www\./, '');
-    if (!host) return null;
+    // Si no se sabe de qué sitio es, se deja visible: mejor mostrar de más que esconder algo bueno.
+    const host = resultHost(link).replace(/^www\./, '');
+    if (!host || isGoogleHost(host)) return null;
     if (state.types.has('blockedSites') && U.hostMatches(host, state.blockedSites)) return 'blockedSites';
     if (state.types.has('research') && state.sources && !U.isSourceAllowed(host, state.sources)) return 'research';
     return null;

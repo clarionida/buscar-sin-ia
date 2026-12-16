@@ -213,6 +213,8 @@ const SHOTS = process.env.SHOTS_DIR;
   assert.strictEqual(await vis(ar, 'n-org3'), false, 'investigación: Walmart (fuera de las fuentes) oculto');
   assert.strictEqual(await ar.evaluate(() => document.getElementById('n-org3').getAttribute('data-ari-hidden')), 'research');
   assert.strictEqual(await vis(ar, 'n-paa'), true, 'investigación: no toca «Más preguntas»');
+  assert.strictEqual(await vis(ar, 'n-nocite'), true, 'investigación: enlace cifrado sin dirección visible → se deja visible');
+  assert.strictEqual(await vis(ar, 'n-pin'), false, 'investigación: enlace cifrado de Pinterest (cite) oculto');
   // Fuente propia
   await setResearch({ researchCustom: ['walmart.com.mx'] });
   await ar.waitForTimeout(300);
@@ -222,6 +224,15 @@ const SHOTS = process.env.SHOTS_DIR;
   await ar.waitForTimeout(300);
   assert.strictEqual(await vis(ar, 'n-org1'), false, 'investigación: es.wikipedia.org oculto al desactivar wikipedia.org');
   assert.strictEqual(await vis(ar, 'n-org2'), true, 'investigación: las demás oficiales siguen');
+  // Sitios bloqueados con enlaces cifrados de Google («/goto?url=…»)
+  await setResearch({ settings: { researchMode: false }, researchDisabled: [] });
+  await sw.evaluate(() => chrome.storage.sync.set({ blockedSites: ['pinterest.com'] }));
+  await ar.waitForTimeout(300);
+  assert.strictEqual(await vis(ar, 'n-pin'), false, 'bloqueados: Pinterest con enlace cifrado oculto');
+  assert.strictEqual(await ar.evaluate(() => document.getElementById('n-pin').getAttribute('data-ari-hidden')), 'blockedSites');
+  assert.strictEqual(await vis(ar, 'n-org1'), true, 'bloqueados: Wikipedia con enlace cifrado visible');
+  await sw.evaluate(() => chrome.storage.sync.set({ blockedSites: [] }));
+  await ar.waitForTimeout(200);
   // Apagar el modo
   await setResearch({ settings: { researchMode: false }, researchDisabled: [] });
   await ar.waitForTimeout(300);
