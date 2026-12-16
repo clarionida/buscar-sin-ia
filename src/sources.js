@@ -7,7 +7,7 @@
 (function (root) {
   'use strict';
   root.ARI_SOURCES = Object.freeze({
-    "total": 484,
+    "total": 485,
     "groups": [
       {
         "name": {
@@ -733,7 +733,8 @@
           "pt": "De Clariónida (autora da extensão)"
         },
         "domains": [
-          "clarionida.com"
+          "clarionida.com",
+          "clarionida.substack.com"
         ]
       }
     ]
