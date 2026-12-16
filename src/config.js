@@ -58,8 +58,8 @@
   /** Google Académico: el recuadro ofrece abrir ahí la misma búsqueda (solo un enlace). */
   const SCHOLAR_URL = 'https://scholar.google.com/scholar';
 
-  /** Con el modo investigación, el recuadro aparece si quedan esta cantidad de resultados o menos. */
-  const RESEARCH_CARD_MAX_RESULTS = 3;
+  /** Con el modo investigación, el recuadro aparece si quedan esta cantidad de resultados o menos (Google trae unos 10 por página). */
+  const RESEARCH_CARD_MAX_RESULTS = 6;
 
   /** Máximo de fuentes propias y de fuentes oficiales desactivadas por persona. */
   const MAX_CUSTOM_SOURCES = 300;
