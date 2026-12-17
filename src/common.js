@@ -237,6 +237,8 @@
     }
     // El modo investigación oculta también todos los recuadros de Google.
     if (settings.researchMode === true) for (const type of CFG.RESEARCH_HIDES) set.add(type);
+    // El modo enfoque también: solo quedan los resultados.
+    if (settings.focusMode === true) for (const type of CFG.FOCUS_HIDES) set.add(type);
     return set;
   }
 

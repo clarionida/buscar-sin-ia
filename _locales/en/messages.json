@@ -226,7 +226,7 @@
     "message": "Turn on focus mode"
   },
   "optFocusDesc": {
-    "message": "Each result shows only the site’s icon and name, its address, the title and its text. Boxes between results (videos, questions, maps…), per-result buttons, the right-hand column, the footer and animations are removed. “Show”, in the notice at the bottom, brings back Google’s view."
+    "message": "Each result shows only the site’s icon and name, its address, the title and its text. All of Google’s boxes (AI Overview, ads, videos, questions, “People also search for”…) are removed, even if they aren’t ticked under “What to hide”. So are per-result buttons, the right-hand column, the footer and animations. “Show”, in the notice at the bottom, brings back Google’s view."
   },
   "focusSizeLabel": {
     "message": "Text size"

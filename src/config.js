@@ -142,6 +142,12 @@
     'videos', 'images', 'places', 'forums', 'relatedSearches'
   ]);
 
+  /**
+   * El modo enfoque oculta los mismos recuadros: la idea es que solo queden
+   * los resultados (así no aparece, por ejemplo, «También se buscó» al final).
+   */
+  const FOCUS_HIDES = RESEARCH_HIDES;
+
   /** Qué opción activa cada tipo. "blockedSites" se activa si la lista no está vacía. */
   const TYPE_SETTING = Object.freeze({
     aiOverview: 'hideAiOverview',
@@ -443,6 +449,7 @@
     FOCUS_TEXT_SIZES,
     BLOCK_TYPES,
     RESEARCH_HIDES,
+    FOCUS_HIDES,
     TYPE_SETTING,
     DETECTION
   });

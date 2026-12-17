@@ -226,7 +226,7 @@
     "message": "Activar el modo enfoque"
   },
   "optFocusDesc": {
-    "message": "Cada resultado muestra solo el ícono y nombre del sitio, la dirección, el título y su texto. Se quitan los recuadros entre resultados (videos, preguntas, mapas…), los botones de cada resultado, la columna derecha, el pie de página y las animaciones. «Mostrar», en el aviso de abajo, vuelve a la vista de Google."
+    "message": "Cada resultado muestra solo el ícono y nombre del sitio, la dirección, el título y su texto. Se quitan todos los recuadros de Google (resumen de IA, anuncios, videos, preguntas, «También se buscó»…), aunque no estén marcados en «Qué ocultar». También se quitan los botones de cada resultado, la columna derecha, el pie de página y las animaciones. «Mostrar», en el aviso de abajo, vuelve a la vista de Google."
   },
   "focusSizeLabel": {
     "message": "Tamaño de letra"

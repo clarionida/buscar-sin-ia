@@ -304,8 +304,12 @@ const SHOTS = process.env.SHOTS_DIR;
   await focus.waitForTimeout(300);
   assert.strictEqual(await focus.evaluate(() => document.documentElement.hasAttribute('data-ari-focus')), false, 'enfoque: apagado de inicio');
   assert.strictEqual(await vis(focus, 'rhs'), true, 'enfoque apagado: columna derecha visible');
+  await setSettings({ hideRelatedSearches: false });
+  await focus.waitForTimeout(300);
+  assert.strictEqual(await vis(focus, 'b-related'), true, 'enfoque apagado: «También se buscó» visible si no está marcado');
   await setSettings({ focusMode: true, focusTextSize: 'large', focusDyslexicFont: true });
   await focus.waitForTimeout(400);
+  assert.strictEqual(await vis(focus, 'b-related'), false, 'enfoque: oculta «También se buscó» aunque no esté marcado');
   const f = await focus.evaluate(async () => {
     await document.fonts.ready;
     const rso = document.getElementById('rso');
@@ -363,6 +367,7 @@ const SHOTS = process.env.SHOTS_DIR;
   assert.strictEqual(await focus.evaluate(() => !!document.querySelector('[data-ari-focus-list]') || document.documentElement.hasAttribute('data-ari-focuslist')), false, 'enfoque apagado: sin lista');
   assert.strictEqual(await focus.evaluate(() => getComputedStyle(document.getElementById('rso')).visibility), 'visible', 'enfoque apagado: vuelve la lista de Google');
   assert.strictEqual(await vis(focus, 'rhs'), true, 'enfoque apagado: vuelve la columna derecha');
+  assert.strictEqual(await vis(focus, 'b-related'), true, 'enfoque apagado: vuelve «También se buscó» (la opción sigue desmarcada)');
   await focus.close();
 
   // 8) Contador local

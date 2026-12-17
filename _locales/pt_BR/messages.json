@@ -226,7 +226,7 @@
     "message": "Ativar o modo foco"
   },
   "optFocusDesc": {
-    "message": "Cada resultado mostra só o ícone e o nome do site, o endereço, o título e o texto. Somem os quadros entre os resultados (vídeos, perguntas, mapas…), os botões de cada resultado, a coluna da direita, o rodapé e as animações. “Mostrar”, no aviso de baixo, volta à visualização do Google."
+    "message": "Cada resultado mostra só o ícone e o nome do site, o endereço, o título e o texto. Somem todos os quadros do Google (visão geral de IA, anúncios, vídeos, perguntas, «Pesquisas relacionadas»…), mesmo que não estejam marcados em «O que ocultar». Também somem os botões de cada resultado, a coluna da direita, o rodapé e as animações. “Mostrar”, no aviso de baixo, volta à visualização do Google."
   },
   "focusSizeLabel": {
     "message": "Tamanho da letra"

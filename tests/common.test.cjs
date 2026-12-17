@@ -77,4 +77,15 @@ assert.ok(U.hostInSet('a.b.rae.es', new Set(['rae.es'])) && !U.hostInSet('evil.e
   assert.strictEqual(U.reviewDue(st, 500, t0, t0 + 400 * DAY), false, 'reseña: «Ya dejé una» o «Dejar una reseña» la apagan');
 }
 
+// Modos que ocultan todos los recuadros de Google sin tocar las opciones guardadas
+{
+  const C = globalThis.ARI_CONFIG;
+  const base = Object.assign({}, C.DEFAULT_SETTINGS, { hideRelatedSearches: false, hidePeopleAlsoAsk: false });
+  assert.strictEqual(U.enabledTypes(base, []).has('relatedSearches'), false, 'tipos: sin modos respeta la opción desmarcada');
+  const foc = U.enabledTypes(Object.assign({}, base, { focusMode: true }), []);
+  for (const t of C.FOCUS_HIDES) assert.ok(foc.has(t), 'tipos: el modo enfoque oculta ' + t);
+  assert.strictEqual(foc.has('research'), false, 'tipos: el modo enfoque no activa el modo investigación');
+  assert.strictEqual(U.enabledTypes(Object.assign({}, base, { focusMode: true, enabled: false }), []).size, 0, 'tipos: con la extensión apagada no oculta nada');
+}
+
 console.log('common: todas las pruebas pasaron');
