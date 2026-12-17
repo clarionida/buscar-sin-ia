@@ -559,7 +559,7 @@
     "message": "Modes"
   },
   "popupMoreOptionsDesc": {
-    "message": "Videos, forums, blocked sites, text and more"
+    "message": "Shopping, videos, “People also ask” and more"
   },
   "popupMoreOptions": {
     "message": "More options"
@@ -583,7 +583,7 @@
     }
   },
   "donatePromptBody": {
-    "message": "It’s free and will stay free. If it’s helped you, you can support it with a coffee."
+    "message": "It’s free and will stay free. If it’s helped you, you can chip in for a coffee."
   },
   "reviewPromptTitle": {
     "message": "Is Search Without AI working for you?",

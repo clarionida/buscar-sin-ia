@@ -559,7 +559,7 @@
     "message": "Modos"
   },
   "popupMoreOptionsDesc": {
-    "message": "Vídeos, fóruns, sites bloqueados, letra e mais"
+    "message": "Compras, vídeos, perguntas, letra e mais"
   },
   "popupMoreOptions": {
     "message": "Mais opções"
@@ -583,7 +583,7 @@
     }
   },
   "donatePromptBody": {
-    "message": "É grátis e vai continuar assim. Se foi útil, você pode apoiá-la com um café."
+    "message": "É grátis e vai continuar assim. Se foi útil, você pode apoiar com um café."
   },
   "reviewPromptTitle": {
     "message": "O Busca sem IA está sendo útil?",
