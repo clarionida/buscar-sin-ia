@@ -4,9 +4,11 @@
  * Depende de src/config.js (globalThis.ARI_CONFIG).
  *
  * Almacenamiento:
- *   chrome.storage.sync  → "settings", "blockedSites", "donationPromptDismissed",
- *                          "researchCustom" (fuentes propias), "researchDisabled" (oficiales desactivadas)
- *   chrome.storage.local → "stats" (contador local; nunca sale del navegador)
+ *   chrome.storage.sync  → "settings", "blockedSites", "researchCustom" (fuentes propias),
+ *                          "researchDisabled" (oficiales desactivadas) y el estado de los avisos
+ *                          del popup: "donationPromptDismissed", "donationNextAt", "donationBaseline",
+ *                          "reviewPromptDismissed", "reviewStage"
+ *   chrome.storage.local → "stats" (contador local) e "installedAt"; nunca salen del navegador
  */
 (function (root) {
   'use strict';
@@ -153,19 +155,62 @@
       out[key] = typeof v === typeof def ? v : def;
     }
     out.beforeDate = sanitizeBeforeDate(out.beforeDate);
+    if (!Object.prototype.hasOwnProperty.call(CFG.FOCUS_TEXT_SIZES, out.focusTextSize)) {
+      out.focusTextSize = CFG.DEFAULT_SETTINGS.focusTextSize;
+    }
     return out;
   }
 
   /** Lee configuración, sitios bloqueados y estado del aviso de donación. */
   async function loadState() {
-    const data = await chrome.storage.sync.get(['settings', 'blockedSites', 'donationPromptDismissed', 'researchCustom', 'researchDisabled']);
+    const data = await chrome.storage.sync.get(['settings', 'blockedSites', 'donationPromptDismissed', 'reviewPromptDismissed',
+      'donationNextAt', 'donationBaseline', 'reviewStage', 'researchCustom', 'researchDisabled']);
     return {
       settings: sanitizeSettings(data.settings),
       blockedSites: sanitizeSites(data.blockedSites),
       donationPromptDismissed: data.donationPromptDismissed === true,
+      reviewPromptDismissed: data.reviewPromptDismissed === true,
+      donationNextAt: Number.isSafeInteger(data.donationNextAt) && data.donationNextAt > 0 ? data.donationNextAt : 0,
+      donationBaseline: Number.isSafeInteger(data.donationBaseline) && data.donationBaseline > 0 ? data.donationBaseline : 0,
+      reviewStage: Number.isSafeInteger(data.reviewStage) && data.reviewStage > 0 ? data.reviewStage : 0,
       researchCustom: sanitizeSites(data.researchCustom, CFG.MAX_CUSTOM_SOURCES),
       researchDisabled: sanitizeSites(data.researchDisabled, officialSources().length || CFG.MAX_CUSTOM_SOURCES)
     };
+  }
+
+  // ------------------------------------------------ avisos del popup (donación y reseña)
+  const DAY = 86400000;
+
+  /** true si toca mostrar el mensaje de donación (ver DONATION_* en config.js). */
+  function donationDue(st, total, now) {
+    if (st.donationPromptDismissed || total < CFG.DONATION_PROMPT_THRESHOLD) return false;
+    if (now < (st.donationNextAt || 0)) return false;
+    // La primera vez basta el umbral; después, que se haya seguido usando.
+    return !st.donationBaseline || total - st.donationBaseline >= CFG.DONATION_REPEAT_MIN_HIDDEN;
+  }
+
+  /** Lo que se guarda al responder el mensaje de donación. */
+  function donationAnswer(answer, total, now) {
+    if (answer === 'never') return { donationPromptDismissed: true };
+    const days = answer === 'support' ? CFG.DONATION_AFTER_SUPPORT_DAYS : CFG.DONATION_REPEAT_DAYS;
+    return { donationNextAt: now + days * DAY, donationBaseline: Math.max(1, total) };
+  }
+
+  /** true si toca pedir una reseña (ver REVIEW_* en config.js). */
+  function reviewDue(st, total, installedAt, now) {
+    const stage = st.reviewStage || 0;
+    if (st.reviewPromptDismissed || stage >= CFG.REVIEW_PROMPT_DAYS.length) return false;
+    if (!Number.isSafeInteger(installedAt) || total < CFG.REVIEW_PROMPT_MIN_HIDDEN) return false;
+    return (now - installedAt) / DAY >= CFG.REVIEW_PROMPT_DAYS[stage];
+  }
+
+  /** Lo que se guarda al responder el de reseña: «Ahora no» salta a la próxima fecha que aún no llega. */
+  function reviewAnswer(answer, installedAt, now) {
+    if (answer !== 'later') return { reviewPromptDismissed: true };
+    const days = Number.isSafeInteger(installedAt) ? (now - installedAt) / DAY : 0;
+    let stage = CFG.REVIEW_PROMPT_DAYS.findIndex((d) => d > days);
+    if (stage < 0) stage = CFG.REVIEW_PROMPT_DAYS.length;
+    return { reviewStage: stage };
   }
 
   /** Cambia una o varias opciones y guarda. */
@@ -190,6 +235,10 @@
       const key = CFG.TYPE_SETTING[type];
       if (key ? settings[key] === true : blockedSites.length > 0) set.add(type);
     }
+    // El modo investigación oculta también todos los recuadros de Google.
+    if (settings.researchMode === true) for (const type of CFG.RESEARCH_HIDES) set.add(type);
+    // El modo enfoque también: solo quedan los resultados.
+    if (settings.focusMode === true) for (const type of CFG.FOCUS_HIDES) set.add(type);
     return set;
   }
 
@@ -246,6 +295,10 @@
     hostMatches,
     sanitizeSettings,
     loadState,
+    donationDue,
+    donationAnswer,
+    reviewDue,
+    reviewAnswer,
     updateSettings,
     saveBlockedSites,
     officialSources,

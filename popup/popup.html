@@ -23,34 +23,62 @@
 
     <section class="card" aria-labelledby="mainOptionsTitle" id="mainOptions">
       <h2 id="mainOptionsTitle" class="section-title" data-i18n="popupMainOptions">Qué ocultar</h2>
-      <label class="option">
+      <label class="option hide-opt">
         <input type="checkbox" data-setting="hideAiOverview" aria-describedby="d-ai">
         <span class="name" data-i18n="optAiOverviewName"></span>
-        <span class="desc" id="d-ai" data-i18n="optAiOverviewDesc"></span>
+        <span class="desc" id="d-ai" data-i18n="popupAiOverviewDesc"></span>
       </label>
-      <label class="option">
+      <label class="option hide-opt">
         <input type="checkbox" data-setting="hideAiMode" aria-describedby="d-aimode">
         <span class="name" data-i18n="optAiModeName"></span>
         <span class="desc" id="d-aimode" data-i18n="optAiModeDesc"></span>
       </label>
-      <label class="option">
+      <label class="option hide-opt">
         <input type="checkbox" data-setting="hideAds" aria-describedby="d-ads">
         <span class="name" data-i18n="optAdsName"></span>
         <span class="desc" id="d-ads" data-i18n="optAdsDesc"></span>
       </label>
     </section>
 
-    <section class="card research" aria-label="Modo investigación" data-i18n-aria-label="popupResearchName">
-      <label class="option">
+    <section class="card modes" aria-labelledby="modesTitle">
+      <h2 id="modesTitle" class="section-title" data-i18n="popupModesTitle">Modos</h2>
+      <label class="option mode">
         <input type="checkbox" data-setting="researchMode" aria-describedby="d-research">
         <span class="name"><span aria-hidden="true">🔎 </span><span data-i18n="popupResearchName">Modo investigación</span></span>
         <span class="desc" id="d-research" data-i18n="popupResearchDesc"></span>
       </label>
+      <label class="option mode">
+        <input type="checkbox" data-setting="focusMode" aria-describedby="d-focus">
+        <span class="name"><span aria-hidden="true">📖 </span><span data-i18n="popupFocusName">Modo enfoque</span></span>
+        <span class="desc" id="d-focus" data-i18n="popupFocusDesc"></span>
+      </label>
     </section>
 
-    <section class="counter card" aria-live="polite">
+    <button type="button" class="card more" id="moreOptions" aria-describedby="moreOptionsDesc">
+      <span class="more-icon" aria-hidden="true">⚙︎</span>
+      <span class="more-text">
+        <span class="more-name" data-i18n="popupMoreOptions">Más opciones</span>
+        <span class="more-desc" id="moreOptionsDesc" data-i18n="popupMoreOptionsDesc"></span>
+      </span>
+      <span class="more-arrow" aria-hidden="true">›</span>
+    </button>
+
+    <p class="counter" aria-live="polite">
       <span class="count" id="total">0</span>
-      <span class="note" data-i18n="popupCounterLabel">Elementos ocultados en total</span>
+      <span data-i18n="popupCounterLabel">Elementos ocultados en total</span>
+    </p>
+
+    <section class="card donate-card" id="reviewPrompt" hidden aria-labelledby="reviewTitle">
+      <h2 id="reviewTitle" class="donate-title" data-i18n="reviewPromptTitle">¿Te está sirviendo Buscar sin IA?</h2>
+      <p data-i18n="reviewPromptBody"></p>
+      <div class="row">
+        <a class="btn primary" id="reviewGo" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="reviewPromptGo">Dejar una reseña</span>
+          <span class="visually-hidden" data-i18n="newTabHint"></span>
+        </a>
+        <button type="button" class="btn subtle" id="reviewLater" data-i18n="promptLater">Ahora no</button>
+        <button type="button" class="btn subtle quiet" id="reviewDone" data-i18n="reviewPromptDone">Ya dejé una</button>
+      </div>
     </section>
 
     <section class="card donate-card" id="donatePrompt" hidden aria-labelledby="donateTitle">
@@ -61,12 +89,12 @@
           <span data-i18n="donateSupport">Apoyar</span>
           <span class="visually-hidden" data-i18n="newTabHint"></span>
         </a>
-        <button type="button" class="btn subtle" id="donateDismiss" data-i18n="donateDismiss">No volver a mostrar</button>
+        <button type="button" class="btn subtle" id="donateLater" data-i18n="promptLater">Ahora no</button>
+        <button type="button" class="btn subtle quiet" id="donateDismiss" data-i18n="donateDismiss">No volver a mostrar</button>
       </div>
     </section>
 
     <footer class="footer">
-      <button type="button" class="btn" id="moreOptions" data-i18n="popupMoreOptions">Más opciones</button>
       <div class="footer-links">
         <a class="donate" data-donate>
           <span data-i18n="donateLink"></span>

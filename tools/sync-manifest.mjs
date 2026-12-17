@@ -30,5 +30,8 @@ const manifest = JSON.parse(readFileSync(file, 'utf8'));
 const patterns = GOOGLE_DOMAINS.map((d) => `https://www.${d}/*`);
 manifest.host_permissions = patterns;
 manifest.content_scripts[0].matches = patterns;
+// Letra del modo enfoque: solo la pueden pedir las páginas de Google, y con
+// use_dynamic_url la dirección cambia en cada sesión (no sirve para detectar la extensión).
+manifest.web_accessible_resources = [{ resources: ['fonts/*.woff2'], matches: patterns, use_dynamic_url: true }];
 writeFileSync(file, JSON.stringify(manifest, null, 2) + '\n');
 console.log(`manifest.json: ${patterns.length} dominios`);

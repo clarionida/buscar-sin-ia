@@ -130,6 +130,10 @@
           <span class="desc" id="d-research" data-i18n="optResearchDesc"></span>
         </label>
         <p class="warning" id="w-research" data-i18n="researchWarning"></p>
+        <div class="tip pad">
+          <p class="tip-title"><span aria-hidden="true">🌐 </span><span data-i18n="researchTranslateTitle">¿Un resultado en otro idioma?</span></p>
+          <p class="note" data-i18n="researchTranslateTip"></p>
+        </div>
 
         <h3 class="sub" data-i18n="researchOfficialTitle">Fuentes oficiales</h3>
         <p class="desc pad" data-i18n="researchOfficialDesc"></p>
@@ -163,6 +167,36 @@
           <a id="suggestSource" target="_blank" rel="noopener noreferrer" aria-describedby="suggestHint" data-i18n="researchSuggest">Sugerir una fuente para la lista oficial</a>
         </p>
         <p id="suggestHint" class="note pad" data-i18n="researchSuggestHint"></p>
+        <p class="pad research-support">
+          <span data-i18n="researchSupportText">Mantener esta lista lleva trabajo. Si te sirve,</span>
+          <a data-donate><span data-i18n="researchSupportLink">puedes invitarme un café ☕</span><span class="visually-hidden" data-i18n="newTabHint"></span></a>
+        </p>
+      </section>
+
+      <!-- Modo enfoque -->
+      <section class="group research focus" aria-labelledby="g-focus" id="focus">
+        <h2 id="g-focus"><span aria-hidden="true">📖 </span><span data-i18n="groupFocus">Modo enfoque</span></h2>
+        <p class="desc pad" data-i18n="focusIntro"></p>
+        <label class="option">
+          <input type="checkbox" data-setting="focusMode" aria-describedby="d-focus">
+          <span class="name" data-i18n="optFocusName"></span>
+          <span class="desc" id="d-focus" data-i18n="optFocusDesc"></span>
+        </label>
+        <fieldset class="focus-size pad" aria-describedby="focusNeedsOn">
+          <legend data-i18n="focusSizeLabel">Tamaño de letra</legend>
+          <div class="row">
+            <label class="chip"><input type="radio" name="focusTextSize" value="normal"><span data-i18n="focusSizeNormal">Normal</span></label>
+            <label class="chip"><input type="radio" name="focusTextSize" value="large"><span data-i18n="focusSizeLarge">Grande</span></label>
+            <label class="chip"><input type="radio" name="focusTextSize" value="xlarge"><span data-i18n="focusSizeXlarge">Muy grande</span></label>
+          </div>
+        </fieldset>
+        <label class="option">
+          <input type="checkbox" data-setting="focusDyslexicFont" id="focusDyslexicFont" aria-describedby="d-dyslexic focusNeedsOn">
+          <span class="name dyslexic-sample" data-i18n="optDyslexicName"></span>
+          <span class="desc" id="d-dyslexic" data-i18n="optDyslexicDesc"></span>
+        </label>
+        <p class="note pad" id="focusNeedsOn" data-i18n="focusNeedsOn"></p>
+        <p class="note pad" data-i18n="focusFontCredit"></p>
       </section>
 
       <!-- Avanzado -->
@@ -227,6 +261,10 @@
         <span class="visually-hidden" data-i18n="newTabHint"></span>
       </a>
       <span class="note" data-i18n="freeNote"></span>
+      <a class="report" id="faqLink" target="_blank" rel="noopener noreferrer">
+        <span data-i18n="faqLink">Preguntas frecuentes y ayuda</span>
+        <span class="visually-hidden" data-i18n="newTabHint"></span>
+      </a>
       <a class="report" id="reportLink" target="_blank" rel="noopener noreferrer" aria-describedby="reportHint">
         <span data-i18n="reportLink">Reportar un problema</span>
       </a>

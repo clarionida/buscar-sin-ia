@@ -46,7 +46,14 @@ MIS SITIOS BLOQUEADOS
 MODO INVESTIGACIÓN (apagado de inicio)
 • Muestra solo resultados de fuentes confiables de todas las áreas del conocimiento: enciclopedias, revistas científicas y repositorios académicos, medicina y salud, psicología, biología y ciencias de la Tierra, ciencias sociales, historia y arqueología, filosofía, literatura, arte, música y cine, bibliotecas, universidades, diccionarios y prensa de calidad.
 • Pensado para estudiantes, docentes e investigadores de cualquier carrera. Más de 480 fuentes en español, inglés y portugués.
+• Al activarlo también desaparecen todos los recuadros de la página: carruseles, preguntas, mapas, foros y búsquedas relacionadas.
 • Busca en la lista, desactiva las fuentes que no te sirvan, agrega las tuyas o sugiere nuevas.
+• Si en una página quedan pocos resultados, un recuadro te explica por qué y te lleva a la página siguiente, a una búsqueda solo en las principales o a papers en el buscador académico.
+
+MODO ENFOQUE (apagado de inicio)
+• Muestra los resultados como una lista limpia: ícono, sitio, título y texto, con letra más grande. Puedes hacer clic en cualquier parte de un resultado.
+• También quita todos los recuadros de la página, la columna lateral y las animaciones, para elegir un resultado sin distracciones.
+• Letra opcional para dislexia (OpenDyslexic), incluida en la extensión. La activas o desactivas cuando quieras.
 
 AVANZADO (apagado de inicio)
 • Modo «Solo Web»: abre tus búsquedas directamente en la vista «Web».
@@ -63,7 +70,7 @@ DETALLES QUE IMPORTAN
 PRIVACIDAD
 No recopila, no envía y no vende ningún dato. No hace peticiones de red ni tiene analítica. Tus opciones se guardan con la sincronización de Chrome y el contador queda solo en tu navegador.
 
-¿Algo no se oculta? Repórtalo con el link «Reportar un problema» de las opciones.
+¿Dudas? Lee las preguntas frecuentes desde las opciones. ¿Algo no se oculta? Repórtalo con el link «Reportar un problema».
 
 Es 100 % gratis: sin versión premium y sin funciones bloqueadas. Extensión independiente. Google es una marca comercial de Google LLC.
 
@@ -109,7 +116,14 @@ MY BLOCKED SITES
 RESEARCH MODE (off by default)
 • Shows only results from trusted sources in every field: encyclopedias, scientific journals and academic repositories, medicine and health, psychology, biology and Earth sciences, social sciences, history and archaeology, philosophy, literature, art, music and film, libraries, universities, dictionaries and quality press.
 • Made for students, teachers and researchers in any field. Over 480 sources in English, Spanish and Portuguese.
+• Turning it on also removes every box on the page: carousels, questions, maps, forums and related searches.
 • Search the list, turn off the sources you don’t need, add your own or suggest new ones.
+• If only a few results are left on a page, a card explains why and takes you to the next page, to a search limited to the main ones or to papers in the scholarly search engine.
+
+FOCUS MODE (off by default)
+• Shows results as a clean list: icon, site, title and text, with bigger text. You can click anywhere on a result.
+• It also removes every box on the page, the side column and animations, so you can pick a result without distractions.
+• Optional dyslexia-friendly font (OpenDyslexic), included in the extension. Turn it on or off whenever you like.
 
 ADVANCED (off by default)
 • “Web only” mode: opens your searches straight in the “Web” view.
@@ -126,7 +140,7 @@ THE DETAILS
 PRIVACY
 No data is collected, sent or sold. No network requests, no analytics. Your options are saved with Chrome sync and the counter stays in your browser.
 
-Something not hidden? Report it with the “Report a problem” link in the options.
+Questions? Read the FAQ from the options. Something not hidden? Report it with the “Report a problem” link.
 
 100% free: no premium version, no locked features. Independent extension. Google is a trademark of Google LLC.
 
@@ -135,7 +149,7 @@ Find it useful? You can buy me a coffee ☕ https://donate.stripe.com/bJeeVfgHU7
 
 ---
 
-## Português (pt_BR; serve também para pt_PT)
+## Português do Brasil (pt_BR)
 
 **Nome** (58/75)
 Busca sem IA: oculte resumos de IA e anúncios para Google™
@@ -173,7 +187,14 @@ MEUS SITES BLOQUEADOS
 MODO PESQUISA (desativado no início)
 • Mostra só resultados de fontes confiáveis de todas as áreas do conhecimento: enciclopédias, revistas científicas e repositórios acadêmicos, medicina e saúde, psicologia, biologia e ciências da Terra, ciências sociais, história e arqueologia, filosofia, literatura, arte, música e cinema, bibliotecas, universidades, dicionários e imprensa de qualidade.
 • Pensado para estudantes, professores e pesquisadores de qualquer área. Mais de 480 fontes em português, espanhol e inglês.
+• Ao ativá-lo, também somem todos os quadros da página: carrosséis, perguntas, mapas, fóruns e pesquisas relacionadas.
 • Busque na lista, desative as fontes que não servem, adicione as suas ou sugira novas.
+• Se sobrarem poucos resultados numa página, um quadro explica o porquê e leva você à próxima página, a uma busca só nas principais ou a artigos no buscador acadêmico.
+
+MODO FOCO (desativado no início)
+• Mostra os resultados como uma lista limpa: ícone, site, título e texto, com letra maior. Dá para clicar em qualquer parte de um resultado.
+• Também tira todos os quadros da página, a coluna lateral e as animações, para escolher um resultado sem distrações.
+• Letra opcional para dislexia (OpenDyslexic), incluída na extensão. Ative ou desative quando quiser.
 
 AVANÇADO (desativado no início)
 • Modo “Somente Web”: abre suas buscas direto na visualização “Web”.
@@ -190,11 +211,81 @@ DETALHES QUE IMPORTAM
 PRIVACIDADE
 Não coleta, não envia e não vende nenhum dado. Não faz requisições de rede nem tem análise de uso. Suas opções ficam salvas com a sincronização do Chrome e o contador fica só no seu navegador.
 
-Algo não foi ocultado? Relate pelo link “Relatar um problema” nas opções.
+Dúvidas? Leia as perguntas frequentes nas opções. Algo não foi ocultado? Relate pelo link “Relatar um problema”.
 
 100% grátis: sem versão premium e sem funções bloqueadas. Extensão independente. Google é uma marca comercial da Google LLC.
 
 Foi útil? Se quiser, você pode me pagar um café ☕ https://donate.stripe.com/bJeeVfgHU7Npa1A59ocAo00 (totalmente opcional).
+```
+
+---
+
+## Português de Portugal (pt_PT)
+
+**Nome** (61/75)
+Pesquisa sem IA: oculte resumos de IA e anúncios para Google™
+
+**Descrição curta** (112/132)
+Oculte resumos de IA, anúncios e blocos extra no Google. Veja só os resultados com links. Grátis e sem rastreio.
+
+**Descrição longa (Portugal)**
+
+```
+Tem saudades de quando pesquisar no Google era ver uma lista de links? Pesquisa sem IA limpa a página de resultados para decidir o que quer ver.
+
+Assinale o que quer ocultar:
+
+INTELIGÊNCIA ARTIFICIAL
+• Resumos de IA («AI Overview»)
+• O separador e o botão do «Modo IA»
+
+PUBLICIDADE E COMPRAS
+• Resultados patrocinados e anúncios
+• Grelhas e carrosséis de produtos com preços
+
+OUTRAS SECÇÕES DA PÁGINA
+• «As pessoas também perguntam»
+• Carrosséis de vídeos e vídeos curtos
+• Blocos de imagens entre os resultados
+• Mapas e estabelecimentos próximos
+• «Discussões e fóruns»
+• Pesquisas relacionadas
+
+OS MEUS SITES BLOQUEADOS
+• Escreva o site que não quer ver (por exemplo, Pinterest) e os resultados desaparecem, incluindo os dos subdomínios.
+
+MODO INVESTIGAÇÃO (desativado de início)
+• Mostra só resultados de fontes fiáveis de todas as áreas do conhecimento: enciclopédias, revistas científicas e repositórios académicos, medicina e saúde, psicologia, biologia e ciências da Terra, ciências sociais, história e arqueologia, filosofia, literatura, arte, música e cinema, bibliotecas, universidades, dicionários e imprensa de qualidade.
+• Pensado para estudantes, professores e investigadores de qualquer área. Mais de 480 fontes em português, espanhol e inglês.
+• Ao ativá-lo, desaparecem também todos os quadros da página: carrosséis, perguntas, mapas, fóruns e pesquisas relacionadas.
+• Pesquise na lista, desative as fontes que não lhe servem, adicione as suas ou sugira novas.
+• Se ficarem poucos resultados numa página, um quadro explica porquê e leva-o à página seguinte, a uma pesquisa só nas principais ou a artigos no motor de pesquisa académico.
+
+MODO FOCO (desativado de início)
+• Mostra os resultados como uma lista limpa: ícone, site, título e texto, com letra maior. Pode clicar em qualquer parte de um resultado.
+• Também retira todos os quadros da página, a coluna lateral e as animações, para escolher um resultado sem distrações.
+• Letra opcional para dislexia (OpenDyslexic), incluída na extensão. Ative ou desative quando quiser.
+
+AVANÇADO (desativado de início)
+• Modo «Só Web»: abre as suas pesquisas diretamente na vista «Web».
+• «Só conteúdo anterior à IA»: adiciona um filtro de data à sua escolha.
+
+DETALHES QUE IMPORTAM
+• As alterações aplicam-se de imediato, sem recarregar.
+• Um aviso pequeno indica quantos itens foram ocultados e permite vê-los com um clique. Pode desativá-lo.
+• Um interruptor para pausar tudo.
+• Funciona com a pesquisa em português, espanhol e inglês, em qualquer país.
+• Modo claro e escuro, navegável com o teclado.
+• Exporte e importe a sua configuração em JSON.
+
+PRIVACIDADE
+Não recolhe, não envia e não vende nenhum dado. Não faz pedidos à rede nem tem análise de utilização. As suas opções ficam guardadas com a sincronização do Chrome e o contador fica só no seu navegador.
+
+Dúvidas? Leia as perguntas frequentes nas opções. Algo não foi ocultado? Comunique-o pela ligação «Relatar um problema».
+
+100% grátis: sem versão premium e sem funções bloqueadas. Extensão independente. Google é uma marca comercial da Google LLC.
+
+É útil? Se quiser, pode pagar-me um café ☕ https://donate.stripe.com/bJeeVfgHU7Npa1A59ocAo00 (totalmente opcional).
 ```
 
 ---

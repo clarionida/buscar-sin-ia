@@ -91,6 +91,8 @@
     settings: Object.assign({}, CFG.DEFAULT_SETTINGS),
     blockedSites: [],
     sources: null,              // índice de fuentes del modo investigación
+    focus: false,               // modo enfoque activo en esta página
+    hostsKnown: false,          // en esta página se pudo leer el sitio de algún resultado
     types: new Set(),
     revealed: false,
     noticeClosed: false,
@@ -100,7 +102,12 @@
     statsPending: Object.create(null),
     statsTimer: 0,
     notice: null,
-    lastNotice: ''
+    lastNotice: '',
+    card: null,                 // recuadro del modo investigación (pocos resultados)
+    cardClosed: false,
+    lastCard: '',
+    focusList: null,            // lista limpia del modo enfoque
+    lastFocusList: ''
   };
 
   // --------------------------------------------------------------- utilidades
@@ -127,6 +134,34 @@
     } catch (_) {
       return '';
     }
+  }
+
+  const DOMAIN_RE = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
+
+  /**
+   * Dominio que Google muestra en el resultado («https://es.wikipedia.org › wiki › …»).
+   * Hace falta porque Google a veces usa enlaces intermedios cifrados
+   * («/goto?url=CAES…») que no dicen a qué sitio llevan.
+   */
+  function citeHost(link) {
+    let cite = link.querySelector('cite');
+    for (let p = link.parentElement, i = 0; !cite && p && i < 6; p = p.parentElement, i++) {
+      if (p.matches(SEL.roots)) break;
+      const cites = p.querySelectorAll('cite');
+      if (cites.length === 1) cite = cites[0];
+      else if (cites.length > 1) break; // ya abarca otros resultados
+    }
+    if (!cite) return '';
+    const text = (cite.textContent || '').trim().toLowerCase().replace(/^https?:\/\//, '');
+    const host = text.split(/[\s›/:?#]/)[0].replace(/^www\./, '');
+    return DOMAIN_RE.test(host) ? host : '';
+  }
+
+  /** Sitio real de un resultado normal: el del enlace o, si es un enlace de Google, el que muestra. */
+  function resultHost(link) {
+    const host = linkHost(link);
+    if (host && !isGoogleHost(host)) return host;
+    return citeHost(link);
   }
 
   function isExternalLink(a) {
@@ -207,11 +242,29 @@
    *   "research"     → el modo investigación está activo y no es de sus fuentes.
    */
   function classifyResult(link) {
-    const host = linkHost(link).replace(/^www\./, '');
-    if (!host) return null;
-    if (state.types.has('blockedSites') && U.hostMatches(host, state.blockedSites)) return 'blockedSites';
-    if (state.types.has('research') && state.sources && !U.isSourceAllowed(host, state.sources)) return 'research';
+    const host = resultHost(link).replace(/^www\./, '');
+    if (host && !isGoogleHost(host)) {
+      if (state.types.has('blockedSites') && U.hostMatches(host, state.blockedSites)) return 'blockedSites';
+      if (state.types.has('research') && state.sources && !U.isSourceAllowed(host, state.sources)) return 'research';
+      return null;
+    }
+    // No se sabe de qué sitio es (enlace cifrado sin dirección visible, típico de foros
+    // y redes). El modo investigación solo deja pasar fuentes conocidas, así que lo oculta;
+    // pero solo si en esta página sí se pudo leer el sitio de otros resultados. Si no se
+    // puede leer ninguno (Google cambió su formato), no se oculta nada.
+    if (state.types.has('research') && state.hostsKnown) return 'research';
     return null;
+  }
+
+  /** ¿Se puede leer el sitio de al menos un resultado de la página? */
+  function refreshHostsKnown() {
+    if (state.hostsKnown) return;
+    for (const h3 of document.querySelectorAll(D.organicTitle)) {
+      const a = h3.closest('a[href]');
+      if (!a || h3.closest(SEL.organicExclude) || !inArea(a, 'main')) continue;
+      const host = resultHost(a);
+      if (host && !isGoogleHost(host)) { state.hostsKnown = true; return; }
+    }
   }
 
   /** Contenedor de un resultado normal (sitios bloqueados y modo investigación). */
@@ -443,6 +496,12 @@
   function scanResults(rootNode) {
     if (rootNode.nodeType !== 1) return;
     if (!state.types.has('blockedSites') && !state.types.has('research')) return;
+    if (state.types.has('research')) {
+      const knewBefore = state.hostsKnown;
+      refreshHostsKnown();
+      // Recién se supo leer sitios: revisar toda la página (incluidos los que ya pasaron).
+      if (!knewBefore && state.hostsKnown) rootNode = html;
+    }
     const titles = qsaWithSelf(rootNode, D.organicTitle);
     // El nodo nuevo puede ser un h3 suelto dentro de un link ya existente.
     if (rootNode.matches('h3') && rootNode.closest('a[href]')) titles.push(rootNode);
@@ -459,19 +518,271 @@
     }
   }
 
-  /** Cuántos resultados normales siguen visibles en la columna central. */
+  /**
+   * Cuántos resultados normales se ven en la columna central. Solo cuenta los que
+   * ocupan lugar en la página: Google deja títulos guardados sin mostrar (por
+   * ejemplo, en bloques que se despliegan al volver de un resultado).
+   */
   function visibleResults() {
     let n = 0;
     for (const h3 of document.querySelectorAll(D.organicTitle)) {
-      if (!h3.closest(SEL.organicExclude) && inArea(h3, 'main')) n++;
+      if (!h3.closest(SEL.organicExclude) && inArea(h3, 'main') && h3.getClientRects().length > 0) n++;
     }
     return n;
   }
 
   function scanNode(rootNode) {
-    scanSelectors(rootNode);
-    scanLabels(rootNode);
-    scanResults(rootNode);
+    if (state.types.size) {
+      scanSelectors(rootNode);
+      scanLabels(rootNode);
+      scanResults(rootNode);
+    }
+  }
+
+  // ------------------------------------------------------------ modo enfoque
+  // Con el modo enfoque, los resultados web se muestran como una lista limpia propia
+  // (en una sombra cerrada), armada con lo que ya está en la página: ícono, sitio,
+  // dirección, título y texto. La lista de Google (#rso) queda plegada pero sigue en
+  // la página, así el resto de la extensión la sigue leyendo igual. Si no se
+  // reconoce ningún resultado, no se cambia nada y Google se ve como siempre.
+  const FOCUS_ATTR = 'data-ari-focuslist';
+  const SNIPPET_MAX = 320;
+
+  function textOf(el) {
+    return (el && el.textContent ? el.textContent : '').replace(/\s+/g, ' ').trim();
+  }
+
+  /** Cuántos títulos visibles hay. Los ocultos no cuentan: en un resultado traducido, Google guarda el título original escondido. */
+  function visibleTitles(el) {
+    let n = 0;
+    for (const h3 of el.querySelectorAll(D.organicTitle)) if (h3.getClientRects().length) n++;
+    return n;
+  }
+
+  /** Sube desde el link mientras el contenedor tenga un solo título visible: ese es el resultado. */
+  function resultBox(link) {
+    let node = link;
+    for (let parent = node.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
+      if (parent.matches(SEL.roots) || visibleTitles(parent) > 1) break;
+      node = parent;
+    }
+    return node;
+  }
+
+  /**
+   * Nombre del sitio («Wikipedia»): un texto corto justo antes de la dirección
+   * (<cite>), en el mismo grupo. Si no aparece, se usa el dominio.
+   */
+  function siteName(box, cite, title) {
+    if (!cite) return '';
+    let scope = cite.parentElement;
+    for (let i = 0; scope && i < 3 && box.contains(scope); i++, scope = scope.parentElement) {
+      for (const el of scope.querySelectorAll('span, div')) {
+        if (el.children.length || el.closest('h3, cite')) continue;
+        if (!(el.compareDocumentPosition(cite) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
+        const t = textOf(el);
+        if (t.length > 1 && t.length <= 60 && t !== title && !/^[›·—|]/.test(t)) return t;
+      }
+    }
+    return '';
+  }
+
+  /** Texto del resultado: el bloque de texto más largo que no es un link. */
+  function snippetOf(box, title) {
+    let best = '';
+    const marked = box.querySelector('[data-sncf]');
+    if (marked && textOf(marked).length >= 30) best = textOf(marked);
+    if (!best) {
+      for (const el of box.querySelectorAll('div, span')) {
+        if (el.closest('a[href], cite') || el.querySelector('a[href], h3, cite')) continue;
+        const t = textOf(el);
+        if (t.length > best.length && t !== title) best = t;
+      }
+      if (best.length < 30) best = '';
+    }
+    return best.length > SNIPPET_MAX ? best.slice(0, SNIPPET_MAX - 1).replace(/\s+\S*$/, '') + '…' : best;
+  }
+
+  function extractResult(h3) {
+    const link = h3.closest('a[href]');
+    const title = textOf(h3);
+    if (!link || !title) return null;
+    const box = resultBox(link);
+    const cite = box.querySelector('cite');
+    let icon = '';
+    for (const img of box.querySelectorAll('img')) {
+      const r = img.getBoundingClientRect();
+      if (r.width > 0 && r.width <= 40 && /^(data:image\/|https:\/\/)/.test(img.src || '')) { icon = img.src; break; }
+    }
+    const host = (resultHost(link) || '').replace(/^www\./, '');
+    return {
+      href: link.href,
+      title,
+      site: siteName(box, cite, title) || host,
+      url: cite ? textOf(cite).replace(/^https?:\/\/(www\.)?/, '') : host,
+      icon,
+      snippet: snippetOf(box, title)
+    };
+  }
+
+  function collectFocusItems(rso) {
+    const items = [];
+    const seen = new Set();
+    for (const h3 of rso.querySelectorAll(D.organicTitle)) {
+      // getClientRects: Google guarda títulos sin mostrar; esos no van.
+      if (h3.closest(SEL.organicExclude) || h3.getClientRects().length === 0) continue;
+      const item = extractResult(h3);
+      if (!item || seen.has(item.href)) continue;
+      seen.add(item.href);
+      items.push(item);
+    }
+    return items;
+  }
+
+  const FOCUS_CSS = `
+    :host { all: initial; display: block; max-width: 652px; margin: 4px 0 20px; }
+    .list {
+      --text: #202124; --muted: #4d5156; --link: #1a0dab; --visited: #681da8; --hover: #f3f6fb; --line: #e3e3e3; --focus: #1a0dab;
+      font: 14px/1.5 arial, sans-serif; color: var(--text);
+    }
+    .list.dark {
+      --text: #e8eaed; --muted: #bdc1c6; --link: #8ab4f8; --visited: #c58af9; --hover: #2a2b2e; --line: #3c4043; --focus: #8ab4f8;
+    }
+    ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    li { position: relative; padding: 10px 14px; border-radius: 12px; }
+    li:hover { background: var(--hover); }
+    li:has(a:focus-visible) { outline: 2px solid var(--focus); outline-offset: 0; }
+    .src { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .icon { flex: none; width: 18px; height: 18px; border-radius: 50%; object-fit: contain; }
+    .initial { display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--muted); background: var(--hover); border: 1px solid var(--line); box-sizing: border-box; }
+    .who { min-width: 0; display: flex; flex-direction: column; }
+    .site { font-size: 14px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .url { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    h3 { margin: 6px 0 4px; font-size: 20px; line-height: 1.3; font-weight: 400; }
+    a { color: var(--link); text-decoration: none; outline: none; }
+    a:visited { color: var(--visited); }
+    li:hover a { text-decoration: underline; }
+    /* Toda la fila sirve para hacer clic en el resultado. */
+    a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+    p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+    :host-context(html[data-ari-dyslexic]) .list { font-family: "ARI OpenDyslexic", arial, sans-serif; }
+    :host-context(html[data-ari-dyslexic]) h3 { font-size: 18px; }
+    :host-context(html[data-ari-dyslexic]) p { font-size: 14px; }
+    @media print { :host { display: none; } }
+  `;
+
+  function buildFocusList(items) {
+    const host = document.createElement('div');
+    host.setAttribute('data-ari-focus-list', '');
+    const shadow = host.attachShadow({ mode: 'closed' });
+    const style = document.createElement('style');
+    style.textContent = FOCUS_CSS;
+    const section = document.createElement('section');
+    section.className = 'list' + (pageIsDark() ? ' dark' : '');
+    section.setAttribute('aria-label', U.t('focusListRegion'));
+    const ol = document.createElement('ol');
+    for (const it of items) {
+      const li = document.createElement('li');
+      const src = document.createElement('div');
+      src.className = 'src';
+      if (it.icon) {
+        const img = document.createElement('img');
+        img.className = 'icon';
+        img.alt = '';
+        img.src = it.icon;
+        src.append(img);
+      } else {
+        // Sin ícono: un círculo con la inicial, para que todo quede alineado.
+        const ph = document.createElement('span');
+        ph.className = 'icon initial';
+        ph.setAttribute('aria-hidden', 'true');
+        ph.textContent = (it.site || '?').replace(/^www\./, '').charAt(0).toUpperCase();
+        src.append(ph);
+      }
+      const who = document.createElement('div');
+      who.className = 'who';
+      const site = document.createElement('span');
+      site.className = 'site';
+      site.textContent = it.site;
+      who.append(site);
+      if (it.url && it.url !== it.site) {
+        const url = document.createElement('span');
+        url.className = 'url';
+        url.textContent = it.url;
+        who.append(url);
+      }
+      src.append(who);
+      const h3 = document.createElement('h3');
+      const a = document.createElement('a');
+      a.href = it.href;
+      a.textContent = it.title;
+      h3.append(a);
+      li.append(src, h3);
+      if (it.snippet) {
+        const p = document.createElement('p');
+        p.textContent = it.snippet;
+        li.append(p);
+      }
+      ol.append(li);
+    }
+    section.append(ol);
+    shadow.append(style, section);
+    return host;
+  }
+
+  function removeFocusList() {
+    if (state.focusList) state.focusList.remove();
+    state.focusList = null;
+    state.lastFocusList = '';
+    html.removeAttribute(FOCUS_ATTR);
+  }
+
+  function updateFocusList() {
+    const rso = document.getElementById('rso');
+    const items = state.focus && !state.revealed && rso && document.body ? collectFocusItems(rso) : [];
+    if (!items.length) {
+      removeFocusList();
+      return;
+    }
+    const signature = pageIsDark() + '\n' + items.map((i) => [i.href, i.title, i.site, i.url, i.icon.length, i.snippet].join('|')).join('\n');
+    if (state.focusList && state.focusList.isConnected && signature === state.lastFocusList) return;
+    if (state.focusList) state.focusList.remove();
+    state.focusList = buildFocusList(items);
+    state.lastFocusList = signature;
+    rso.before(state.focusList);
+    html.setAttribute(FOCUS_ATTR, '');
+  }
+
+  let dyslexicLoaded = false;
+  function loadDyslexicFont() {
+    if (dyslexicLoaded || typeof FontFace !== 'function') return;
+    dyslexicLoaded = true;
+    // La letra va dentro de la extensión (fonts/); no se descarga nada de internet.
+    try {
+      for (const [file, weight] of [['OpenDyslexic-Regular.woff2', '400'], ['OpenDyslexic-Bold.woff2', '700']]) {
+        const face = new FontFace('ARI OpenDyslexic', 'url("' + chrome.runtime.getURL('fonts/' + file) + '") format("woff2")',
+          { weight, style: 'normal', display: 'swap' });
+        document.fonts.add(face);
+        face.load().catch(() => {});
+      }
+    } catch (_) { /* extensión recargada */ }
+  }
+
+  function applyFocus() {
+    const s = state.settings;
+    state.focus = IS_SEARCH && !IS_VERTICAL && s.enabled && s.focusMode;
+    if (state.focus) {
+      html.setAttribute('data-ari-focus', s.focusTextSize || 'normal');
+      if (s.focusDyslexicFont) {
+        html.setAttribute('data-ari-dyslexic', '');
+        loadDyslexicFont();
+      } else {
+        html.removeAttribute('data-ari-dyslexic');
+      }
+    } else {
+      html.removeAttribute('data-ari-focus');
+      html.removeAttribute('data-ari-dyslexic');
+    }
   }
 
   // ------------------------------------------------- MutationObserver agrupado
@@ -481,7 +792,7 @@
 
   function processPending() {
     state.rafId = 0;
-    if (!state.ready || !state.settings.enabled || state.types.size === 0) {
+    if (!state.ready || !state.settings.enabled || (state.types.size === 0 && !state.focus)) {
       state.pending.clear();
       return;
     }
@@ -500,13 +811,15 @@
       scanNode(node);
     }
     updateNotice();
+    updateFocusList();
+    updateResearchCard();
   }
 
   const observer = new MutationObserver((records) => {
-    if (state.ready && (!state.settings.enabled || state.types.size === 0)) return;
+    if (state.ready && (!state.settings.enabled || (state.types.size === 0 && !state.focus))) return;
     for (const record of records) {
       for (const node of record.addedNodes) {
-        if (node === state.notice) continue;
+        if (node === state.notice || node === state.card || node === state.focusList) continue;
         if (node.nodeType === 1) state.pending.add(node);
         else if (node.nodeType === 3 && node.parentElement) state.pending.add(node.parentElement);
       }
@@ -526,8 +839,11 @@
     unhideAll();
     state.pending.clear();
     if (!state.settings.enabled) setReveal(false);
-    if (state.types.size) scanNode(html);
+    applyFocus();
+    if (state.types.size || state.focus) scanNode(html);
     updateNotice();
+    updateFocusList();
+    updateResearchCard();
   }
 
   async function loadAndApply() {
@@ -613,6 +929,7 @@
     .close { color: var(--muted); font-weight: 400; font-size: 16px; line-height: 1; padding: 2px 7px; }
     @media (prefers-reduced-motion: no-preference) { .pill { animation: in .18s ease-out; } }
     @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    :host-context(html[data-ari-focus][data-ari-dyslexic]) .pill { font-family: "ARI OpenDyslexic", system-ui, sans-serif; font-size: 12px; }
     @media print { :host { display: none; } }
   `;
 
@@ -642,6 +959,8 @@
     toggle.addEventListener('click', () => {
       setReveal(!state.revealed);
       updateNotice(true);
+      updateFocusList();
+      updateResearchCard();
     });
     const close = document.createElement('button');
     close.type = 'button';
@@ -695,8 +1014,211 @@
     toggle.setAttribute('aria-pressed', String(state.revealed));
   }
 
+  // ------------------------------------------- recuadro del modo investigación
+  // Con el modo investigación pueden quedar pocos resultados en una página: Google
+  // trae unos 10 por página y solo algunos son de tus fuentes. El recuadro lo explica,
+  // ofrece pasar a la página siguiente, buscar solo en las fuentes principales
+  // (otra búsqueda, con «site:») y abrir la búsqueda en Google Académico.
+  // Todo son enlaces normales: la extensión no hace ninguna petición de red.
+
+  // Grupo «(site:a OR site:b …)» que agrega el botón de fuentes principales.
+  const SITE_GROUP_RE = /\s*\(\s*site:[^\s()]+(?:\s+OR\s+site:[^\s()]+)+\s*\)\s*$/i;
+  const MAX_QUERY_WORDS = 32; // Google ignora las palabras que pasan de unas 32
+
+  const LANG_WORDS = {
+    es: ['el', 'la', 'los', 'las', 'del', 'por', 'para', 'qué', 'cómo', 'cuál', 'cuándo', 'dónde', 'quién', 'es', 'son', 'una', 'y',
+      'con', 'sin', 'porque', 'según', 'entre', 'hay', 'fue', 'su', 'sus', 'más', 'también', 'año', 'años'],
+    pt: ['o', 'os', 'do', 'da', 'dos', 'das', 'não', 'qual', 'quais', 'quando', 'onde', 'quem', 'é', 'são', 'uma', 'um', 'e', 'em',
+      'com', 'sem', 'porque', 'há', 'foi', 'seu', 'sua', 'mais', 'também', 'ano', 'anos', 'você', 'no', 'na', 'nos', 'nas'],
+    en: ['the', 'of', 'and', 'what', 'how', 'why', 'which', 'when', 'where', 'who', 'is', 'are', 'was', 'to', 'in', 'for', 'with',
+      'without', 'does', 'do', 'a', 'an', 'its', 'their', 'more', 'also', 'year', 'years', 'between', 'there']
+  };
+
+  /** Idioma probable de la búsqueda (es, en o pt); si no se sabe, el de la interfaz. */
+  function queryLang(q) {
+    const words = q.toLowerCase().split(/[^\p{L}]+/u).filter(Boolean);
+    const score = { es: 0, pt: 0, en: 0 };
+    for (const w of words) {
+      for (const lang of Object.keys(LANG_WORDS)) if (LANG_WORDS[lang].includes(w)) score[lang]++;
+      if (/ñ|¿|¡/.test(w)) score.es += 2;
+      if (/ção|ções|ões|ã|õ|lh|nh/.test(w)) score.pt += 2;
+    }
+    // Empate: el idioma en que se muestra Google y, si no, el del navegador.
+    let fallback = (html.lang || '').slice(0, 2).toLowerCase();
+    if (!(fallback in score)) {
+      try { fallback = (chrome.i18n.getUILanguage() || '').slice(0, 2).toLowerCase(); } catch (_) { /* sin chrome.i18n */ }
+    }
+    if (!(fallback in score)) fallback = 'es';
+    let best = fallback;
+    for (const lang of Object.keys(score)) if (score[lang] > score[best]) best = lang;
+    return best;
+  }
+
+  /** Fuentes principales para esta búsqueda, sin las que la persona desactivó. */
+  function mainSources(q) {
+    const list = CFG.MAIN_SOURCES[queryLang(q)] || CFG.MAIN_SOURCES.es;
+    const allowed = list.filter((d) => !state.sources || U.isSourceAllowed(d, state.sources));
+    const words = q.trim().split(/\s+/).filter(Boolean).length;
+    // Cada «site:x» cuenta como una palabra y cada «OR» también.
+    const room = Math.floor((MAX_QUERY_WORDS - words + 1) / 2);
+    return allowed.slice(0, Math.max(0, room));
+  }
+
+  function searchUrl(q) {
+    const url = new URL(location.href);
+    url.searchParams.set('q', q);
+    url.searchParams.delete('start');
+    url.hash = '';
+    return url.href;
+  }
+
+  /** Enlace a la página siguiente: el de Google si está, si no se arma con «start». */
+  function nextPage() {
+    const start = Math.max(0, parseInt(PARAMS.get('start') || '0', 10) || 0);
+    const page = Math.floor(start / 10) + 2;
+    const own = document.querySelector('a#pnnext[href]');
+    if (own) return { href: own.href, page };
+    const url = new URL(location.href);
+    url.searchParams.set('start', String(start + 10));
+    url.hash = '';
+    return { href: url.href, page };
+  }
+
+  const CARD_CSS = `
+    :host { all: initial; display: block; margin: 20px 0 28px; max-width: 652px; }
+    .card {
+      --bg: #fffaf4; --fg: #3b2a20; --muted: #6f5a4b; --line: #ead9c8; --accent: #a8461b; --accent-fg: #fff;
+      --soft: #f7ebde; --focus: #c4622d;
+      position: relative; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .card.dark {
+      --bg: #2a221d; --fg: #f4ebe3; --muted: #c2b2a5; --line: #4a3b31; --accent: #f2a774; --accent-fg: #2a1a10;
+      --soft: #3a2e26; --focus: #f2a774;
+    }
+    .tag { font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--accent); margin: 0 28px 4px 0; }
+    h2, h3 { margin: 0 28px 6px 0; font-size: 16px; line-height: 1.35; font-weight: 700; }
+    h3 { font-size: 15px; margin-right: 0; }
+    p { margin: 0 0 12px; }
+    .hint { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+    .part + .part { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 14px; }
+    a.btn {
+      display: inline-block; text-decoration: none; font-weight: 600; border-radius: 999px;
+      padding: 7px 16px; border: 1px solid var(--accent); color: var(--accent); background: transparent;
+    }
+    a.btn.primary { background: var(--accent); color: var(--accent-fg); }
+    a.btn:hover { background: var(--soft); color: var(--accent); }
+    a.btn.primary:hover { filter: brightness(1.08); background: var(--accent); color: var(--accent-fg); }
+    a.link { color: var(--accent); font-weight: 600; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .close {
+      position: absolute; top: 8px; right: 8px; font: inherit; font-size: 18px; line-height: 1; color: var(--muted);
+      background: transparent; border: 0; border-radius: 999px; padding: 4px 8px; cursor: pointer;
+    }
+    .close:hover { background: var(--soft); }
+    :host-context(html[data-ari-focus][data-ari-dyslexic]) .card { font-family: "ARI OpenDyslexic", system-ui, sans-serif; }
+    :host-context(html[data-ari-focus]) .card { line-height: 1.65; }
+    @media print { :host { display: none; } }
+  `;
+
+  function el(tag, props, text) {
+    const node = document.createElement(tag);
+    if (props) for (const k of Object.keys(props)) node.setAttribute(k, props[k]);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function buildCard(info) {
+    const host = el('div', { 'data-ari-card': '' });
+    const shadow = host.attachShadow({ mode: 'closed' });
+    const style = el('style', null, CARD_CSS);
+    const card = el('section', { class: 'card' + (pageIsDark() ? ' dark' : ''), 'aria-label': U.t('researchCardRegion') });
+    card.append(el('p', { class: 'tag' }, U.t('noticeResearch')));
+
+    const close = el('button', { type: 'button', class: 'close', 'aria-label': U.t('noticeClose'), title: U.t('noticeClose') }, '×');
+    close.addEventListener('click', () => {
+      state.cardClosed = true;
+      updateResearchCard();
+    });
+    card.append(close);
+
+    if (info.siteMode) {
+      const part = el('div', { class: 'part' });
+      part.append(el('h2', null, U.t('researchCardSiteActive')), el('p', null, U.t('researchCardSiteBody')),
+        el('a', { class: 'btn primary', href: searchUrl(info.base) }, U.t('researchCardBack')));
+      card.append(part);
+    } else {
+      const few = el('div', { class: 'part' });
+      const title = info.count === 0 ? U.t('researchCardNone')
+        : info.count === 1 ? U.t('researchCardOne') : U.t('researchCardFew', [String(info.count)]);
+      few.append(el('h2', null, title), el('p', null, U.t('researchCardMore')),
+        el('a', { class: 'btn primary', href: info.next.href }, U.t('researchCardNext', [String(info.next.page)])));
+      card.append(few);
+
+      if (info.main.length) {
+        const main = el('div', { class: 'part' });
+        const group = '(' + info.main.map((d) => 'site:' + d).join(' OR ') + ')';
+        main.append(el('h3', null, U.t('researchCardMainTitle')),
+          el('p', null, U.t('researchCardMainBody', [String(info.main.length), info.main.join(', ')])),
+          el('a', { class: 'btn', href: searchUrl(info.base + ' ' + group) }, U.t('researchCardMainButton')));
+        card.append(main);
+      }
+    }
+
+    const scholar = el('div', { class: 'part' });
+    const url = new URL(CFG.SCHOLAR_URL);
+    url.searchParams.set('q', info.base);
+    scholar.append(el('a', { class: 'link', href: url.href, target: '_blank', rel: 'noopener noreferrer' },
+      U.t('researchCardScholar') + ' ↗'), el('p', { class: 'hint' }, U.t('researchCardScholarHint')));
+    card.append(scholar);
+
+    shadow.append(style, card);
+    return host;
+  }
+
+  function removeCard() {
+    if (state.card) state.card.remove();
+    state.card = null;
+    state.lastCard = '';
+  }
+
+  function updateResearchCard() {
+    const rso = document.getElementById('rso');
+    const q = (PARAMS.get('q') || '').trim();
+    const research = IS_SEARCH && !IS_VERTICAL && state.ready && state.settings.enabled && state.types.has('research');
+    // Antes de que termine de cargar, los resultados aún están llegando.
+    if (!research || state.revealed || state.cardClosed || !rso || !q || document.readyState === 'loading') {
+      removeCard();
+      return;
+    }
+    const siteMode = SITE_GROUP_RE.test(q);
+    const count = visibleResults();
+    const fewResults = count <= CFG.RESEARCH_CARD_MAX_RESULTS &&
+      document.querySelector('[' + ATTR + '="research"]') !== null;
+    if (!siteMode && !fewResults) {
+      removeCard();
+      return;
+    }
+    const base = q.replace(SITE_GROUP_RE, '').trim() || q;
+    const info = { siteMode, count, base, next: nextPage(), main: siteMode ? [] : mainSources(base) };
+    const signature = [siteMode, count, info.next.href, info.main.join(' '), pageIsDark()].join('|');
+    if (state.card && state.card.isConnected && signature === state.lastCard) return;
+    removeCard();
+    state.card = buildCard(info);
+    state.lastCard = signature;
+    // Recordatorio de búsqueda con «site:» arriba; aviso de pocos resultados al final.
+    // Con la lista del modo enfoque, el recordatorio va encima de ella.
+    if (siteMode) (state.focusList && state.focusList.isConnected ? state.focusList : rso).before(state.card);
+    else rso.after(state.card);
+  }
+
   // El aviso necesita <body>; si aún no existe, se reintenta al terminar de cargar.
-  document.addEventListener('DOMContentLoaded', () => updateNotice(), { once: true });
+  document.addEventListener('DOMContentLoaded', () => {
+    updateNotice();
+    updateFocusList();
+    updateResearchCard();
+  }, { once: true });
 
   loadAndApply();
 })();
