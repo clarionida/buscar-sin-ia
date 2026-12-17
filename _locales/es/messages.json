@@ -452,7 +452,7 @@
     "message": "Mostrar resultados anteriores al"
   },
   "beforeDateWarning": {
-    "message": "Google estima la fecha de cada página a su manera: algunas páginas sin fecha clara pueden desaparecer y otras más nuevas pueden colarse. Si en la página de Google eliges otras fechas con el botón «Herramientas» (debajo de la barra de búsqueda), la extensión respeta las tuyas."
+    "message": "Google estima la fecha de cada página a su manera: algunas páginas sin fecha clara pueden desaparecer y otras más nuevas pueden colarse. Si eliges otras fechas con el botón «Herramientas» de Google (debajo de la barra de búsqueda), se usan las de Google y este filtro no las cambia."
   },
   "beforeDateHint": {
     "message": "¿Qué fecha poner? ChatGPT salió el 30 de noviembre de 2022 y desde entonces creció mucho el contenido hecho con IA. Para ir a lo más seguro, usa el 1 de enero de 2020, cuando casi no existía."

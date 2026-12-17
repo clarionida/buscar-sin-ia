@@ -132,7 +132,7 @@ Hazlas en Google real después de cargar la extensión sin empaquetar. Para cada
 ## 10. «Solo contenido anterior a la IA» (avanzado)
 - [ ] Al activarlo, la búsqueda abre con un rango de fechas (en Herramientas se ve «Antes del 31/12/2022» o similar).
 - [ ] Cambia la fecha a 1/6/2021: las búsquedas nuevas usan el 31/5/2021.
-- [ ] En la página de Google, elige otras fechas con el botón «Herramientas» (por ejemplo, «Último año»): se respeta el tuyo y no hay bucle.
+- [ ] En la página de Google, elige otras fechas con el botón «Herramientas» (por ejemplo, «Último año»): se usan las de Google, el filtro no las cambia y no hay bucle.
 - [ ] Una fecha futura o anterior a 1998 no se acepta.
 - [ ] Con «Solo Web» y el filtro activos a la vez, la URL lleva `udm=14` y `tbs=…` en una sola redirección.
 - [ ] Imágenes y Noticias no reciben el filtro.

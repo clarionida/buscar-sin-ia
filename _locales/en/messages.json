@@ -452,7 +452,7 @@
     "message": "Show results from before"
   },
   "beforeDateWarning": {
-    "message": "Google estimates each page’s date its own way: some pages without a clear date may disappear and some newer ones may slip in. If you pick other dates on Google’s page with the “Tools” button (below the search bar), the extension keeps yours."
+    "message": "Google estimates each page’s date its own way: some pages without a clear date may disappear and some newer ones may slip in. If you pick other dates with Google’s “Tools” button (below the search bar), Google’s dates are used and this filter doesn’t change them."
   },
   "beforeDateHint": {
     "message": "Which date? ChatGPT came out on November 30, 2022, and AI-made content has grown a lot since then. To play it safest, use January 1, 2020, when there was almost none."
