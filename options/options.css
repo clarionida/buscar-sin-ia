@@ -103,3 +103,9 @@ legend + * { clear: both; }
 .dyslexic-sample { font-family: "ARI OpenDyslexic", system-ui, sans-serif; }
 .option:has(input:disabled) { opacity: .6; }
 @media (max-width: 520px) { .focus-size { margin-left: 12px; } }
+
+/* Consejo para traducir (modo investigación) */
+.tip { margin: 6px 12px 10px 42px; }
+.tip p { margin: 0; }
+.tip-title { font-weight: 600; font-size: 13.5px; margin-bottom: 2px !important; }
+@media (max-width: 520px) { .tip { margin-left: 12px; } }

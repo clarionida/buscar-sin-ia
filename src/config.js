@@ -64,17 +64,29 @@
   /** Máximo de fuentes propias y de fuentes oficiales desactivadas por persona. */
   const MAX_CUSTOM_SOURCES = 300;
 
-  /** El mensaje amable de donación aparece UNA sola vez al llegar a este total. */
+  /**
+   * Mensaje amable de donación, solo dentro del popup (nunca en Google ni como
+   * notificación). La primera vez sale al llegar a DONATION_PROMPT_THRESHOLD
+   * elementos ocultados. «Ahora no» lo deja para dentro de DONATION_REPEAT_DAYS
+   * días, y solo vuelve si desde entonces se ocultaron DONATION_REPEAT_MIN_HIDDEN
+   * más (es decir, si la persona la sigue usando). «Apoyar» lo deja para dentro de
+   * DONATION_AFTER_SUPPORT_DAYS días. «No volver a mostrar» lo apaga para siempre.
+   */
   const DONATION_PROMPT_THRESHOLD = 200;
+  const DONATION_REPEAT_DAYS = 90;
+  const DONATION_REPEAT_MIN_HIDDEN = 200;
+  const DONATION_AFTER_SUPPORT_DAYS = 365;
 
   /**
-   * Mensaje para pedir una reseña: una sola vez, en el popup, a quien lleva al menos
-   * REVIEW_PROMPT_DAYS días con la extensión y REVIEW_PROMPT_MIN_HIDDEN elementos ocultados.
-   * Nunca se muestra al mismo tiempo que el mensaje de donación. Sin pedir 5 estrellas
-   * ni dar nada a cambio (política de la Chrome Web Store).
+   * Mensaje para pedir una reseña, en el popup: como mucho tres veces, al cumplir
+   * los días de REVIEW_PROMPT_DAYS desde la instalación (1 mes, 6 meses, 1 año), y
+   * solo con REVIEW_PROMPT_MIN_HIDDEN elementos ocultados o más. «Dejar una reseña»
+   * o «Ya dejé una» lo apagan para siempre (la tienda no avisa si alguien ya la
+   * dejó); «Ahora no» lo deja para la siguiente fecha. Nunca sale junto con el de
+   * donación. Sin pedir 5 estrellas ni dar nada a cambio (política de la tienda).
    */
   const REVIEW_URL = 'https://chromewebstore.google.com/detail/buscar-sin-ia-oculta-res%C3%BA/hmbaofnfomhejkchpkagegccghmdhjjc/reviews';
-  const REVIEW_PROMPT_DAYS = 30;
+  const REVIEW_PROMPT_DAYS = Object.freeze([30, 180, 365]);
   const REVIEW_PROMPT_MIN_HIDDEN = 50;
 
   /** Límite de la lista de sitios bloqueados (chrome.storage.sync admite 8 KB por elemento). */
@@ -418,6 +430,9 @@
     SCHOLAR_URL,
     RESEARCH_CARD_MAX_RESULTS,
     DONATION_PROMPT_THRESHOLD,
+    DONATION_REPEAT_DAYS,
+    DONATION_REPEAT_MIN_HIDDEN,
+    DONATION_AFTER_SUPPORT_DAYS,
     REVIEW_URL,
     REVIEW_PROMPT_DAYS,
     REVIEW_PROMPT_MIN_HIDDEN,

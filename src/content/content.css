@@ -53,15 +53,19 @@ html[data-ari-focus] #gb :is(a[href*="/about/products"], a[href*="labs.google"])
   display: none !important;
 }
 
-/* Un poco más de aire entre resultados y entre las líneas del texto de cada uno.
- * Solo se toca el texto descriptivo (data-sncf), no el título ni el nombre del
- * sitio, porque esos bloques tienen alturas fijas y se desacomodan. Los íconos de
- * cada sitio se dejan: ayudan a reconocer de dónde viene cada resultado. */
-html[data-ari-focus] [data-ari-result] {
-  margin-bottom: 14px !important;
-}
-html[data-ari-focus] [data-ari-result] [data-sncf] :is(span, em, b) {
-  line-height: 1.6 !important;
+/* Lista limpia: el content script muestra los resultados web en su propia lista
+ * (data-ari-focuslist) y pliega la de Google. Se pliega sin display:none para que
+ * los resultados sigan ocupando su lugar «por dentro» y la extensión los siga
+ * leyendo igual; visibility:hidden los saca de la vista, del teclado y de los
+ * lectores de pantalla. Con «Mostrar» vuelve la página de Google. */
+html[data-ari-focuslist]:not([data-ari-reveal]) #rso {
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  visibility: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 /* Tamaño de letra: se agranda toda la columna, así no se desacomoda nada. */
@@ -79,7 +83,8 @@ html[data-ari-focus] *::after {
   scroll-behavior: auto !important;
 }
 
-/* Letra para dislexia (OpenDyslexic, fonts/), en toda la columna de resultados.
+/* Letra para dislexia (OpenDyslexic, fonts/), en toda la columna de resultados
+ * (la lista limpia la aplica por su cuenta).
  * Se deja fuera lo decorativo (aria-hidden), por si Google usa letras de íconos. */
 html[data-ari-focus][data-ari-dyslexic] #center_col :is(h2, h3, div, span, em, b, strong, cite, a, li):not([aria-hidden="true"]) {
   font-family: "ARI OpenDyslexic", system-ui, sans-serif !important;

@@ -105,7 +105,9 @@
     lastNotice: '',
     card: null,                 // recuadro del modo investigación (pocos resultados)
     cardClosed: false,
-    lastCard: ''
+    lastCard: '',
+    focusList: null,            // lista limpia del modo enfoque
+    lastFocusList: ''
   };
 
   // --------------------------------------------------------------- utilidades
@@ -535,33 +537,213 @@
       scanLabels(rootNode);
       scanResults(rootNode);
     }
-    if (state.focus) markResults(rootNode);
   }
 
   // ------------------------------------------------------------ modo enfoque
-  // El modo enfoque es casi todo CSS (content.css, html[data-ari-focus]). Aquí solo
-  // se marca cada resultado con data-ari-result, para darles espacio entre sí sin
-  // depender de las clases de Google, y se carga la letra para dislexia si hace falta.
-  const RESULT_ATTR = 'data-ari-result';
+  // Con el modo enfoque, los resultados web se muestran como una lista limpia propia
+  // (en una sombra cerrada), armada con lo que ya está en la página: ícono, sitio,
+  // dirección, título y texto. La lista de Google (#rso) queda plegada pero sigue en
+  // la página, así el resto de la extensión la sigue leyendo igual. Si no se
+  // reconoce ningún resultado, no se cambia nada y Google se ve como siempre.
+  const FOCUS_ATTR = 'data-ari-focuslist';
+  const SNIPPET_MAX = 320;
 
-  function markResults(rootNode) {
-    if (rootNode.nodeType !== 1) return;
-    const titles = qsaWithSelf(rootNode, D.organicTitle);
-    if (rootNode.matches('h3') && rootNode.closest('a[href]')) titles.push(rootNode);
-    for (const h3 of titles) {
-      if (h3.closest('[' + RESULT_ATTR + ']') || h3.closest(SEL.organicExclude) || !inArea(h3, 'main')) continue;
-      // Sube mientras el contenedor tenga un solo título: ese es el resultado completo.
-      let node = h3.closest('a[href]');
-      for (let parent = node.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
-        if (parent.matches(SEL.roots) || parent.querySelectorAll(D.organicTitle).length > 1) break;
-        node = parent;
-      }
-      if (node && node !== html && node !== document.body && !node.matches(SEL.roots)) node.setAttribute(RESULT_ATTR, '');
-    }
+  function textOf(el) {
+    return (el && el.textContent ? el.textContent : '').replace(/\s+/g, ' ').trim();
   }
 
-  function unmarkResults() {
-    for (const el of document.querySelectorAll('[' + RESULT_ATTR + ']')) el.removeAttribute(RESULT_ATTR);
+  /** Sube desde el link mientras el contenedor tenga un solo título: ese es el resultado. */
+  function resultBox(link) {
+    let node = link;
+    for (let parent = node.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
+      if (parent.matches(SEL.roots) || parent.querySelectorAll(D.organicTitle).length > 1) break;
+      node = parent;
+    }
+    return node;
+  }
+
+  /**
+   * Nombre del sitio («Wikipedia»): un texto corto justo antes de la dirección
+   * (<cite>), en el mismo grupo. Si no aparece, se usa el dominio.
+   */
+  function siteName(box, cite, title) {
+    if (!cite) return '';
+    let scope = cite.parentElement;
+    for (let i = 0; scope && i < 3 && box.contains(scope); i++, scope = scope.parentElement) {
+      for (const el of scope.querySelectorAll('span, div')) {
+        if (el.children.length || el.closest('h3, cite')) continue;
+        if (!(el.compareDocumentPosition(cite) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
+        const t = textOf(el);
+        if (t.length > 1 && t.length <= 60 && t !== title && !/^[›·—|]/.test(t)) return t;
+      }
+    }
+    return '';
+  }
+
+  /** Texto del resultado: el bloque de texto más largo que no es un link. */
+  function snippetOf(box, title) {
+    let best = '';
+    const marked = box.querySelector('[data-sncf]');
+    if (marked && textOf(marked).length >= 30) best = textOf(marked);
+    if (!best) {
+      for (const el of box.querySelectorAll('div, span')) {
+        if (el.closest('a[href], cite') || el.querySelector('a[href], h3, cite')) continue;
+        const t = textOf(el);
+        if (t.length > best.length && t !== title) best = t;
+      }
+      if (best.length < 30) best = '';
+    }
+    return best.length > SNIPPET_MAX ? best.slice(0, SNIPPET_MAX - 1).replace(/\s+\S*$/, '') + '…' : best;
+  }
+
+  function extractResult(h3) {
+    const link = h3.closest('a[href]');
+    const title = textOf(h3);
+    if (!link || !title) return null;
+    const box = resultBox(link);
+    const cite = box.querySelector('cite');
+    let icon = '';
+    for (const img of box.querySelectorAll('img')) {
+      const r = img.getBoundingClientRect();
+      if (r.width > 0 && r.width <= 40 && /^(data:image\/|https:\/\/)/.test(img.src || '')) { icon = img.src; break; }
+    }
+    const host = (resultHost(link) || '').replace(/^www\./, '');
+    return {
+      href: link.href,
+      title,
+      site: siteName(box, cite, title) || host,
+      url: cite ? textOf(cite).replace(/^https?:\/\/(www\.)?/, '') : host,
+      icon,
+      snippet: snippetOf(box, title)
+    };
+  }
+
+  function collectFocusItems(rso) {
+    const items = [];
+    const seen = new Set();
+    for (const h3 of rso.querySelectorAll(D.organicTitle)) {
+      // getClientRects: Google guarda títulos sin mostrar; esos no van.
+      if (h3.closest(SEL.organicExclude) || h3.getClientRects().length === 0) continue;
+      const item = extractResult(h3);
+      if (!item || seen.has(item.href)) continue;
+      seen.add(item.href);
+      items.push(item);
+    }
+    return items;
+  }
+
+  const FOCUS_CSS = `
+    :host { all: initial; display: block; max-width: 652px; margin: 4px 0 20px; }
+    .list {
+      --text: #202124; --muted: #4d5156; --link: #1a0dab; --visited: #681da8; --hover: #f3f6fb; --line: #e3e3e3; --focus: #1a0dab;
+      font: 14px/1.5 arial, sans-serif; color: var(--text);
+    }
+    .list.dark {
+      --text: #e8eaed; --muted: #bdc1c6; --link: #8ab4f8; --visited: #c58af9; --hover: #2a2b2e; --line: #3c4043; --focus: #8ab4f8;
+    }
+    ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    li { position: relative; padding: 10px 14px; border-radius: 12px; }
+    li:hover { background: var(--hover); }
+    li:has(a:focus-visible) { outline: 2px solid var(--focus); outline-offset: 0; }
+    .src { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .icon { flex: none; width: 18px; height: 18px; border-radius: 50%; object-fit: contain; }
+    .initial { display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--muted); background: var(--hover); border: 1px solid var(--line); box-sizing: border-box; }
+    .who { min-width: 0; display: flex; flex-direction: column; }
+    .site { font-size: 14px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .url { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    h3 { margin: 6px 0 4px; font-size: 20px; line-height: 1.3; font-weight: 400; }
+    a { color: var(--link); text-decoration: none; outline: none; }
+    a:visited { color: var(--visited); }
+    li:hover a { text-decoration: underline; }
+    /* Toda la fila sirve para hacer clic en el resultado. */
+    a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+    p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+    :host-context(html[data-ari-dyslexic]) .list { font-family: "ARI OpenDyslexic", arial, sans-serif; }
+    :host-context(html[data-ari-dyslexic]) h3 { font-size: 18px; }
+    :host-context(html[data-ari-dyslexic]) p { font-size: 14px; }
+    @media print { :host { display: none; } }
+  `;
+
+  function buildFocusList(items) {
+    const host = document.createElement('div');
+    host.setAttribute('data-ari-focus-list', '');
+    const shadow = host.attachShadow({ mode: 'closed' });
+    const style = document.createElement('style');
+    style.textContent = FOCUS_CSS;
+    const section = document.createElement('section');
+    section.className = 'list' + (pageIsDark() ? ' dark' : '');
+    section.setAttribute('aria-label', U.t('focusListRegion'));
+    const ol = document.createElement('ol');
+    for (const it of items) {
+      const li = document.createElement('li');
+      const src = document.createElement('div');
+      src.className = 'src';
+      if (it.icon) {
+        const img = document.createElement('img');
+        img.className = 'icon';
+        img.alt = '';
+        img.src = it.icon;
+        src.append(img);
+      } else {
+        // Sin ícono: un círculo con la inicial, para que todo quede alineado.
+        const ph = document.createElement('span');
+        ph.className = 'icon initial';
+        ph.setAttribute('aria-hidden', 'true');
+        ph.textContent = (it.site || '?').replace(/^www\./, '').charAt(0).toUpperCase();
+        src.append(ph);
+      }
+      const who = document.createElement('div');
+      who.className = 'who';
+      const site = document.createElement('span');
+      site.className = 'site';
+      site.textContent = it.site;
+      who.append(site);
+      if (it.url && it.url !== it.site) {
+        const url = document.createElement('span');
+        url.className = 'url';
+        url.textContent = it.url;
+        who.append(url);
+      }
+      src.append(who);
+      const h3 = document.createElement('h3');
+      const a = document.createElement('a');
+      a.href = it.href;
+      a.textContent = it.title;
+      h3.append(a);
+      li.append(src, h3);
+      if (it.snippet) {
+        const p = document.createElement('p');
+        p.textContent = it.snippet;
+        li.append(p);
+      }
+      ol.append(li);
+    }
+    section.append(ol);
+    shadow.append(style, section);
+    return host;
+  }
+
+  function removeFocusList() {
+    if (state.focusList) state.focusList.remove();
+    state.focusList = null;
+    state.lastFocusList = '';
+    html.removeAttribute(FOCUS_ATTR);
+  }
+
+  function updateFocusList() {
+    const rso = document.getElementById('rso');
+    const items = state.focus && !state.revealed && rso && document.body ? collectFocusItems(rso) : [];
+    if (!items.length) {
+      removeFocusList();
+      return;
+    }
+    const signature = pageIsDark() + '\n' + items.map((i) => [i.href, i.title, i.site, i.url, i.icon.length, i.snippet].join('|')).join('\n');
+    if (state.focusList && state.focusList.isConnected && signature === state.lastFocusList) return;
+    if (state.focusList) state.focusList.remove();
+    state.focusList = buildFocusList(items);
+    state.lastFocusList = signature;
+    rso.before(state.focusList);
+    html.setAttribute(FOCUS_ATTR, '');
   }
 
   let dyslexicLoaded = false;
@@ -593,7 +775,6 @@
     } else {
       html.removeAttribute('data-ari-focus');
       html.removeAttribute('data-ari-dyslexic');
-      unmarkResults();
     }
   }
 
@@ -623,6 +804,7 @@
       scanNode(node);
     }
     updateNotice();
+    updateFocusList();
     updateResearchCard();
   }
 
@@ -630,7 +812,7 @@
     if (state.ready && (!state.settings.enabled || (state.types.size === 0 && !state.focus))) return;
     for (const record of records) {
       for (const node of record.addedNodes) {
-        if (node === state.notice || node === state.card) continue;
+        if (node === state.notice || node === state.card || node === state.focusList) continue;
         if (node.nodeType === 1) state.pending.add(node);
         else if (node.nodeType === 3 && node.parentElement) state.pending.add(node.parentElement);
       }
@@ -653,6 +835,7 @@
     applyFocus();
     if (state.types.size || state.focus) scanNode(html);
     updateNotice();
+    updateFocusList();
     updateResearchCard();
   }
 
@@ -769,6 +952,7 @@
     toggle.addEventListener('click', () => {
       setReveal(!state.revealed);
       updateNotice(true);
+      updateFocusList();
       updateResearchCard();
     });
     const close = document.createElement('button');
@@ -1017,13 +1201,15 @@
     state.card = buildCard(info);
     state.lastCard = signature;
     // Recordatorio de búsqueda con «site:» arriba; aviso de pocos resultados al final.
-    if (siteMode) rso.before(state.card);
+    // Con la lista del modo enfoque, el recordatorio va encima de ella.
+    if (siteMode) (state.focusList && state.focusList.isConnected ? state.focusList : rso).before(state.card);
     else rso.after(state.card);
   }
 
   // El aviso necesita <body>; si aún no existe, se reintenta al terminar de cargar.
   document.addEventListener('DOMContentLoaded', () => {
     updateNotice();
+    updateFocusList();
     updateResearchCard();
   }, { once: true });
 

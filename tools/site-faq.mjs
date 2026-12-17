@@ -63,7 +63,9 @@ const FAQ = {
     ] },
     { title: 'Lectura y otras extensiones', items: [
       ['¿Hay un modo de lectura o con menos distracciones?',
-        `Sí, para los resultados de Google: el «Modo enfoque» de la extensión ${ES} agranda la letra (normal, grande o muy grande), deja un poco más de espacio entre resultados, y quita la columna derecha, el pie de página y las animaciones. No oculta ningún resultado. Viene desactivado.`],
+        `Sí, para los resultados de Google: el «Modo enfoque» de la extensión ${ES} muestra los resultados web como una lista limpia, con solo el ícono y nombre del sitio, la dirección, el título y su texto, letra más grande y toda la fila para hacer clic. Quita los recuadros entre resultados, la columna derecha, el pie de página y las animaciones. Viene desactivado, y «Mostrar» en el aviso de abajo vuelve a la vista de Google.`],
+      ['¿Cómo traduzco un resultado que está en otro idioma?',
+        `Ábrelo y deja que Chrome lo traduzca: haz clic derecho en cualquier parte de la página y elige «Traducir al español», o pulsa el ícono de traducir a la derecha de la barra de direcciones. Para volver al original, usa el mismo ícono. Es útil con el modo investigación de la extensión ${ES}, que incluye fuentes en español, inglés y portugués.`],
       ['¿Tiene letra para dislexia?',
         `Sí. Dentro del «Modo enfoque», la extensión ${ES} incluye la letra OpenDyslexic, pensada para que las letras no se confundan ni se den vuelta. Viene dentro de la extensión, no se descarga nada, y la activas o desactivas con una casilla en las opciones.`],
       ['¿Y para leer un artículo sin distracciones en cualquier página?',
@@ -134,7 +136,9 @@ const FAQ = {
     ] },
     { title: 'Leitura e outras extensões', items: [
       ['Tem um modo de leitura ou com menos distrações?',
-        `Sim, para os resultados do Google: o «Modo foco» da extensão ${PT} aumenta a letra (normal, grande ou muito grande), deixa um pouco mais de espaço entre os resultados, e tira a coluna da direita, o rodapé e as animações. Não oculta nenhum resultado. Vem desativado.`],
+        `Sim, para os resultados do Google: o «Modo foco» da extensão ${PT} mostra os resultados da web como uma lista limpa, só com o ícone e o nome do site, o endereço, o título e o texto, letra maior e a linha inteira clicável. Tira os quadros entre os resultados, a coluna da direita, o rodapé e as animações. Vem desativado, e «Mostrar» no aviso de baixo volta à visualização do Google.`],
+      ['Como traduzo um resultado que está em outro idioma?',
+        `Abra e deixe o Chrome traduzir: clique com o botão direito em qualquer lugar da página e escolha «Traduzir para português», ou clique no ícone de tradução à direita da barra de endereços. Para voltar ao original, use o mesmo ícone. É útil com o modo pesquisa da extensão ${PT}, que inclui fontes em português, espanhol e inglês.`],
       ['Tem letra para dislexia?',
         `Sim. Dentro do «Modo foco», a extensão ${PT} inclui a letra OpenDyslexic, pensada para que as letras não se confundam nem se invertam. Vem dentro da extensão, nada é baixado, e você ativa ou desativa com uma caixa nas opções.`],
       ['E para ler um artigo sem distrações em qualquer página?',
@@ -205,7 +209,9 @@ const FAQ = {
     ] },
     { title: 'Reading and other extensions', items: [
       ['Is there a reading mode or a less distracting view?',
-        `Yes, for Google results: the ${EN} extension’s “Focus mode” makes the text bigger (normal, large or extra large), adds a bit more space between results, and removes the right-hand column, the footer and animations. It doesn’t hide any result. It’s off by default.`],
+        `Yes, for Google results: the ${EN} extension’s “Focus mode” shows web results as a clean list, with just the site’s icon and name, its address, the title and its text, bigger text and the whole row clickable. It removes boxes between results, the right-hand column, the footer and animations. It’s off by default, and “Show” in the notice at the bottom brings back Google’s view.`],
+      ['How do I translate a result in another language?',
+        `Open it and let Chrome translate it: right-click anywhere on the page and choose “Translate to English”, or click the translate icon on the right of the address bar. To go back to the original, use the same icon. It’s handy with the ${EN} extension’s research mode, which includes sources in English, Spanish and Portuguese.`],
       ['Does it have a dyslexia-friendly font?',
         `Yes. Inside “Focus mode”, the ${EN} extension includes the OpenDyslexic font, designed so letters are harder to mix up or flip. It ships inside the extension, nothing is downloaded, and you turn it on or off with a checkbox in the options.`],
       ['What about reading an article without distractions on any site?',

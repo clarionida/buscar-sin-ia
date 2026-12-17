@@ -93,15 +93,19 @@ Hazlas en Google real después de cargar la extensión sin empaquetar. Para cada
 - [ ] «Buscar papers en Google Académico ↗» abre Google Académico en una pestaña nueva con la misma búsqueda.
 - [ ] La × cierra el recuadro en esa página; «Mostrar» en el aviso también lo quita. Con el modo apagado no aparece nunca.
 - [ ] En opciones, la lupa encuentra «rae.es», «wikipedia» y el nombre de un grupo («lengua»). Si algo no está, aparece «Sugerir…» y abre el formulario de GitHub con el sitio ya escrito.
+- [ ] Debajo de la nota amarilla aparece «¿Un resultado en otro idioma?» con los pasos para traducir con Chrome.
 - [ ] Desmarcar `wikipedia.org` oculta también `es.wikipedia.org` (queda gris en la lista). «Activar todas las oficiales» lo revierte.
 - [ ] Agregar una fuente propia (por ejemplo, `walmart.com.mx`) hace que sus resultados se vean. Agregar una que ya es oficial avisa que ya está.
 - [ ] Exportar e importar conserva tus fuentes propias y las desactivadas. «Restablecer valores predeterminados» las borra.
 
 ## 8b. Modo enfoque (desactivado)
-- [ ] Actívalo en el panel. Sin recargar: la letra se ve «Grande» y desaparecen la columna derecha (panel de información), el pie de página y los botones de apps y de Labs de arriba a la derecha. Los resultados tienen un poco más de espacio entre sí, sin huecos raros alrededor del título, y conservan el ícono de cada sitio.
-- [ ] La caja de búsqueda, las pestañas y «Siguiente» siguen ahí. Ningún resultado se oculta y el contador no sube por esto.
-- [ ] En opciones, «Grande» y «Muy grande» agrandan toda la columna de resultados sin que se desacomode.
-- [ ] «Letra para dislexia» cambia los resultados (y el aviso y el recuadro del modo investigación) a OpenDyslexic; al desmarcarla vuelve la letra de Google sin salir del modo enfoque. Con el modo enfoque apagado, el tamaño y la letra aparecen desactivados.
+- [ ] Actívalo en el panel. Sin recargar, los resultados web aparecen como una lista limpia: ícono (o un círculo con la inicial), nombre del sitio, dirección, título en azul y el texto del resultado. La letra se ve «Grande».
+- [ ] No aparecen los botones de subtemas, el «⋮», «Traducido por Google», las miniaturas ni los recuadros entre resultados (videos, preguntas, mapas). Tampoco la columna derecha, el pie de página ni los botones de apps y de Labs.
+- [ ] Toda la fila de un resultado sirve para hacer clic; con Tab se recorren los títulos en orden. Los resultados visitados se ven en morado.
+- [ ] Los resultados son los mismos y en el mismo orden que sin el modo (compáralo apagándolo). La paginación «Siguiente» sigue abajo.
+- [ ] «Mostrar» en el aviso de abajo vuelve a la página de Google tal cual; «Ocultar» vuelve a la lista.
+- [ ] Con el modo investigación: la lista solo trae tus fuentes y el recuadro de pocos resultados sigue apareciendo debajo, con el número correcto.
+- [ ] En opciones, «Normal», «Grande» y «Muy grande» cambian el tamaño. «Letra para dislexia» cambia la lista (y el aviso y el recuadro) a OpenDyslexic; al desmarcarla vuelve la letra normal sin salir del modo enfoque.
 - [ ] En la pestaña Imágenes, Shopping o Noticias no cambia nada.
 - [ ] En DevTools → Red no aparece ninguna descarga de internet: la letra sale de `chrome-extension://…/fonts/`.
 
@@ -163,11 +167,11 @@ Repite 1, 2 y 3 en: google.com.mx · google.es · google.com.ar · google.com.co
 - [ ] Al instalar o actualizar no se abre ninguna pestaña.
 - [ ] El link «¿Te sirve? Puedes invitarme un café ☕» abre Stripe en una pestaña nueva solo al hacer clic.
 - [ ] Con el contador por debajo de 200, no aparece el mensaje de donación.
-- [ ] Al llegar a 200, aparece una vez en el popup. «No volver a mostrar» lo cierra para siempre, también tras reiniciar Chrome.
-- [ ] «Apoyar» abre el link y tampoco vuelve a aparecer el mensaje.
-- [ ] No hay nada de donaciones en la página de Google.
+- [ ] Al llegar a 200, aparece en el popup con tres opciones. «No volver a mostrar» lo apaga para siempre, también tras reiniciar Chrome.
+- [ ] «Ahora no» lo esconde; vuelve a los 90 días, y solo si desde entonces se ocultaron 200 elementos más. Para probarlo: en la consola del popup, `chrome.storage.sync.set({ donationNextAt: 1, donationBaseline: 1 })` y vuelve a abrirlo.
+- [ ] «Apoyar» abre el link y no vuelve a salir en un año.
 - [ ] Reseña: no aparece antes de 30 días desde la instalación ni con menos de 50 elementos ocultados.
-- [ ] Después, aparece una vez en el popup. «Dejar una reseña» abre la página de reseñas de la tienda; esa opción y «No, gracias» lo cierran para siempre.
+- [ ] Después aparece en el popup. «Dejar una reseña» abre la página de reseñas de la tienda; esa opción y «Ya dejé una» lo apagan para siempre. «Ahora no» lo deja para los 6 meses y luego para el año; después no vuelve a salir.
 - [ ] Nunca aparece en la misma apertura del popup que el mensaje de donación.
 
 ## Privacidad

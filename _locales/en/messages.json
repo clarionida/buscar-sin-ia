@@ -220,13 +220,13 @@
     "message": "Focus mode"
   },
   "focusIntro": {
-    "message": "To read results calmly: bigger text (or a dyslexia-friendly font), a bit more space and nothing distracting around them. It only changes how Google’s results page looks; it doesn’t hide any result."
+    "message": "To pick a result without distractions: web results are shown as a clean, tidy list, with bigger text and the whole row clickable. It only changes how Google’s results page looks."
   },
   "optFocusName": {
     "message": "Turn on focus mode"
   },
   "optFocusDesc": {
-    "message": "Makes text bigger and adds a bit more space between results. Removes the right-hand column, the footer, the apps and Labs buttons, and animations. Each site’s icon stays."
+    "message": "Each result shows only the site’s icon and name, its address, the title and its text. Boxes between results (videos, questions, maps…), per-result buttons, the right-hand column, the footer and animations are removed. “Show”, in the notice at the bottom, brings back Google’s view."
   },
   "focusSizeLabel": {
     "message": "Text size"
@@ -252,17 +252,27 @@
   "focusNeedsOn": {
     "message": "Turn on focus mode to use these options."
   },
+  "focusListRegion": {
+    "message": "Results in clean view (Search Without AI)",
+    "description": "Etiqueta accesible de la lista limpia"
+  },
   "popupFocusName": {
     "message": "Focus mode"
   },
   "popupFocusDesc": {
-    "message": "Bigger, easier-to-read text."
+    "message": "Results in a clean, easy-to-read list."
   },
   "popupResearchName": {
     "message": "Research mode"
   },
   "popupResearchDesc": {
-    "message": "Trusted sources only, no extra boxes."
+    "message": "Trusted sources only; no videos, maps, etc."
+  },
+  "researchTranslateTitle": {
+    "message": "A result in another language?"
+  },
+  "researchTranslateTip": {
+    "message": "Open it and let Chrome translate it: right-click anywhere on the page and choose “Translate to English”, or click the translate icon on the right of the address bar. To go back to the original, use the same icon."
   },
   "researchOfficialTitle": {
     "message": "Official sources"
@@ -545,7 +555,7 @@
     "message": "Modes"
   },
   "popupMoreOptionsDesc": {
-    "message": "Videos, forums, blocked sites, sources, text size and more"
+    "message": "Videos, forums, blocked sites, text and more"
   },
   "popupMoreOptions": {
     "message": "More options"
@@ -569,7 +579,7 @@
     }
   },
   "donatePromptBody": {
-    "message": "This extension is free and will stay free. If it’s helped you, you can support it with a coffee. Totally optional."
+    "message": "It’s free and will stay free. If it’s helped you, you can support it with a coffee."
   },
   "reviewPromptTitle": {
     "message": "Is Search Without AI working for you?",
@@ -581,8 +591,12 @@
   "reviewPromptGo": {
     "message": "Leave a review"
   },
-  "reviewPromptDismiss": {
-    "message": "No, thanks"
+  "promptLater": {
+    "message": "Not now",
+    "description": "Pospone el aviso de donación o de reseña"
+  },
+  "reviewPromptDone": {
+    "message": "I already did"
   },
   "donateSupport": {
     "message": "Support"

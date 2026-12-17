@@ -1,4 +1,4 @@
-body { width: 380px; }
+body { width: 400px; }
 .popup { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
 .top { display: flex; align-items: center; gap: 10px; padding: 2px 4px; }
 .top img { border-radius: 7px; }
@@ -45,3 +45,5 @@ h1 { font-size: 16px; margin: 0; }
 /* Con un aviso de reseña o donación a la vista, el pie (que también invita a donar) se esconde. */
 .popup:has(.donate-card:not([hidden])) .footer { display: none; }
 .popup:has(.donate-card:not([hidden])) .counter { display: none; }
+.donate-card .row { gap: 2px 6px; }
+.btn.quiet { color: var(--muted); font-weight: 500; font-size: 12.5px; }

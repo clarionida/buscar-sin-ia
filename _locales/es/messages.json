@@ -220,13 +220,13 @@
     "message": "Modo enfoque"
   },
   "focusIntro": {
-    "message": "Para leer los resultados con calma: letra más grande (o para dislexia), un poco más de espacio y nada alrededor que distraiga. Solo cambia cómo se ve la página de resultados de Google; no oculta ningún resultado."
+    "message": "Para elegir un resultado sin distracciones: los resultados web se muestran como una lista limpia y ordenada, con letra más grande y toda la fila para hacer clic. Solo cambia cómo se ve la página de resultados de Google."
   },
   "optFocusName": {
     "message": "Activar el modo enfoque"
   },
   "optFocusDesc": {
-    "message": "Agranda la letra y deja un poco más de espacio entre resultados. Quita la columna derecha, el pie de página, los botones de apps y Labs, y las animaciones. Los íconos de cada sitio se quedan."
+    "message": "Cada resultado muestra solo el ícono y nombre del sitio, la dirección, el título y su texto. Se quitan los recuadros entre resultados (videos, preguntas, mapas…), los botones de cada resultado, la columna derecha, el pie de página y las animaciones. «Mostrar», en el aviso de abajo, vuelve a la vista de Google."
   },
   "focusSizeLabel": {
     "message": "Tamaño de letra"
@@ -252,17 +252,27 @@
   "focusNeedsOn": {
     "message": "Activa el modo enfoque para usar estas opciones."
   },
+  "focusListRegion": {
+    "message": "Resultados en vista limpia (Buscar sin IA)",
+    "description": "Etiqueta accesible de la lista limpia"
+  },
   "popupFocusName": {
     "message": "Modo enfoque"
   },
   "popupFocusDesc": {
-    "message": "Letra más grande y más fácil de leer."
+    "message": "Resultados en una lista limpia y fácil de leer."
   },
   "popupResearchName": {
     "message": "Modo investigación"
   },
   "popupResearchDesc": {
-    "message": "Solo fuentes confiables, sin recuadros."
+    "message": "Solo fuentes confiables y sin videos, mapas, etc."
+  },
+  "researchTranslateTitle": {
+    "message": "¿Un resultado en otro idioma?"
+  },
+  "researchTranslateTip": {
+    "message": "Ábrelo y deja que Chrome lo traduzca: haz clic derecho en cualquier parte de la página y elige «Traducir al español», o pulsa el ícono de traducir que aparece a la derecha de la barra de direcciones. Para volver al original, usa el mismo ícono."
   },
   "researchOfficialTitle": {
     "message": "Fuentes oficiales"
@@ -545,7 +555,7 @@
     "message": "Modos"
   },
   "popupMoreOptionsDesc": {
-    "message": "Videos, foros, sitios bloqueados, fuentes, tamaño de letra y más"
+    "message": "Videos, foros, sitios bloqueados, letra y más"
   },
   "popupMoreOptions": {
     "message": "Más opciones"
@@ -569,7 +579,7 @@
     }
   },
   "donatePromptBody": {
-    "message": "Esta extensión es gratis y lo seguirá siendo. Si te ha servido, puedes apoyarla con un café. Es totalmente opcional."
+    "message": "Es gratis y lo seguirá siendo. Si te ha servido, puedes apoyarla con un café."
   },
   "reviewPromptTitle": {
     "message": "¿Te está sirviendo Buscar sin IA?",
@@ -581,8 +591,12 @@
   "reviewPromptGo": {
     "message": "Dejar una reseña"
   },
-  "reviewPromptDismiss": {
-    "message": "No, gracias"
+  "promptLater": {
+    "message": "Ahora no",
+    "description": "Pospone el aviso de donación o de reseña"
+  },
+  "reviewPromptDone": {
+    "message": "Ya dejé una"
   },
   "donateSupport": {
     "message": "Apoyar"

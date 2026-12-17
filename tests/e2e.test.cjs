@@ -308,32 +308,60 @@ const SHOTS = process.env.SHOTS_DIR;
   await focus.waitForTimeout(400);
   const f = await focus.evaluate(async () => {
     await document.fonts.ready;
-    const h3 = document.querySelector('[data-ari-result] h3');
+    const rso = document.getElementById('rso');
+    const titles = [...rso.querySelectorAll('a[href] h3')].filter((h) => !h.closest('[data-ari-hidden]') && h.getClientRects().length).map((h) => h.textContent.trim());
+    const list = document.querySelector('[data-ari-focus-list]');
     return {
       attr: document.documentElement.getAttribute('data-ari-focus'),
       dys: document.documentElement.hasAttribute('data-ari-dyslexic'),
-      results: document.querySelectorAll('[data-ari-result]').length,
-      nested: document.querySelectorAll('[data-ari-result] [data-ari-result]').length,
+      listBeforeRso: !!list && list.nextElementSibling === rso,
+      rsoHidden: getComputedStyle(rso).visibility === 'hidden' && rso.getBoundingClientRect().height === 0,
+      titles,
       zoom: getComputedStyle(document.getElementById('center_col')).zoom,
-      font: h3 ? getComputedStyle(h3).fontFamily : '',
       loaded: document.fonts.check('16px "ARI OpenDyslexic"') && [...document.fonts].some((x) => x.family.includes('OpenDyslexic') && x.status === 'loaded')
     };
   });
   assert.strictEqual(f.attr, 'large', 'enfoque: tamaño grande');
   assert.strictEqual(f.dys, true, 'enfoque: letra para dislexia');
-  assert.ok(f.results >= 2 && f.nested === 0, 'enfoque: resultados marcados uno por uno: ' + JSON.stringify(f));
+  assert.ok(f.listBeforeRso && f.rsoHidden, 'enfoque: lista limpia en lugar de la de Google: ' + JSON.stringify(f));
+  let fl = await cardInfo(focus);
+  const listed = fl.links.filter((l) => f.titles.includes(l.name) && !/\/search\?/.test(l.url)).map((l) => l.name);
+  assert.deepStrictEqual(listed, f.titles, 'enfoque: la lista trae los mismos resultados, en orden: ' + JSON.stringify(fl.links));
+  assert.ok(fl.links.some((l) => l.name === f.titles[0] && /^https?:/.test(l.url)), 'enfoque: los títulos son links de verdad');
   assert.strictEqual(String(f.zoom), '1.15', 'enfoque: columna agrandada');
-  assert.ok(f.font.includes('ARI OpenDyslexic') && f.loaded, 'enfoque: OpenDyslexic cargada desde la extensión: ' + JSON.stringify(f));
+  assert.ok(f.loaded, 'enfoque: OpenDyslexic cargada desde la extensión');
   assert.strictEqual(await vis(focus, 'rhs'), false, 'enfoque: sin columna derecha');
   // La letra se puede apagar sin salir del modo enfoque
   await setSettings({ focusDyslexicFont: false });
   await focus.waitForTimeout(300);
   assert.strictEqual(await focus.evaluate(() => document.documentElement.hasAttribute('data-ari-dyslexic')), false, 'enfoque: letra para dislexia apagada');
-  assert.ok(!(await focus.evaluate(() => getComputedStyle(document.querySelector('[data-ari-result] h3')).fontFamily)).includes('OpenDyslexic'), 'enfoque: vuelve la letra de Google');
+  assert.strictEqual(await focus.evaluate(() => !!document.querySelector('[data-ari-focus-list]')), true, 'enfoque: la lista sigue sin la letra para dislexia');
+  // Con el modo investigación: la lista solo trae tus fuentes y el recuadro sigue apareciendo
+  await setResearch({ settings: { researchMode: true } });
+  const both = await context.newPage();
+  await both.goto('https://www.google.com.ar/search?q=fotosintesis');
+  await both.waitForTimeout(500);
+  fl = await cardInfo(both);
+  const names = fl.links.map((l) => l.name);
+  assert.ok(names.includes('Fotosíntesis - Wikipedia') && names.includes('Fotosíntesis | National Geographic'), 'enfoque + investigación: tus fuentes en la lista: ' + names);
+  assert.ok(!names.some((n) => /Walmart|Clorofila/.test(n)), 'enfoque + investigación: sin resultados ocultos ni guardados sin mostrar: ' + names);
+  assert.ok(fl.headings.some((h) => /\b2\b/.test(h)), 'enfoque + investigación: el recuadro cuenta 2: ' + fl.headings);
+  const texts = await (async () => {
+    const cdp = await both.context().newCDPSession(both);
+    const { nodes } = await cdp.send('Accessibility.getFullAXTree');
+    await cdp.detach();
+    return nodes.filter((n) => n.role && n.role.value === 'StaticText').map((n) => (n.name && n.name.value) || '');
+  })();
+  assert.ok(texts.some((t) => t.startsWith('12 mar 2024 — La fotosíntesis es el proceso')), 'enfoque: la lista trae el texto del resultado');
+  assert.ok(texts.includes('National Geographic'), 'enfoque: la lista trae el nombre del sitio');
+  assert.ok(!names.includes('Qué es la clorofila'), 'enfoque: la lista no trae los botones de subtemas: ' + names);
+  await both.close();
+  await setResearch({ settings: { researchMode: false } });
   // Apagar el modo
   await setSettings({ focusMode: false, focusTextSize: 'normal' });
   await focus.waitForTimeout(300);
-  assert.strictEqual(await focus.evaluate(() => document.querySelectorAll('[data-ari-result]').length), 0, 'enfoque apagado: sin marcas');
+  assert.strictEqual(await focus.evaluate(() => !!document.querySelector('[data-ari-focus-list]') || document.documentElement.hasAttribute('data-ari-focuslist')), false, 'enfoque apagado: sin lista');
+  assert.strictEqual(await focus.evaluate(() => getComputedStyle(document.getElementById('rso')).visibility), 'visible', 'enfoque apagado: vuelve la lista de Google');
   assert.strictEqual(await vis(focus, 'rhs'), true, 'enfoque apagado: vuelve la columna derecha');
   await focus.close();
 
@@ -366,7 +394,7 @@ const SHOTS = process.env.SHOTS_DIR;
     await ui.goto(`chrome-extension://${extId}/${p}`);
     await ui.waitForTimeout(300);
     if (p.startsWith('popup')) {
-      await ui.setViewportSize({ width: 380, height: 700 });
+      await ui.setViewportSize({ width: 400, height: 700 });
       const h = await ui.evaluate(() => Math.ceil(document.querySelector('main').getBoundingClientRect().bottom));
       assert.ok(h <= 560, 'popup: cabe sin deslizar (Chrome corta en 600 px): ' + h);
       assert.ok(await ui.evaluate(() => document.getElementById('moreOptionsDesc').textContent.length > 10), 'popup: «Más opciones» dice qué hay dentro');

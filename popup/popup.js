@@ -20,17 +20,21 @@
     $('masterState').textContent = U.t(on ? 'masterOnDesc' : 'masterOffDesc');
   }
 
-  let donationShownNow = false; // si el de donación salió en esta apertura, el de reseña espera a la próxima
+  // Avisos de donación y reseña: solo aquí, nunca dos a la vez, y con fechas
+  // espaciadas (ver config.js). Se decide al abrir el popup y no cambia mientras está abierto.
+  const openedAt = Date.now();
+  let showDonation = U.donationDue(state, stats.total, openedAt);
+  let showReview = !showDonation && U.reviewDue(state, stats.total, installedAt, openedAt);
+
   function renderStats() {
     $('total').textContent = fmt.format(stats.total);
-    const show = stats.total >= CFG.DONATION_PROMPT_THRESHOLD && !state.donationPromptDismissed;
-    if (show) donationShownNow = true;
-    $('donatePrompt').hidden = !show;
-    if (show) $('donateTitle').textContent = U.t('donatePromptTitle', [fmt.format(CFG.DONATION_PROMPT_THRESHOLD)]);
-    // Reseña: una sola vez, tras REVIEW_PROMPT_DAYS días de uso real, y nunca junto al de donación.
-    const days = Number.isSafeInteger(installedAt) ? (Date.now() - installedAt) / 86400000 : 0;
-    $('reviewPrompt').hidden = donationShownNow || state.reviewPromptDismissed ||
-      days < CFG.REVIEW_PROMPT_DAYS || stats.total < CFG.REVIEW_PROMPT_MIN_HIDDEN;
+    $('donatePrompt').hidden = !showDonation;
+    if (showDonation) {
+      // «Más de 200», «más de 500», «más de 1.200»…: redondeado hacia abajo.
+      const shown = Math.max(CFG.DONATION_PROMPT_THRESHOLD, Math.floor(stats.total / 100) * 100);
+      $('donateTitle').textContent = U.t('donatePromptTitle', [fmt.format(shown)]);
+    }
+    $('reviewPrompt').hidden = !showReview;
   }
 
   for (const input of document.querySelectorAll('input[data-setting]')) {
@@ -45,23 +49,23 @@
     window.close();
   });
 
-  // El mensaje de donación se muestra una sola vez: "Apoyar" o "No volver a mostrar" lo cierran para siempre.
-  async function dismissDonation() {
-    state.donationPromptDismissed = true;
-    await chrome.storage.sync.set({ donationPromptDismissed: true });
+  async function answerDonation(answer) {
+    showDonation = false;
     renderStats();
+    await chrome.storage.sync.set(U.donationAnswer(answer, stats.total, Date.now()));
   }
-  $('donateSupport').addEventListener('click', () => { dismissDonation(); });
-  $('donateDismiss').addEventListener('click', dismissDonation);
+  $('donateSupport').addEventListener('click', () => { answerDonation('support'); });
+  $('donateLater').addEventListener('click', () => answerDonation('later'));
+  $('donateDismiss').addEventListener('click', () => answerDonation('never'));
 
-  // Reseña: «Dejar una reseña» o «No, gracias» la cierran para siempre.
-  async function dismissReview() {
-    state.reviewPromptDismissed = true;
-    await chrome.storage.sync.set({ reviewPromptDismissed: true });
+  async function answerReview(answer) {
+    showReview = false;
     renderStats();
+    await chrome.storage.sync.set(U.reviewAnswer(answer, installedAt, Date.now()));
   }
-  $('reviewGo').addEventListener('click', () => { dismissReview(); });
-  $('reviewDismiss').addEventListener('click', dismissReview);
+  $('reviewGo').addEventListener('click', () => { answerReview('done'); });
+  $('reviewLater').addEventListener('click', () => answerReview('later'));
+  $('reviewDone').addEventListener('click', () => answerReview('done'));
 
   chrome.storage.onChanged.addListener(async (changes, area) => {
     if (area === 'local' && changes.stats) {
