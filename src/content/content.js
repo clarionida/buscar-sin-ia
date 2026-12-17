@@ -552,11 +552,18 @@
     return (el && el.textContent ? el.textContent : '').replace(/\s+/g, ' ').trim();
   }
 
-  /** Sube desde el link mientras el contenedor tenga un solo título: ese es el resultado. */
+  /** Cuántos títulos visibles hay. Los ocultos no cuentan: en un resultado traducido, Google guarda el título original escondido. */
+  function visibleTitles(el) {
+    let n = 0;
+    for (const h3 of el.querySelectorAll(D.organicTitle)) if (h3.getClientRects().length) n++;
+    return n;
+  }
+
+  /** Sube desde el link mientras el contenedor tenga un solo título visible: ese es el resultado. */
   function resultBox(link) {
     let node = link;
     for (let parent = node.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
-      if (parent.matches(SEL.roots) || parent.querySelectorAll(D.organicTitle).length > 1) break;
+      if (parent.matches(SEL.roots) || visibleTitles(parent) > 1) break;
       node = parent;
     }
     return node;

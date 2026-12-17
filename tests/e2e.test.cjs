@@ -230,6 +230,7 @@ const SHOTS = process.env.SHOTS_DIR;
     return {
       headings: nodes.filter((n) => n.role && n.role.value === 'heading').map(name),
       links: nodes.filter((n) => n.role && n.role.value === 'link').map((n) => ({ name: name(n), url: url(n) })),
+      texts: nodes.filter((n) => n.role && n.role.value === 'StaticText').map(name),
       host: await pg.evaluate(() => { const h = document.querySelector('[data-ari-card]'); return h ? (h.previousElementSibling && h.previousElementSibling.id === 'rso' ? 'after' : h.nextElementSibling && h.nextElementSibling.id === 'rso' ? 'before' : 'other') : null; })
     };
   };
@@ -332,6 +333,7 @@ const SHOTS = process.env.SHOTS_DIR;
   const listed = fl.links.filter((l) => f.titles.includes(l.name) && !/\/search\?/.test(l.url)).map((l) => l.name);
   assert.deepStrictEqual(listed, f.titles, 'enfoque: la lista trae los mismos resultados, en orden: ' + JSON.stringify(fl.links));
   assert.ok(fl.links.some((l) => l.name === f.titles[0] && /^https?:/.test(l.url)), 'enfoque: los títulos son links de verdad');
+  assert.ok(fl.texts.some((t) => t.includes('para comunicarse y también para calmarse')), 'enfoque: un resultado traducido por Google conserva su descripción: ' + JSON.stringify(fl.texts));
   assert.strictEqual(String(f.zoom), '1.15', 'enfoque: columna agrandada');
   assert.ok(f.loaded, 'enfoque: OpenDyslexic cargada desde la extensión');
   assert.strictEqual(await vis(focus, 'rhs'), false, 'enfoque: sin columna derecha');
