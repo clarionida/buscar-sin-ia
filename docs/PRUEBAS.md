@@ -170,6 +170,7 @@ Repite 1, 2 y 3 en: google.com.mx · google.es · google.com.ar · google.com.co
 - [ ] Al llegar a 200, aparece en el popup con tres opciones. «No volver a mostrar» lo apaga para siempre, también tras reiniciar Chrome.
 - [ ] «Ahora no» lo esconde; vuelve a los 90 días, y solo si desde entonces se ocultaron 200 elementos más. Para probarlo: en la consola del popup, `chrome.storage.sync.set({ donationNextAt: 1, donationBaseline: 1 })` y vuelve a abrirlo.
 - [ ] «Apoyar» abre el link y no vuelve a salir en un año.
+- [ ] Con un aviso de donación o de reseña abierto, «Qué ocultar» se ve sin descripciones y el panel no necesita deslizarse.
 - [ ] Reseña: no aparece antes de 30 días desde la instalación ni con menos de 50 elementos ocultados.
 - [ ] Después aparece en el popup. «Dejar una reseña» abre la página de reseñas de la tienda; esa opción y «Ya dejé una» lo apagan para siempre. «Ahora no» lo deja para los 6 meses y luego para el año; después no vuelve a salir.
 - [ ] Nunca aparece en la misma apertura del popup que el mensaje de donación.

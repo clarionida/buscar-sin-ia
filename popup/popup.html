@@ -23,17 +23,20 @@
 
     <section class="card" aria-labelledby="mainOptionsTitle" id="mainOptions">
       <h2 id="mainOptionsTitle" class="section-title" data-i18n="popupMainOptions">Qué ocultar</h2>
-      <label class="option compact">
-        <input type="checkbox" data-setting="hideAiOverview">
+      <label class="option hide-opt">
+        <input type="checkbox" data-setting="hideAiOverview" aria-describedby="d-ai">
         <span class="name" data-i18n="optAiOverviewName"></span>
+        <span class="desc" id="d-ai" data-i18n="popupAiOverviewDesc"></span>
       </label>
-      <label class="option compact">
-        <input type="checkbox" data-setting="hideAiMode">
+      <label class="option hide-opt">
+        <input type="checkbox" data-setting="hideAiMode" aria-describedby="d-aimode">
         <span class="name" data-i18n="optAiModeName"></span>
+        <span class="desc" id="d-aimode" data-i18n="optAiModeDesc"></span>
       </label>
-      <label class="option compact">
-        <input type="checkbox" data-setting="hideAds">
+      <label class="option hide-opt">
+        <input type="checkbox" data-setting="hideAds" aria-describedby="d-ads">
         <span class="name" data-i18n="optAdsName"></span>
+        <span class="desc" id="d-ads" data-i18n="optAdsDesc"></span>
       </label>
     </section>
 

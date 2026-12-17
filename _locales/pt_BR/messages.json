@@ -551,6 +551,10 @@
   "optionsSubtitle": {
     "message": "Escolha o que ocultar nas suas buscas no Google. As mudanças valem na hora, inclusive nas abas abertas."
   },
+  "popupAiOverviewDesc": {
+    "message": "Remove o bloco “Visão geral criada por IA”.",
+    "description": "Versión corta para el panel"
+  },
   "popupModesTitle": {
     "message": "Modos"
   },
@@ -586,7 +590,7 @@
     "description": "Mensaje único para pedir una reseña"
   },
   "reviewPromptBody": {
-    "message": "Uma avaliação na Chrome Web Store ajuda mais pessoas a encontrá-la. Leva um minuto e pode ser tão curta quanto você quiser."
+    "message": "Uma avaliação na Chrome Web Store ajuda mais pessoas a encontrá-la. Leva um minuto."
   },
   "reviewPromptGo": {
     "message": "Deixar uma avaliação"

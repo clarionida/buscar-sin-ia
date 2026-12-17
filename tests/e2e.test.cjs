@@ -396,7 +396,7 @@ const SHOTS = process.env.SHOTS_DIR;
     if (p.startsWith('popup')) {
       await ui.setViewportSize({ width: 400, height: 700 });
       const h = await ui.evaluate(() => Math.ceil(document.querySelector('main').getBoundingClientRect().bottom));
-      assert.ok(h <= 560, 'popup: cabe sin deslizar (Chrome corta en 600 px): ' + h);
+      assert.ok(h <= 590, 'popup: cabe sin deslizar (Chrome corta en 600 px): ' + h);
       assert.ok(await ui.evaluate(() => document.getElementById('moreOptionsDesc').textContent.length > 10), 'popup: «Más opciones» dice qué hay dentro');
     }
     if (p.startsWith('options')) {

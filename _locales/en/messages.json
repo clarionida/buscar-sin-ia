@@ -551,6 +551,10 @@
   "optionsSubtitle": {
     "message": "Choose what to hide from your Google searches. Changes apply instantly, even in open tabs."
   },
+  "popupAiOverviewDesc": {
+    "message": "Removes the “AI Overview” box at the top.",
+    "description": "Versión corta para el panel"
+  },
   "popupModesTitle": {
     "message": "Modes"
   },
@@ -586,7 +590,7 @@
     "description": "Mensaje único para pedir una reseña"
   },
   "reviewPromptBody": {
-    "message": "A review on the Chrome Web Store helps more people find it. It takes a minute and can be as short as you like."
+    "message": "A review on the Chrome Web Store helps more people find it. It takes a minute."
   },
   "reviewPromptGo": {
     "message": "Leave a review"

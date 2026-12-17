@@ -10,8 +10,8 @@ h1 { font-size: 16px; margin: 0; }
 #mainOptions, .modes { padding-bottom: 4px; }
 .paused :is(#mainOptions, .modes) { opacity: .55; }
 
-/* Opciones de una sola línea (el detalle está en «Más opciones»). */
-.option.compact { padding-block: 6px; }
+/* Opciones de «Qué ocultar»: nombre y una línea de descripción. */
+.option.hide-opt { padding-block: 7px; gap: 0 12px; }
 
 /* Modos: se resaltan cuando están activos. */
 .option.mode { border-radius: 10px; margin: 2px 4px; padding: 7px 8px; gap: 0 12px; }
@@ -40,10 +40,11 @@ h1 { font-size: 16px; margin: 0; }
 .donate-card p { margin: 0 0 8px; font-size: 13px; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .footer { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.option.compact { gap: 0 12px; }
-.option.compact input { grid-row: auto; margin-top: 1px; }
 /* Con un aviso de reseña o donación a la vista, el pie (que también invita a donar) se esconde. */
 .popup:has(.donate-card:not([hidden])) .footer { display: none; }
 .popup:has(.donate-card:not([hidden])) .counter { display: none; }
 .donate-card .row { gap: 2px 6px; }
 .btn.quiet { color: var(--muted); font-weight: 500; font-size: 12.5px; }
+/* Con un aviso abierto, «Qué ocultar» pierde las descripciones para que todo quepa sin deslizar. */
+.popup:has(.donate-card:not([hidden])) .hide-opt .desc { display: none; }
+.popup:has(.donate-card:not([hidden])) .hide-opt input { grid-row: auto; }

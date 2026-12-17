@@ -551,6 +551,10 @@
   "optionsSubtitle": {
     "message": "Elige qué quieres ocultar de tus búsquedas en Google. Los cambios se aplican al instante, también en las pestañas abiertas."
   },
+  "popupAiOverviewDesc": {
+    "message": "Quita el bloque «Resumen de IA» de arriba.",
+    "description": "Versión corta para el panel"
+  },
   "popupModesTitle": {
     "message": "Modos"
   },
@@ -586,7 +590,7 @@
     "description": "Mensaje único para pedir una reseña"
   },
   "reviewPromptBody": {
-    "message": "Una reseña en la Chrome Web Store ayuda a que más gente la encuentre. Toma un minuto y puede ser tan breve como quieras."
+    "message": "Una reseña en la Chrome Web Store ayuda a que más gente la encuentre. Toma un minuto."
   },
   "reviewPromptGo": {
     "message": "Dejar una reseña"
