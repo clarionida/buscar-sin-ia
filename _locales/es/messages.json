@@ -220,7 +220,7 @@
     "message": "Modo enfoque"
   },
   "focusIntro": {
-    "message": "Para elegir un resultado sin distracciones: los resultados web se muestran como una lista limpia y ordenada, con letra más grande y toda la fila para hacer clic. Solo cambia cómo se ve la página de resultados de Google."
+    "message": "Para elegir un resultado sin distracciones: los resultados web se muestran como una lista limpia y ordenada, con letra más grande. Puedes hacer clic en cualquier parte de un resultado, no solo en el título. Solo cambia cómo se ve la página de resultados de Google."
   },
   "optFocusName": {
     "message": "Activar el modo enfoque"

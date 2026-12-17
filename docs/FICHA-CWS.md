@@ -52,7 +52,7 @@ MODO INVESTIGACIÓN (apagado de inicio)
 • Si en una página quedan pocos resultados, un recuadro te explica por qué y te lleva a la página siguiente, a una búsqueda solo en las principales o a papers en el buscador académico.
 
 MODO ENFOQUE (apagado de inicio)
-• Muestra los resultados como una lista limpia: ícono, sitio, título y texto, con letra más grande y toda la fila para hacer clic.
+• Muestra los resultados como una lista limpia: ícono, sitio, título y texto, con letra más grande. Puedes hacer clic en cualquier parte de un resultado.
 • Letra opcional para dislexia (OpenDyslexic), incluida en la extensión. La activas o desactivas cuando quieras.
 
 AVANZADO (apagado de inicio)
@@ -122,7 +122,7 @@ RESEARCH MODE (off by default)
 • If only a few results are left on a page, a card explains why and takes you to the next page, to a search limited to the main ones or to papers in the scholarly search engine.
 
 FOCUS MODE (off by default)
-• Shows results as a clean list: icon, site, title and text, with bigger text and the whole row clickable.
+• Shows results as a clean list: icon, site, title and text, with bigger text. You can click anywhere on a result.
 • Optional dyslexia-friendly font (OpenDyslexic), included in the extension. Turn it on or off whenever you like.
 
 ADVANCED (off by default)
@@ -193,7 +193,7 @@ MODO PESQUISA (desativado no início)
 • Se sobrarem poucos resultados numa página, um quadro explica o porquê e leva você à próxima página, a uma busca só nas principais ou a artigos no buscador acadêmico.
 
 MODO FOCO (desativado no início)
-• Mostra os resultados como uma lista limpa: ícone, site, título e texto, com letra maior e a linha inteira clicável.
+• Mostra os resultados como uma lista limpa: ícone, site, título e texto, com letra maior. Dá para clicar em qualquer parte de um resultado.
 • Letra opcional para dislexia (OpenDyslexic), incluída na extensão. Ative ou desative quando quiser.
 
 AVANÇADO (desativado no início)
@@ -263,7 +263,7 @@ MODO INVESTIGAÇÃO (desativado de início)
 • Se ficarem poucos resultados numa página, um quadro explica porquê e leva-o à página seguinte, a uma pesquisa só nas principais ou a artigos no motor de pesquisa académico.
 
 MODO FOCO (desativado de início)
-• Mostra os resultados como uma lista limpa: ícone, site, título e texto, com letra maior e a linha inteira clicável.
+• Mostra os resultados como uma lista limpa: ícone, site, título e texto, com letra maior. Pode clicar em qualquer parte de um resultado.
 • Letra opcional para dislexia (OpenDyslexic), incluída na extensão. Ative ou desative quando quiser.
 
 AVANÇADO (desativado de início)

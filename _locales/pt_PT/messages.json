@@ -220,7 +220,7 @@
     "message": "Modo foco"
   },
   "focusIntro": {
-    "message": "Para escolher um resultado sem distrações: os resultados da web aparecem como uma lista limpa e arrumada, com letra maior e a linha inteira clicável. Só muda o aspeto da página de resultados do Google."
+    "message": "Para escolher um resultado sem distrações: os resultados da web aparecem como uma lista limpa e arrumada, com letra maior. Pode clicar em qualquer parte de um resultado, não só no título. Só muda o aspeto da página de resultados do Google."
   },
   "optFocusName": {
     "message": "Ativar o modo foco"

@@ -220,7 +220,7 @@
     "message": "Focus mode"
   },
   "focusIntro": {
-    "message": "To pick a result without distractions: web results are shown as a clean, tidy list, with bigger text and the whole row clickable. It only changes how Google’s results page looks."
+    "message": "To pick a result without distractions: web results are shown as a clean, tidy list, with bigger text. You can click anywhere on a result, not just its title. It only changes how Google’s results page looks."
   },
   "optFocusName": {
     "message": "Turn on focus mode"

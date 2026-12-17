@@ -44,7 +44,7 @@ Tú eliges qué quieres ocultar. Cada opción se activa o se desactiva con una c
 - En las opciones puedes buscar una fuente con la lupa, desactivar las que no te sirvan, agregar las tuyas o sugerir una para la lista oficial.
 
 **Modo enfoque** *(apagado desde el inicio)*
-- Muestra los resultados web como una **lista limpia**: ícono y nombre del sitio, dirección, título y texto, con letra más grande (normal, grande o muy grande) y toda la fila para hacer clic. Quita los recuadros entre resultados, la columna derecha, el pie de página y las animaciones. «Mostrar» en el aviso vuelve a la vista de Google.
+- Muestra los resultados web como una **lista limpia**: ícono y nombre del sitio, dirección, título y texto, con letra más grande (normal, grande o muy grande). Se puede hacer clic en cualquier parte de un resultado, no solo en el título. Quita los recuadros entre resultados, la columna derecha, el pie de página y las animaciones. «Mostrar» en el aviso vuelve a la vista de Google.
 - Opcional: **letra para dislexia** ([OpenDyslexic](https://opendyslexic.org), licencia SIL OFL 1.1). Va dentro de la extensión, en `fonts/`, y se activa o desactiva con una casilla.
 
 **Avanzado** *(apagado desde el inicio)*
