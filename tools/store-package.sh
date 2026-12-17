@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Arma el paquete para la Chrome Web Store: la extensión, una carpeta por idioma
-# (descripción + 3 capturas en orden), los recursos universales y un LEEME.
+# (descripción + 4 capturas en orden), los recursos universales y un LEEME.
 #   bash tools/store-package.sh   → dist/paquete-tienda-<versión>.zip
 # Antes: node tools/store-assets.cjs (capturas) y python3 tools/check-listing.py.
 set -euo pipefail
@@ -26,6 +26,7 @@ for spec in 1-espanol:es 2-ingles:en 3-portugues-brasil:pt 4-portugues-portugal:
   cp "store/captura-1-$l.png" "$P/$dir/captura-1-antes-despues.png"
   cp "store/captura-investigacion-$l.png" "$P/$dir/captura-2-modo-investigacion.png"
   cp "store/captura-interfaz-$l.png" "$P/$dir/captura-3-interfaz.png"
+  cp "store/captura-enfoque-$l.png" "$P/$dir/captura-4-modo-enfoque.png"
 done
 cp store/mosaico-440x280-es.png "$P/5-universales/imagen-promocional-pequena-440x280.png"
 cp store/marquesina-1400x560-es.png "$P/5-universales/tarjeta-marquesina-1400x560.png"
@@ -34,23 +35,45 @@ cat > "$P/LEEME.txt" <<TXT
 BUSCAR SIN IA ${VERSION} · PAQUETE PARA LA CHROME WEB STORE
 ==============================================================
 
-1) PAQUETE
-   Panel de la tienda → la extensión → Paquete → Subir paquete nuevo
-   → 0-extension-buscar-sin-ia-${VERSION}.zip (súbelo tal cual, sin descomprimir).
+QUÉ HAY EN ESTA CARPETA
+  0-extension-buscar-sin-ia-${VERSION}.zip  La extensión. Se sube tal cual, sin descomprimir.
+  1-espanol, 2-ingles, 3-portugues-brasil, 4-portugues-portugal
+     descripcion-larga.txt + 4 capturas de 1280×800, en orden:
+     captura-1 antes / después · captura-2 modo investigación · captura-3 panel y opciones · captura-4 modo enfoque
+  5-universales  Capturas en inglés para el resto de idiomas, imagen promocional pequeña (440×280),
+                 tarjeta de marquesina (1400×560) e ícono (128×128).
+  No hace falta video: es opcional y la ficha funciona bien sin él.
 
-2) FICHA (Ficha de Play Store) — elige cada idioma en el selector de arriba:
-   Español                → carpeta 1-espanol
-   English                → carpeta 2-ingles
-   Português (Brasil)     → carpeta 3-portugues-brasil
-   Português (Portugal)   → carpeta 4-portugues-portugal
-   En cada idioma: pega descripcion-larga.txt y sube, en orden, captura-1, captura-2 y captura-3
-   (borra antes las capturas anteriores).
+PASO A PASO
+1) Entra en https://chrome.google.com/webstore/devconsole con la cuenta de la extensión
+   y abre «Buscar sin IA».
 
-3) RECURSOS UNIVERSALES (una sola vez) → carpeta 5-universales
-   Capturas universales (en inglés), imagen promocional pequeña, tarjeta de marquesina e ícono.
+2) PAQUETE
+   Menú de la izquierda → Paquete → Subir paquete nuevo → elige 0-extension-buscar-sin-ia-${VERSION}.zip.
+   Debe aparecer la versión ${VERSION}. El nombre y la descripción corta salen del zip:
+   no se escriben a mano.
 
-4) ENVIAR A REVISIÓN
-   Deja DESMARCADA la casilla de «reglas estáticas seguras de declarativeNetRequest».
+3) FICHA (Ficha de Play Store) — repite en cada idioma con el selector de idioma de arriba:
+   Español → 1-espanol · English → 2-ingles · Português (Brasil) → 3-portugues-brasil
+   Português (Portugal) → 4-portugues-portugal
+   a. Borra todo el texto de «Descripción» y pega descripcion-larga.txt completo.
+   b. En «Capturas de pantalla», borra las anteriores y sube captura-1, 2, 3 y 4 en ese orden.
+   c. Guarda el borrador antes de cambiar de idioma.
+   En la ficha predeterminada (o donde el panel pida recursos generales) usa 5-universales.
+   El ícono, la imagen pequeña y la marquesina no cambiaron: súbelos solo si el panel los pide.
+
+4) PRÁCTICAS DE PRIVACIDAD — no cambia nada:
+   sin permisos nuevos, sin código remoto, sin recopilar datos. Revisa que siga todo igual.
+   (La letra para dislexia va dentro de la extensión; no es un permiso nuevo.)
+
+5) ENVIAR A REVISIÓN
+   - Deja DESMARCADA la casilla de «reglas estáticas seguras de declarativeNetRequest».
+   - Si te lo pregunta, elige publicar automáticamente al aprobarse.
+   - Pulsa «Enviar para revisión». Suele tardar de unas horas a unos días; llega un correo.
+
+6) CUANDO LA APRUEBEN
+   Fusiona la pull request de la versión ${VERSION} en GitHub: así el sitio pasa a explicar
+   los modos nuevos justo cuando la gente ya los tiene.
 TXT
 rm -f "dist/${NAME}.zip"
 (cd "$TMP" && zip -qr "$OLDPWD/dist/${NAME}.zip" "$NAME")

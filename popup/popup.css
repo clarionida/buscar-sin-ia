@@ -17,7 +17,7 @@ h1 { font-size: 16px; margin: 0; }
 .option.mode { border-radius: 10px; margin: 2px 4px; padding: 7px 8px; gap: 0 12px; }
 .option.mode:has(input:checked) { background: var(--accent-soft); }
 
-/* «Más opciones»: un botón grande que dice qué hay dentro. */
+/* «Más opciones para ocultar»: un botón grande que dice qué hay dentro. */
 .more {
   display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; text-align: start;
   font: inherit; color: var(--text); cursor: pointer; border-color: var(--accent);

@@ -52,6 +52,7 @@ MODO INVESTIGACIÓN (apagado de inicio)
 
 MODO ENFOQUE (apagado de inicio)
 • Muestra los resultados como una lista limpia: ícono, sitio, título y texto, con letra más grande. Puedes hacer clic en cualquier parte de un resultado.
+• También quita todos los recuadros de la página, la columna lateral y las animaciones, para elegir un resultado sin distracciones.
 • Letra opcional para dislexia (OpenDyslexic), incluida en la extensión. La activas o desactivas cuando quieras.
 
 AVANZADO (apagado de inicio)
@@ -69,7 +70,7 @@ DETALLES QUE IMPORTAN
 PRIVACIDAD
 No recopila, no envía y no vende ningún dato. No hace peticiones de red ni tiene analítica. Tus opciones se guardan con la sincronización de Chrome y el contador queda solo en tu navegador.
 
-¿Algo no se oculta? Repórtalo con el link «Reportar un problema» de las opciones.
+¿Dudas? Lee las preguntas frecuentes desde las opciones. ¿Algo no se oculta? Repórtalo con el link «Reportar un problema».
 
 Es 100 % gratis: sin versión premium y sin funciones bloqueadas. Extensión independiente. Google es una marca comercial de Google LLC.
 
@@ -121,6 +122,7 @@ RESEARCH MODE (off by default)
 
 FOCUS MODE (off by default)
 • Shows results as a clean list: icon, site, title and text, with bigger text. You can click anywhere on a result.
+• It also removes every box on the page, the side column and animations, so you can pick a result without distractions.
 • Optional dyslexia-friendly font (OpenDyslexic), included in the extension. Turn it on or off whenever you like.
 
 ADVANCED (off by default)
@@ -138,7 +140,7 @@ THE DETAILS
 PRIVACY
 No data is collected, sent or sold. No network requests, no analytics. Your options are saved with Chrome sync and the counter stays in your browser.
 
-Something not hidden? Report it with the “Report a problem” link in the options.
+Questions? Read the FAQ from the options. Something not hidden? Report it with the “Report a problem” link.
 
 100% free: no premium version, no locked features. Independent extension. Google is a trademark of Google LLC.
 
@@ -191,6 +193,7 @@ MODO PESQUISA (desativado no início)
 
 MODO FOCO (desativado no início)
 • Mostra os resultados como uma lista limpa: ícone, site, título e texto, com letra maior. Dá para clicar em qualquer parte de um resultado.
+• Também tira todos os quadros da página, a coluna lateral e as animações, para escolher um resultado sem distrações.
 • Letra opcional para dislexia (OpenDyslexic), incluída na extensão. Ative ou desative quando quiser.
 
 AVANÇADO (desativado no início)
@@ -208,7 +211,7 @@ DETALHES QUE IMPORTAM
 PRIVACIDADE
 Não coleta, não envia e não vende nenhum dado. Não faz requisições de rede nem tem análise de uso. Suas opções ficam salvas com a sincronização do Chrome e o contador fica só no seu navegador.
 
-Algo não foi ocultado? Relate pelo link “Relatar um problema” nas opções.
+Dúvidas? Leia as perguntas frequentes nas opções. Algo não foi ocultado? Relate pelo link “Relatar um problema”.
 
 100% grátis: sem versão premium e sem funções bloqueadas. Extensão independente. Google é uma marca comercial da Google LLC.
 
@@ -260,6 +263,7 @@ MODO INVESTIGAÇÃO (desativado de início)
 
 MODO FOCO (desativado de início)
 • Mostra os resultados como uma lista limpa: ícone, site, título e texto, com letra maior. Pode clicar em qualquer parte de um resultado.
+• Também retira todos os quadros da página, a coluna lateral e as animações, para escolher um resultado sem distrações.
 • Letra opcional para dislexia (OpenDyslexic), incluída na extensão. Ative ou desative quando quiser.
 
 AVANÇADO (desativado de início)
@@ -277,7 +281,7 @@ DETALHES QUE IMPORTAM
 PRIVACIDADE
 Não recolhe, não envia e não vende nenhum dado. Não faz pedidos à rede nem tem análise de utilização. As suas opções ficam guardadas com a sincronização do Chrome e o contador fica só no seu navegador.
 
-Algo não foi ocultado? Comunique-o pela ligação «Relatar um problema» nas opções.
+Dúvidas? Leia as perguntas frequentes nas opções. Algo não foi ocultado? Comunique-o pela ligação «Relatar um problema».
 
 100% grátis: sem versão premium e sem funções bloqueadas. Extensão independente. Google é uma marca comercial da Google LLC.
 

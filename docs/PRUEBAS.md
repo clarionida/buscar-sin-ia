@@ -100,8 +100,10 @@ Hazlas en Google real después de cargar la extensión sin empaquetar. Para cada
 
 ## 8b. Modo enfoque (desactivado)
 - [ ] Actívalo en el panel. Sin recargar, los resultados web aparecen como una lista limpia: ícono (o un círculo con la inicial), nombre del sitio, dirección, título en azul y el texto del resultado. La letra se ve «Grande».
-- [ ] No aparecen los botones de subtemas, el «⋮», «Traducido por Google», las miniaturas ni los recuadros entre resultados (videos, preguntas, mapas). Tampoco la columna derecha, el pie de página ni los botones de apps y de Labs.
-- [ ] Toda la fila de un resultado sirve para hacer clic; con Tab se recorren los títulos en orden. Los resultados visitados se ven en morado.
+- [ ] No aparecen los botones de subtemas, el «⋮», «Traducido por Google» ni las miniaturas. Tampoco ningún recuadro de Google (resumen de IA, anuncios, videos, preguntas, mapas, «También se buscó»), aunque no estén marcados en «Qué ocultar». Tampoco la columna derecha, el pie de página ni los botones de apps y de Labs.
+- [ ] Un resultado traducido por Google («Traducido por Google · Ver original») conserva su descripción en la lista.
+- [ ] Al apagar el modo enfoque vuelven los recuadros que no tenías marcados en «Qué ocultar».
+- [ ] Se puede hacer clic en cualquier parte de un resultado, no solo en el título; con Tab se recorren los títulos en orden. Los resultados visitados se ven en morado.
 - [ ] Los resultados son los mismos y en el mismo orden que sin el modo (compáralo apagándolo). La paginación «Siguiente» sigue abajo.
 - [ ] «Mostrar» en el aviso de abajo vuelve a la página de Google tal cual; «Ocultar» vuelve a la lista.
 - [ ] Con el modo investigación: la lista solo trae tus fuentes y el recuadro de pocos resultados sigue apareciendo debajo, con el número correcto.
