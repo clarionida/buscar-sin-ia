@@ -615,6 +615,10 @@
   "reportLink": {
     "message": "Report a problem"
   },
+  "faqLink": {
+    "message": "FAQ and help",
+    "description": "Enlace al pie de opciones: abre las preguntas frecuentes del sitio"
+  },
   "reportHint": {
     "message": "Opens GitHub in a new tab. You need a free account. Only what you write is sent."
   },

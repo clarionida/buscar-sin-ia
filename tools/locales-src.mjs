@@ -191,6 +191,7 @@ const M = [
   ['donateDismiss', '', 'No volver a mostrar', 'Don’t show again', 'Não mostrar de novo'],
   ['newTabHint', 'Texto para lectores de pantalla', '(se abre en una pestaña nueva)', '(opens in a new tab)', '(abre em uma nova aba)'],
   ['reportLink', '', 'Reportar un problema', 'Report a problem', 'Relatar um problema'],
+  ['faqLink', 'Enlace al pie de opciones: abre las preguntas frecuentes del sitio', 'Preguntas frecuentes y ayuda', 'FAQ and help', 'Perguntas frequentes e ajuda'],
   ['reportHint', '', 'Se abre en GitHub, en una pestaña nueva. Necesitas una cuenta gratuita. Solo se envía lo que escribas tú.', 'Opens GitHub in a new tab. You need a free account. Only what you write is sent.', 'Abre o GitHub em uma nova aba. Você precisa de uma conta gratuita. Só é enviado o que você escrever.'],
   ['trademarkNote', 'Atribución de marca exigida por la Chrome Web Store', 'Extensión independiente, sin relación con Google LLC. Google es una marca comercial de Google LLC.', 'Independent extension, not affiliated with Google LLC. Google is a trademark of Google LLC.', 'Extensão independente, sem relação com a Google LLC. Google é uma marca comercial da Google LLC.'],
   ['madeBy', 'Crédito al pie del popup y de opciones', 'Hecho con cariño por Clariónida', 'Made with care by Clariónida', 'Feito com carinho por Clariónida'],

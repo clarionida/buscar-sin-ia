@@ -34,6 +34,16 @@
   const ISSUES_URL = 'https://github.com/clarionida/buscar-sin-ia/issues/new?template=problema.yml';
 
   /**
+   * Preguntas frecuentes en el sitio de la extensión, en el idioma de la interfaz.
+   * Es un enlace normal: solo se abre si la persona hace clic.
+   */
+  const FAQ_URLS = Object.freeze({
+    es: 'https://clarionida.com/buscar-sin-ia/#preguntas',
+    en: 'https://clarionida.com/buscar-sin-ia/en/#faq',
+    pt: 'https://clarionida.com/buscar-sin-ia/pt/#perguntas'
+  });
+
+  /**
    * Formulario para sugerir una fuente para la lista oficial del modo investigación.
    * Usa la plantilla .github/ISSUE_TEMPLATE/fuente.yml. La lista la decide Clariónida.
    */
@@ -430,6 +440,7 @@
   root.ARI_CONFIG = Object.freeze({
     DONATION_URL,
     ISSUES_URL,
+    FAQ_URLS,
     SUGGEST_SOURCE_URL,
     MAX_CUSTOM_SOURCES,
     MAIN_SOURCES,

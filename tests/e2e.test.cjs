@@ -408,6 +408,7 @@ const SHOTS = process.env.SHOTS_DIR;
     }
     if (p.startsWith('options')) {
       const href = await ui.getAttribute('#reportLink', 'href');
+      assert.strictEqual(await ui.getAttribute('#faqLink', 'href'), 'https://clarionida.com/buscar-sin-ia/en/#faq', 'link a las preguntas frecuentes en el idioma de la interfaz');
       assert.ok(href.startsWith('https://github.com/clarionida/buscar-sin-ia/issues/new?template=problema.yml') && href.includes('version=' + require('../manifest.json').version), 'link de reportes: ' + href);
     }
     if (SHOTS) {

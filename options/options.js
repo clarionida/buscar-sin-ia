@@ -242,6 +242,9 @@
     $('reportLink').href = url.toString();
   })();
 
+  // Preguntas frecuentes en el sitio, en el idioma de la interfaz (es si no hay otro).
+  $('faqLink').href = CFG.FAQ_URLS[(t('langCode') || 'es').slice(0, 2)] || CFG.FAQ_URLS.es;
+
 
   // ------------------------------------------------------ modo investigación
   const SOURCES = globalThis.ARI_SOURCES || { total: 0, groups: [] };
