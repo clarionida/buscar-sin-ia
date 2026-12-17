@@ -293,8 +293,8 @@ Dúvidas? Leia as perguntas frequentes nas opções. Algo não foi ocultado? Com
 ## Justificación de permisos (formulario de revisión)
 
 **Propósito único** (Single purpose)
-- ES: Limpiar la página de resultados de Google ocultando los bloques que el usuario elige (resúmenes de IA, Modo IA, anuncios, compras, preguntas, videos, foros y sitios que bloquea), para ver solo los resultados con links.
-- EN: Clean up the Google search results page by hiding the blocks the user chooses (AI Overviews, AI Mode, ads, shopping, questions, videos, forums and sites they block), so they see just the results with links.
+- ES: Limpiar la página de resultados de Google ocultando los bloques que el usuario elige (resúmenes de IA, Modo IA, anuncios, compras, preguntas, videos, foros y sitios que bloquea), para ver solo los resultados con links. Los modos opcionales sirven a ese mismo fin dentro de esa página: el modo investigación deja solo resultados de fuentes confiables y el modo enfoque muestra los resultados como una lista limpia y fácil de leer.
+- EN: Clean up the Google search results page by hiding the blocks the user chooses (AI Overviews, AI Mode, ads, shopping, questions, videos, forums and sites they block), so they see just the results with links. The optional modes serve the same goal on that page: research mode keeps only results from trusted sources, and focus mode shows the results as a clean, easy-to-read list.
 
 **storage**
 - ES: Guarda las opciones del usuario y su lista de sitios bloqueados (chrome.storage.sync), y un contador local de elementos ocultados (chrome.storage.local). Nada se envía fuera del navegador.
