@@ -452,7 +452,7 @@
     "message": "Mostrar resultados anteriores a"
   },
   "beforeDateWarning": {
-    "message": "O Google estima a data de cada página do jeito dele: algumas páginas sem data clara podem sumir e outras mais novas podem aparecer. Se você escolher outro período em “Ferramentas”, o seu é mantido."
+    "message": "O Google calcula a data de cada página à sua maneira: algumas páginas sem data clara podem desaparecer e outras mais recentes podem aparecer. Se na página do Google escolher outras datas com o botão «Ferramentas» (por baixo da barra de pesquisa), a extensão respeita as suas."
   },
   "beforeDateHint": {
     "message": "Que data usar? O ChatGPT foi lançado em 30 de novembro de 2022 e, desde então, o conteúdo feito com IA cresceu muito. Para ir pelo mais seguro, use 1º de janeiro de 2020, quando quase não existia."
