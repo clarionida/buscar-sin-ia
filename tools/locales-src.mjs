@@ -174,8 +174,8 @@ const M = [
   ['optionsSubtitle', '', 'Elige qué quieres ocultar de tus búsquedas en Google. Los cambios se aplican al instante, también en las pestañas abiertas.', 'Choose what to hide from your Google searches. Changes apply instantly, even in open tabs.', 'Escolha o que ocultar nas suas buscas no Google. As mudanças valem na hora, inclusive nas abas abertas.'],
   ['popupAiOverviewDesc', 'Versión corta para el panel', 'Quita el bloque «Resumen de IA» de arriba.', 'Removes the “AI Overview” box at the top.', 'Remove o bloco “Visão geral criada por IA”.'],
   ['popupModesTitle', '', 'Modos', 'Modes', 'Modos'],
-  ['popupMoreOptionsDesc', '', 'Compras, videos, «Otras preguntas», letra y más', 'Shopping, videos, “People also ask” and more', 'Compras, vídeos, perguntas, letra e mais'],
-  ['popupMoreOptions', '', 'Más opciones', 'More options', 'Mais opções'],
+  ['popupMoreOptionsDesc', '', 'Videos, compras, «Otras preguntas» y más', 'Videos, shopping, “People also ask” and more', 'Vídeos, compras, perguntas e mais'],
+  ['popupMoreOptions', '', 'Más opciones para ocultar', 'More things to hide', 'Mais opções para ocultar'],
   ['popupMainOptions', 'Título de la sección del popup', 'Qué ocultar', 'What to hide', 'O que ocultar'],
 
   ['freeNote', '', 'Todo es gratis. Donar es opcional.', 'Everything is free. Donating is optional.', 'Tudo é grátis. Doar é opcional.'],

@@ -83,7 +83,7 @@ Política completa: [PRIVACY.md](PRIVACY.md).
 ## Cómo se usa
 
 - **El ícono de la barra** abre un panel con el interruptor general, las opciones principales y el contador.
-- **«Más opciones»** abre la página con todas las opciones, tu lista de sitios bloqueados y el respaldo de tu configuración.
+- **«Más opciones para ocultar»** abre la página con todas las opciones, tu lista de sitios bloqueados y el respaldo de tu configuración.
 - **En Google**, abajo a la izquierda, verás «Se ocultaron N elementos · Mostrar». Pulsa «Mostrar» para ver lo oculto, marcado con un borde punteado. Este aviso se puede apagar en las opciones.
 
 ## ¿En qué navegadores funciona?
