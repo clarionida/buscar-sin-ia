@@ -72,7 +72,7 @@ No recopila, no envía y no vende ningún dato. No hace peticiones de red ni tie
 
 ¿Dudas? Lee las preguntas frecuentes desde las opciones. ¿Algo no se oculta? Repórtalo con el link «Reportar un problema».
 
-Es 100 % gratis: sin versión premium y sin funciones bloqueadas. Extensión independiente. Google es una marca comercial de Google LLC.
+Es 100 % gratis: sin versión premium y sin funciones bloqueadas. Código abierto: cualquiera puede revisarlo en GitHub. Extensión independiente. Google es una marca comercial de Google LLC.
 
 ¿Te sirve? Si quieres, puedes invitarme un café ☕ https://donate.stripe.com/bJeeVfgHU7Npa1A59ocAo00 (totalmente opcional).
 ```
@@ -142,7 +142,7 @@ No data is collected, sent or sold. No network requests, no analytics. Your opti
 
 Questions? Read the FAQ from the options. Something not hidden? Report it with the “Report a problem” link.
 
-100% free: no premium version, no locked features. Independent extension. Google is a trademark of Google LLC.
+100% free: no premium version, no locked features. Open source: anyone can review the code on GitHub. Independent extension. Google is a trademark of Google LLC.
 
 Find it useful? You can buy me a coffee ☕ https://donate.stripe.com/bJeeVfgHU7Npa1A59ocAo00 (totally optional).
 ```
@@ -213,7 +213,7 @@ Não coleta, não envia e não vende nenhum dado. Não faz requisições de rede
 
 Dúvidas? Leia as perguntas frequentes nas opções. Algo não foi ocultado? Relate pelo link “Relatar um problema”.
 
-100% grátis: sem versão premium e sem funções bloqueadas. Extensão independente. Google é uma marca comercial da Google LLC.
+100% grátis: sem versão premium e sem funções bloqueadas. Código aberto: qualquer pessoa pode revê-lo no GitHub. Extensão independente. Google é uma marca comercial da Google LLC.
 
 Foi útil? Se quiser, você pode me pagar um café ☕ https://donate.stripe.com/bJeeVfgHU7Npa1A59ocAo00 (totalmente opcional).
 ```
@@ -283,7 +283,7 @@ Não recolhe, não envia e não vende nenhum dado. Não faz pedidos à rede nem 
 
 Dúvidas? Leia as perguntas frequentes nas opções. Algo não foi ocultado? Comunique-o pela ligação «Relatar um problema».
 
-100% grátis: sem versão premium e sem funções bloqueadas. Extensão independente. Google é uma marca comercial da Google LLC.
+100% grátis: sem versão premium e sem funções bloqueadas. Código aberto: qualquer pessoa o pode rever no GitHub. Extensão independente. Google é uma marca comercial da Google LLC.
 
 É útil? Se quiser, pode pagar-me um café ☕ https://donate.stripe.com/bJeeVfgHU7Npa1A59ocAo00 (totalmente opcional).
 ```
