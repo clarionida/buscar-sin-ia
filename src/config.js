@@ -45,7 +45,7 @@
 
   /**
    * Formulario para sugerir una fuente para la lista oficial del modo investigación.
-   * Usa la plantilla .github/ISSUE_TEMPLATE/fuente.yml. La lista la decide Clariónida.
+   * Usa la plantilla .github/ISSUE_TEMPLATE/fuente.yml. La lista se revisa a mano antes de cada versión.
    */
   const SUGGEST_SOURCE_URL = 'https://github.com/clarionida/buscar-sin-ia/issues/new?template=fuente.yml';
 
