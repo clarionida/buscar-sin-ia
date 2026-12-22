@@ -14,6 +14,7 @@ const REPORT = 'https://github.com/clarionida/buscar-sin-ia/issues/new?template=
 // Extensiones de otras organizaciones que combinan bien (no son nuestras; sin enlaces de afiliado).
 const UNP = 'https://unpaywall.org/products/extension';
 const ZOT = 'https://www.zotero.org/download/connectors';
+const CODE = 'https://github.com/clarionida/buscar-sin-ia';
 const STORE = 'https://chromewebstore.google.com/detail/buscar-sin-ia-oculta-res%C3%BA/hmbaofnfomhejkchpkagegccghmdhjjc';
 
 // El nombre siempre va como «la extensión Buscar sin IA» y en negritas: así se
@@ -80,6 +81,8 @@ const FAQ = {
         `Sí, la extensión ${ES} es 100 % gratis: sin versión premium, sin funciones bloqueadas y sin anuncios. Las donaciones son opcionales.`],
       ['¿Recopila mis datos o mis búsquedas?',
         `No. La extensión ${ES} no recopila, no envía y no vende ningún dato, no hace peticiones a internet y no tiene analítica. Solo lee la página de resultados de Google en tu navegador para ocultar lo que elegiste.`],
+      ['¿Por qué Chrome dice «Procede con cuidado» al instalarla?',
+        `Es un aviso que Chrome muestra con las extensiones de desarrolladores nuevos, y solo a quien tiene activada la «Navegación segura mejorada». No significa que la extensión ${ES} tenga un problema: Chrome considera «de confianza» a quien publica después de unos meses cumpliendo las políticas de la Chrome Web Store, y entonces el aviso desaparece. La extensión pasó la revisión de la tienda, no recopila ningún dato y su código es público en <a href="${CODE}">GitHub</a>, así que cualquiera puede revisarlo. Para instalarla, pulsa «Continuar a la instalación». Después, Chrome pide permiso para «leer y modificar tus datos en www.google.com»: es lo que necesita para ocultar bloques en la página de resultados, y no accede a ningún otro sitio.`],
       ['¿Puedo ver lo que se ocultó o pausar la extensión?',
         `Sí. Con la extensión ${ES}, en la página de Google aparece un aviso pequeño, «Se ocultaron N elementos · Mostrar», que te deja ver lo oculto, marcado con un borde punteado. Y con el interruptor del ícono de la barra pausas todo al instante sin perder tu configuración.`],
       ['¿Mi configuración se guarda en todas mis computadoras?',
@@ -153,6 +156,8 @@ const FAQ = {
         `Sim, a extensão ${PT} é 100% grátis: sem versão premium, sem funções bloqueadas e sem anúncios. As doações são opcionais.`],
       ['Ela coleta meus dados ou minhas pesquisas?',
         `Não. A extensão ${PT} não coleta, não envia e não vende nenhum dado, não faz requisições à internet e não tem análise de uso. Só lê a página de resultados do Google no seu navegador para ocultar o que você escolheu.`],
+      ['Por que o Chrome mostra um aviso de «prosseguir com cuidado» ao instalar?',
+        `É um aviso que o Chrome mostra para extensões de desenvolvedores novos, e só para quem usa a proteção mais alta da Navegação segura. Não quer dizer que a extensão ${PT} tenha um problema: o Chrome passa a considerar quem publica como confiável depois de alguns meses seguindo as políticas da Chrome Web Store, e aí o aviso desaparece. A extensão passou pela revisão da loja, não coleta nenhum dado e o código é público no <a href="${CODE}">GitHub</a>, então qualquer pessoa pode conferir. Para instalar, continue a instalação. Depois, o Chrome pede permissão para ler e alterar seus dados em www.google.com: é o que ela precisa para ocultar blocos na página de resultados, e não acessa nenhum outro site.`],
       ['Posso ver o que foi ocultado ou pausar a extensão?',
         `Sim. Com a extensão ${PT}, aparece um aviso pequeno na página do Google, «N itens ocultados · Mostrar», que deixa você ver o que foi ocultado, marcado com uma borda pontilhada. E o botão do ícone na barra pausa tudo na hora, sem perder sua configuração.`],
       ['Minha configuração fica salva em todos os meus computadores?',
@@ -226,6 +231,8 @@ const FAQ = {
         `Yes, the ${EN} extension is 100% free: no premium version, no locked features and no ads. Donations are optional.`],
       ['Does it collect my data or my searches?',
         `No. The ${EN} extension doesn’t collect, send or sell any data, makes no network requests and has no analytics. It only reads the Google results page in your browser to hide what you chose.`],
+      ['Why does Chrome say “Proceed with caution” when I install it?',
+        `It’s a notice Chrome shows for extensions from new developers, and only to people who have “Enhanced Safe Browsing” turned on. It doesn’t mean something is wrong with the ${EN} extension: Chrome treats a publisher as trusted after a few months of following the Chrome Web Store policies, and then the notice goes away. The extension passed the store’s review, collects no data, and its code is public on <a href="${CODE}">GitHub</a> for anyone to check. To install it, continue with the installation. Chrome then asks for permission to read and change your data on www.google.com: that’s what it needs to hide blocks on the results page, and it doesn’t access any other site.`],
       ['Can I see what was hidden or pause the extension?',
         `Yes. With the ${EN} extension, a small notice on the Google page says “N items hidden · Show” and lets you see what was hidden, outlined with a dashed border. The switch in the toolbar icon pauses everything instantly without losing your settings.`],
       ['Are my settings saved across my computers?',
