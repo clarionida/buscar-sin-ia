@@ -211,16 +211,68 @@
     "message": "Ativar o modo pesquisa"
   },
   "optResearchDesc": {
-    "message": "Você só verá resultados das fontes abaixo, inclusive as que você adicionar."
+    "message": "Você só verá resultados das fontes abaixo, inclusive as que você adicionar. Além disso, todos os quadros do Google são ocultados (resumos de IA, anúncios, compras, perguntas, vídeos, imagens, mapas, fóruns e pesquisas relacionadas), mesmo que estejam desmarcados acima."
   },
   "researchWarning": {
-    "message": "O Google mostra uns 10 resultados por página e nem todos são destas fontes: às vezes você verá poucos ou nenhum. Vá para a próxima página ou clique em “Mostrar” no aviso para ver tudo."
+    "message": "Atenção: este modo não muda o que o Google encontra, só esconde o que não vem destas fontes, então às vezes vão sobrar poucos resultados. Quando acontecer, um quadro no fim da página dará opções para encontrar mais, e “Mostrar” (embaixo à esquerda) exibe tudo."
+  },
+  "groupFocus": {
+    "message": "Modo foco"
+  },
+  "focusIntro": {
+    "message": "Para escolher um resultado sem distrações: os resultados da web aparecem como uma lista limpa e organizada, com letra maior. Dá para clicar em qualquer parte de um resultado, não só no título. Só muda a aparência da página de resultados do Google."
+  },
+  "optFocusName": {
+    "message": "Ativar o modo foco"
+  },
+  "optFocusDesc": {
+    "message": "Cada resultado mostra só o ícone e o nome do site, o endereço, o título e o texto. Somem todos os quadros do Google (visão geral de IA, anúncios, vídeos, perguntas, «Pesquisas relacionadas»…), mesmo que não estejam marcados em «O que ocultar». Também somem os botões de cada resultado, a coluna da direita, o rodapé e as animações. “Mostrar”, no aviso de baixo, volta à visualização do Google."
+  },
+  "focusSizeLabel": {
+    "message": "Tamanho da letra"
+  },
+  "focusSizeNormal": {
+    "message": "Normal"
+  },
+  "focusSizeLarge": {
+    "message": "Grande"
+  },
+  "focusSizeXlarge": {
+    "message": "Muito grande"
+  },
+  "optDyslexicName": {
+    "message": "Letra para dislexia (OpenDyslexic)"
+  },
+  "optDyslexicDesc": {
+    "message": "Letras com a base mais grossa e formas diferentes entre si, para que não se confundam nem se invertam. Vem dentro da extensão: nada é baixado."
+  },
+  "focusFontCredit": {
+    "message": "OpenDyslexic, de Abbie Gonzalez, com licença SIL Open Font License 1.1."
+  },
+  "focusNeedsOn": {
+    "message": "Ative o modo foco para usar estas opções."
+  },
+  "focusListRegion": {
+    "message": "Resultados em visualização limpa (Busca sem IA)",
+    "description": "Etiqueta accesible de la lista limpia"
+  },
+  "popupFocusName": {
+    "message": "Modo foco"
+  },
+  "popupFocusDesc": {
+    "message": "Resultados numa lista limpa e fácil de ler."
   },
   "popupResearchName": {
     "message": "Modo pesquisa"
   },
   "popupResearchDesc": {
-    "message": "Só fontes confiáveis: ciência, enciclopédias, universidades e mais."
+    "message": "Só fontes confiáveis: ciência, enciclopédias…"
+  },
+  "researchTranslateTitle": {
+    "message": "Um resultado em outro idioma?"
+  },
+  "researchTranslateTip": {
+    "message": "Abra e deixe o Chrome traduzir: clique com o botão direito em qualquer lugar da página e escolha “Traduzir para português”, ou clique no ícone de tradução à direita da barra de endereços. Para voltar ao original, use o mesmo ícone."
   },
   "researchOfficialTitle": {
     "message": "Fontes oficiais"
@@ -301,6 +353,74 @@
   "researchSuggestHint": {
     "message": "Abre um formulário no GitHub, em uma nova aba (você precisa de uma conta gratuita). Clariónida revisa cada sugestão."
   },
+  "researchSupportText": {
+    "message": "Manter esta lista dá trabalho. Se ela te ajuda,",
+    "description": "Línea discreta de apoyo al final del modo investigación"
+  },
+  "researchSupportLink": {
+    "message": "você pode me pagar um café ☕"
+  },
+  "researchCardRegion": {
+    "message": "Busca sem IA: modo pesquisa",
+    "description": "Etiqueta accesible del recuadro"
+  },
+  "researchCardNone": {
+    "message": "Nenhum resultado das suas fontes nesta página"
+  },
+  "researchCardOne": {
+    "message": "Só 1 resultado das suas fontes nesta página"
+  },
+  "researchCardFew": {
+    "message": "Só $COUNT$ resultados das suas fontes nesta página",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchCardMore": {
+    "message": "O Google distribui os resultados em páginas de uns 10, e quase sempre há mais das suas fontes nas próximas páginas. Continue avançando para vê-los: em cada página, o modo pesquisa também vai mostrar só as suas fontes."
+  },
+  "researchCardNext": {
+    "message": "Ver página $PAGE$ →",
+    "placeholders": {
+      "page": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchCardMainTitle": {
+    "message": "Prefere páginas cheias de fontes confiáveis?"
+  },
+  "researchCardMainBody": {
+    "message": "Esta é outra forma de pesquisar: repete a sua busca pedindo ao Google que procure só dentro de $COUNT$ fontes gerais ($LIST$). Assim, cada página traz resultados só delas. É útil para temas amplos, embora deixe de fora as outras fontes da sua lista. Na caixa de pesquisa você verá o seu texto com “site:” adicionado; para voltar, use o botão “Voltar à pesquisa normal”.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "list": {
+        "content": "$2"
+      }
+    }
+  },
+  "researchCardMainButton": {
+    "message": "Buscar só nas minhas fontes principais"
+  },
+  "researchCardScholar": {
+    "message": "Buscar artigos no Google Acadêmico"
+  },
+  "researchCardScholarHint": {
+    "message": "O Google Acadêmico é outro buscador do Google, só de artigos científicos, teses e livros acadêmicos. Abre em uma nova aba."
+  },
+  "researchCardSiteActive": {
+    "message": "Você está buscando só nas suas fontes principais"
+  },
+  "researchCardSiteBody": {
+    "message": "Esta busca pede ao Google resultados só das suas fontes principais. Para buscar em todas as suas fontes, volte à pesquisa normal."
+  },
+  "researchCardBack": {
+    "message": "Voltar à pesquisa normal"
+  },
   "typeResearch": {
     "message": "Fora das suas fontes"
   },
@@ -332,7 +452,7 @@
     "message": "Mostrar resultados anteriores a"
   },
   "beforeDateWarning": {
-    "message": "O Google estima a data de cada página do jeito dele: algumas páginas sem data clara podem sumir e outras mais novas podem aparecer. Se você escolher outro período em “Ferramentas”, o seu é mantido."
+    "message": "O Google estima a data de cada página do jeito dele: algumas páginas sem data clara podem sumir e outras mais novas podem aparecer. Se você escolher outras datas com o botão “Ferramentas” do Google (abaixo da barra de pesquisa), valem as do Google e este filtro não as muda."
   },
   "beforeDateHint": {
     "message": "Que data usar? O ChatGPT foi lançado em 30 de novembro de 2022 e, desde então, o conteúdo feito com IA cresceu muito. Para ir pelo mais seguro, use 1º de janeiro de 2020, quando quase não existia."
@@ -431,8 +551,18 @@
   "optionsSubtitle": {
     "message": "Escolha o que ocultar nas suas buscas no Google. As mudanças valem na hora, inclusive nas abas abertas."
   },
+  "popupAiOverviewDesc": {
+    "message": "Remove o bloco “Visão geral criada por IA”.",
+    "description": "Versión corta para el panel"
+  },
+  "popupModesTitle": {
+    "message": "Modos"
+  },
+  "popupMoreOptionsDesc": {
+    "message": "Vídeos, compras, perguntas e mais"
+  },
   "popupMoreOptions": {
-    "message": "Mais opções"
+    "message": "Mais opções para ocultar"
   },
   "popupMainOptions": {
     "message": "O que ocultar",
@@ -453,7 +583,24 @@
     }
   },
   "donatePromptBody": {
-    "message": "Esta extensão é grátis e vai continuar assim. Se ela te ajudou, você pode apoiar com um café. É totalmente opcional."
+    "message": "É grátis e vai continuar assim. Se foi útil, você pode apoiar com um café."
+  },
+  "reviewPromptTitle": {
+    "message": "O Busca sem IA está sendo útil?",
+    "description": "Mensaje único para pedir una reseña"
+  },
+  "reviewPromptBody": {
+    "message": "Uma avaliação na Chrome Web Store ajuda mais pessoas a encontrá-la. Leva um minuto."
+  },
+  "reviewPromptGo": {
+    "message": "Deixar uma avaliação"
+  },
+  "promptLater": {
+    "message": "Agora não",
+    "description": "Pospone el aviso de donación o de reseña"
+  },
+  "reviewPromptDone": {
+    "message": "Já deixei"
   },
   "donateSupport": {
     "message": "Apoiar"
@@ -467,6 +614,10 @@
   },
   "reportLink": {
     "message": "Relatar um problema"
+  },
+  "faqLink": {
+    "message": "Perguntas frequentes e ajuda",
+    "description": "Enlace al pie de opciones: abre las preguntas frecuentes del sitio"
   },
   "reportHint": {
     "message": "Abre o GitHub em uma nova aba. Você precisa de uma conta gratuita. Só é enviado o que você escrever."

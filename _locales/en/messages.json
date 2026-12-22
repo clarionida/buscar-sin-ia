@@ -211,16 +211,68 @@
     "message": "Turn on research mode"
   },
   "optResearchDesc": {
-    "message": "You’ll only see results from the sources below, including the ones you add."
+    "message": "You’ll only see results from the sources below, including the ones you add. All Google boxes are hidden too (AI Overviews, ads, shopping, questions, videos, images, maps, forums and related searches), even if they’re unticked above."
   },
   "researchWarning": {
-    "message": "Google shows about 10 results per page and not all come from these sources: sometimes you’ll see few or none. Go to the next page or click “Show” in the notice to see everything."
+    "message": "Note: this mode doesn’t change what Google finds, it only hides what doesn’t come from these sources, so sometimes only a few results will be left. When that happens, a card at the end of the page gives you ways to find more, and “Show” (bottom left) reveals everything."
+  },
+  "groupFocus": {
+    "message": "Focus mode"
+  },
+  "focusIntro": {
+    "message": "To pick a result without distractions: web results are shown as a clean, tidy list, with bigger text. You can click anywhere on a result, not just its title. It only changes how Google’s results page looks."
+  },
+  "optFocusName": {
+    "message": "Turn on focus mode"
+  },
+  "optFocusDesc": {
+    "message": "Each result shows only the site’s icon and name, its address, the title and its text. All of Google’s boxes (AI Overview, ads, videos, questions, “People also search for”…) are removed, even if they aren’t ticked under “What to hide”. So are per-result buttons, the right-hand column, the footer and animations. “Show”, in the notice at the bottom, brings back Google’s view."
+  },
+  "focusSizeLabel": {
+    "message": "Text size"
+  },
+  "focusSizeNormal": {
+    "message": "Normal"
+  },
+  "focusSizeLarge": {
+    "message": "Large"
+  },
+  "focusSizeXlarge": {
+    "message": "Extra large"
+  },
+  "optDyslexicName": {
+    "message": "Dyslexia-friendly font (OpenDyslexic)"
+  },
+  "optDyslexicDesc": {
+    "message": "Letters with heavier bottoms and more distinct shapes, so they’re harder to mix up or flip. It ships inside the extension: nothing is downloaded."
+  },
+  "focusFontCredit": {
+    "message": "OpenDyslexic by Abbie Gonzalez, licensed under the SIL Open Font License 1.1."
+  },
+  "focusNeedsOn": {
+    "message": "Turn on focus mode to use these options."
+  },
+  "focusListRegion": {
+    "message": "Results in clean view (Search Without AI)",
+    "description": "Etiqueta accesible de la lista limpia"
+  },
+  "popupFocusName": {
+    "message": "Focus mode"
+  },
+  "popupFocusDesc": {
+    "message": "Results in a clean, easy-to-read list."
   },
   "popupResearchName": {
     "message": "Research mode"
   },
   "popupResearchDesc": {
-    "message": "Trusted sources only: science, encyclopedias, universities and more."
+    "message": "Trusted sources only: science, encyclopedias…"
+  },
+  "researchTranslateTitle": {
+    "message": "A result in another language?"
+  },
+  "researchTranslateTip": {
+    "message": "Open it and let Chrome translate it: right-click anywhere on the page and choose “Translate to English”, or click the translate icon on the right of the address bar. To go back to the original, use the same icon."
   },
   "researchOfficialTitle": {
     "message": "Official sources"
@@ -301,6 +353,74 @@
   "researchSuggestHint": {
     "message": "A GitHub form opens in a new tab (you need a free account). Clariónida reviews every suggestion."
   },
+  "researchSupportText": {
+    "message": "Keeping this list up to date takes work. If it helps you,",
+    "description": "Línea discreta de apoyo al final del modo investigación"
+  },
+  "researchSupportLink": {
+    "message": "you can buy me a coffee ☕"
+  },
+  "researchCardRegion": {
+    "message": "Search Without AI: research mode",
+    "description": "Etiqueta accesible del recuadro"
+  },
+  "researchCardNone": {
+    "message": "No results from your sources on this page"
+  },
+  "researchCardOne": {
+    "message": "Only 1 result from your sources on this page"
+  },
+  "researchCardFew": {
+    "message": "Only $COUNT$ results from your sources on this page",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchCardMore": {
+    "message": "Google spreads its results across pages of about 10, and there are almost always more from your sources on the next pages. Keep going to see them: on every page, research mode will also show only your sources."
+  },
+  "researchCardNext": {
+    "message": "See page $PAGE$ →",
+    "placeholders": {
+      "page": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchCardMainTitle": {
+    "message": "Prefer pages full of trusted sources?"
+  },
+  "researchCardMainBody": {
+    "message": "This is a different way to search: it repeats your search asking Google to look only within $COUNT$ general sources ($LIST$). Every page then brings results only from them. It’s handy for broad topics, though it leaves out the other sources on your list. You’ll see your text with “site:” added in the search box; to go back, use the “Back to the normal search” button.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "list": {
+        "content": "$2"
+      }
+    }
+  },
+  "researchCardMainButton": {
+    "message": "Search only my main sources"
+  },
+  "researchCardScholar": {
+    "message": "Search papers on Google Scholar"
+  },
+  "researchCardScholarHint": {
+    "message": "Google Scholar is a separate Google search engine just for scientific articles, theses and academic books. It opens in a new tab."
+  },
+  "researchCardSiteActive": {
+    "message": "You’re searching only your main sources"
+  },
+  "researchCardSiteBody": {
+    "message": "This search asks Google for results only from your main sources. To search all your sources, go back to the normal search."
+  },
+  "researchCardBack": {
+    "message": "Back to the normal search"
+  },
   "typeResearch": {
     "message": "Outside your sources"
   },
@@ -332,7 +452,7 @@
     "message": "Show results from before"
   },
   "beforeDateWarning": {
-    "message": "Google estimates each page’s date its own way: some pages without a clear date may disappear and some newer ones may slip in. If you pick another range under “Tools”, yours is kept."
+    "message": "Google estimates each page’s date its own way: some pages without a clear date may disappear and some newer ones may slip in. If you pick other dates with Google’s “Tools” button (below the search bar), Google’s dates are used and this filter doesn’t change them."
   },
   "beforeDateHint": {
     "message": "Which date? ChatGPT came out on November 30, 2022, and AI-made content has grown a lot since then. To play it safest, use January 1, 2020, when there was almost none."
@@ -431,8 +551,18 @@
   "optionsSubtitle": {
     "message": "Choose what to hide from your Google searches. Changes apply instantly, even in open tabs."
   },
+  "popupAiOverviewDesc": {
+    "message": "Removes the “AI Overview” box at the top.",
+    "description": "Versión corta para el panel"
+  },
+  "popupModesTitle": {
+    "message": "Modes"
+  },
+  "popupMoreOptionsDesc": {
+    "message": "Videos, shopping, “People also ask” and more"
+  },
   "popupMoreOptions": {
-    "message": "More options"
+    "message": "More things to hide"
   },
   "popupMainOptions": {
     "message": "What to hide",
@@ -453,7 +583,24 @@
     }
   },
   "donatePromptBody": {
-    "message": "This extension is free and will stay free. If it’s helped you, you can support it with a coffee. Totally optional."
+    "message": "It’s free and will stay free. If it’s helped you, you can chip in for a coffee."
+  },
+  "reviewPromptTitle": {
+    "message": "Is Search Without AI working for you?",
+    "description": "Mensaje único para pedir una reseña"
+  },
+  "reviewPromptBody": {
+    "message": "A review on the Chrome Web Store helps more people find it. It takes a minute."
+  },
+  "reviewPromptGo": {
+    "message": "Leave a review"
+  },
+  "promptLater": {
+    "message": "Not now",
+    "description": "Pospone el aviso de donación o de reseña"
+  },
+  "reviewPromptDone": {
+    "message": "I already did"
   },
   "donateSupport": {
     "message": "Support"
@@ -467,6 +614,10 @@
   },
   "reportLink": {
     "message": "Report a problem"
+  },
+  "faqLink": {
+    "message": "FAQ and help",
+    "description": "Enlace al pie de opciones: abre las preguntas frecuentes del sitio"
   },
   "reportHint": {
     "message": "Opens GitHub in a new tab. You need a free account. Only what you write is sent."

@@ -43,9 +43,10 @@ Comprueba el zip: descomprímelo en una carpeta nueva y cárgalo con «Cargar ex
 
 ## 5. Actualizaciones
 1. Sube `version`.
-2. `bash tools/build-zip.sh`.
-3. En el panel: el elemento → **Paquete** → **Subir paquete nuevo** → Enviar para revisión.
-4. Si agregaste dominios de país en `host_permissions`, Chrome vuelve a pedir permiso a quienes ya la tienen instalada. Agrupa esos cambios en una sola versión.
+2. `node tools/store-assets.cjs` (capturas) y `bash tools/store-package.sh` → `dist/paquete-tienda-<versión>.zip`.
+3. Sigue el `LEEME.txt` del paquete: paquete nuevo, descripción y capturas en cada idioma, enviar a revisión.
+4. Cuando la tienda la apruebe, fusiona la pull request de esa versión para que el sitio se actualice a la vez.
+5. Si agregaste dominios de país en `host_permissions`, Chrome vuelve a pedir permiso a quienes ya la tienen instalada. Agrupa esos cambios en una sola versión.
 
 ## Causas frecuentes de rechazo
 - Usar «Google» o sus logos como nombre principal → el nombre es «Buscar sin IA». «Para Google» solo va en las descripciones.

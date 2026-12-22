@@ -8,6 +8,8 @@
 
   let state = await U.loadState();
   let stats = await U.loadStats();
+  let { installedAt } = await chrome.storage.local.get('installedAt');
+  $('reviewGo').href = CFG.REVIEW_URL;
 
   function renderSettings() {
     for (const input of document.querySelectorAll('input[data-setting]')) {
@@ -18,11 +20,21 @@
     $('masterState').textContent = U.t(on ? 'masterOnDesc' : 'masterOffDesc');
   }
 
+  // Avisos de donación y reseña: solo aquí, nunca dos a la vez, y con fechas
+  // espaciadas (ver config.js). Se decide al abrir el popup y no cambia mientras está abierto.
+  const openedAt = Date.now();
+  let showDonation = U.donationDue(state, stats.total, openedAt);
+  let showReview = !showDonation && U.reviewDue(state, stats.total, installedAt, openedAt);
+
   function renderStats() {
     $('total').textContent = fmt.format(stats.total);
-    const show = stats.total >= CFG.DONATION_PROMPT_THRESHOLD && !state.donationPromptDismissed;
-    $('donatePrompt').hidden = !show;
-    if (show) $('donateTitle').textContent = U.t('donatePromptTitle', [fmt.format(CFG.DONATION_PROMPT_THRESHOLD)]);
+    $('donatePrompt').hidden = !showDonation;
+    if (showDonation) {
+      // «Más de 200», «más de 500», «más de 1.200»…: redondeado hacia abajo.
+      const shown = Math.max(CFG.DONATION_PROMPT_THRESHOLD, Math.floor(stats.total / 100) * 100);
+      $('donateTitle').textContent = U.t('donatePromptTitle', [fmt.format(shown)]);
+    }
+    $('reviewPrompt').hidden = !showReview;
   }
 
   for (const input of document.querySelectorAll('input[data-setting]')) {
@@ -37,14 +49,23 @@
     window.close();
   });
 
-  // El mensaje de donación se muestra una sola vez: "Apoyar" o "No volver a mostrar" lo cierran para siempre.
-  async function dismissDonation() {
-    state.donationPromptDismissed = true;
-    await chrome.storage.sync.set({ donationPromptDismissed: true });
+  async function answerDonation(answer) {
+    showDonation = false;
     renderStats();
+    await chrome.storage.sync.set(U.donationAnswer(answer, stats.total, Date.now()));
   }
-  $('donateSupport').addEventListener('click', () => { dismissDonation(); });
-  $('donateDismiss').addEventListener('click', dismissDonation);
+  $('donateSupport').addEventListener('click', () => { answerDonation('support'); });
+  $('donateLater').addEventListener('click', () => answerDonation('later'));
+  $('donateDismiss').addEventListener('click', () => answerDonation('never'));
+
+  async function answerReview(answer) {
+    showReview = false;
+    renderStats();
+    await chrome.storage.sync.set(U.reviewAnswer(answer, installedAt, Date.now()));
+  }
+  $('reviewGo').addEventListener('click', () => { answerReview('done'); });
+  $('reviewLater').addEventListener('click', () => answerReview('later'));
+  $('reviewDone').addEventListener('click', () => answerReview('done'));
 
   chrome.storage.onChanged.addListener(async (changes, area) => {
     if (area === 'local' && changes.stats) {

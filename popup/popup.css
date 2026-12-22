@@ -1,20 +1,50 @@
-body { width: 340px; }
-.popup { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+body { width: 400px; }
+.popup { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
 .top { display: flex; align-items: center; gap: 10px; padding: 2px 4px; }
 .top img { border-radius: 7px; }
 .title { flex: 1; min-width: 0; }
 h1 { font-size: 16px; margin: 0; }
 .title .note { margin: 0; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
-.section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 10px 12px 2px; }
-#mainOptions { padding-bottom: 4px; }
-.paused #mainOptions { opacity: .55; }
-.counter { display: flex; align-items: baseline; gap: 8px; padding: 10px 14px; }
-.counter .count { font-size: 22px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
-.donate-card { padding: 12px 14px; background: var(--accent-soft); border-color: transparent; }
-.donate-title { font-size: 14px; margin: 0 0 4px; }
-.donate-card p { margin: 0 0 10px; font-size: 13px; }
+.section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 9px 12px 0; }
+#mainOptions, .modes { padding-bottom: 4px; }
+.paused :is(#mainOptions, .modes) { opacity: .55; }
+
+/* Opciones de «Qué ocultar»: nombre y una línea de descripción. */
+.option.hide-opt { padding-block: 7px; gap: 0 12px; }
+
+/* Modos: se resaltan cuando están activos. */
+.option.mode { border-radius: 10px; margin: 2px 4px; padding: 7px 8px; gap: 0 12px; }
+.option.mode:has(input:checked) { background: var(--accent-soft); }
+
+/* «Más opciones para ocultar»: un botón grande que dice qué hay dentro. */
+.more {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; text-align: start;
+  font: inherit; color: var(--text); cursor: pointer; border-color: var(--accent);
+}
+.more:hover { background: var(--accent-soft); }
+.more:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.more-icon {
+  flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-contrast); font-size: 17px; line-height: 1;
+}
+.more-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.more-name { font-weight: 700; color: var(--accent); }
+.more-desc { font-size: 12.5px; color: var(--muted); }
+.more-arrow { flex: none; font-size: 22px; line-height: 1; color: var(--accent); }
+
+.counter { display: flex; align-items: baseline; justify-content: center; gap: 6px; margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+.counter .count { font-size: 15px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.donate-card { padding: 10px 12px; background: var(--accent-soft); border-color: transparent; }
+.donate-title { font-size: 14px; margin: 0 0 2px; }
+.donate-card p { margin: 0 0 8px; font-size: 13px; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.footer { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 2px; }
-.research { padding: 2px 0; }
-.research:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.footer { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+/* Con un aviso de reseña o donación a la vista, el pie (que también invita a donar) se esconde. */
+.popup:has(.donate-card:not([hidden])) .footer { display: none; }
+.popup:has(.donate-card:not([hidden])) .counter { display: none; }
+.donate-card .row { gap: 2px 6px; }
+.btn.quiet { color: var(--muted); font-weight: 500; font-size: 12.5px; }
+/* Con un aviso abierto, «Qué ocultar» pierde las descripciones para que todo quepa sin deslizar. */
+.popup:has(.donate-card:not([hidden])) .hide-opt .desc { display: none; }
+.popup:has(.donate-card:not([hidden])) .hide-opt input { grid-row: auto; }

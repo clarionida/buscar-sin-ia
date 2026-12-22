@@ -40,7 +40,12 @@ Tú eliges qué quieres ocultar. Cada opción se activa o se desactiva con una c
 
 **Modo investigación** *(apagado desde el inicio)*
 - Muestra solo resultados de **fuentes confiables de todas las áreas**: enciclopedias, revistas científicas y repositorios académicos, medicina, ciencias naturales y sociales, historia, filosofía, literatura, arte, universidades, bibliotecas, diccionarios y prensa de calidad. Son más de 480 sitios en español, inglés y portugués, pensados para estudiantes e investigadores de cualquier carrera.
+- Al activarlo también se ocultan todos los recuadros de Google (resúmenes de IA, anuncios, compras, preguntas, videos, imágenes, mapas, foros y búsquedas relacionadas), sin cambiar tus otras opciones.
 - En las opciones puedes buscar una fuente con la lupa, desactivar las que no te sirvan, agregar las tuyas o sugerir una para la lista oficial.
+
+**Modo enfoque** *(apagado desde el inicio)*
+- Muestra los resultados web como una **lista limpia**: ícono y nombre del sitio, dirección, título y texto, con letra más grande (normal, grande o muy grande). Se puede hacer clic en cualquier parte de un resultado, no solo en el título. Quita todos los recuadros de Google (como «También se buscó»), aunque no estén marcados en «Qué ocultar», además de la columna derecha, el pie de página y las animaciones. «Mostrar» en el aviso vuelve a la vista de Google.
+- Opcional: **letra para dislexia** ([OpenDyslexic](https://opendyslexic.org), licencia SIL OFL 1.1). Va dentro de la extensión, en `fonts/`, y se activa o desactiva con una casilla.
 
 **Avanzado** *(apagado desde el inicio)*
 - **Solo Web:** abre tus búsquedas directamente en la vista «Web» de Google.
@@ -78,7 +83,7 @@ Política completa: [PRIVACY.md](PRIVACY.md).
 ## Cómo se usa
 
 - **El ícono de la barra** abre un panel con el interruptor general, las opciones principales y el contador.
-- **«Más opciones»** abre la página con todas las opciones, tu lista de sitios bloqueados y el respaldo de tu configuración.
+- **«Más opciones para ocultar»** abre la página con todas las opciones, tu lista de sitios bloqueados y el respaldo de tu configuración.
 - **En Google**, abajo a la izquierda, verás «Se ocultaron N elementos · Mostrar». Pulsa «Mostrar» para ver lo oculto, marcado con un borde punteado. Este aviso se puede apagar en las opciones.
 
 ## ¿En qué navegadores funciona?
@@ -131,6 +136,7 @@ src/background.js             Service worker: reglas DNR y contador local
 src/content/content.js        Detección, MutationObserver y aviso en la página
 src/content/content.css       Ocultamiento en document_start
 popup/  options/  ui/         Interfaz (popup, opciones, estilos compartidos)
+fonts/                        OpenDyslexic (modo enfoque) y su licencia OFL.txt
 icons/                        icon.svg, icon-small.svg y PNG de 16/32/48/128
 store/                        Ícono de 512 px, capturas y mosaicos para la tienda
 site/                         Página web en es/en/pt (GitHub Pages), publicada por .github/workflows/pages.yml

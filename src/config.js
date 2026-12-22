@@ -34,16 +34,70 @@
   const ISSUES_URL = 'https://github.com/clarionida/buscar-sin-ia/issues/new?template=problema.yml';
 
   /**
+   * Preguntas frecuentes en el sitio de la extensión, en el idioma de la interfaz.
+   * Es un enlace normal: solo se abre si la persona hace clic.
+   */
+  const FAQ_URLS = Object.freeze({
+    es: 'https://clarionida.com/buscar-sin-ia/#preguntas',
+    en: 'https://clarionida.com/buscar-sin-ia/en/#faq',
+    pt: 'https://clarionida.com/buscar-sin-ia/pt/#perguntas'
+  });
+
+  /**
    * Formulario para sugerir una fuente para la lista oficial del modo investigación.
    * Usa la plantilla .github/ISSUE_TEMPLATE/fuente.yml. La lista la decide Clariónida.
    */
   const SUGGEST_SOURCE_URL = 'https://github.com/clarionida/buscar-sin-ia/issues/new?template=fuente.yml';
 
+  /**
+   * «Buscar solo en mis fuentes principales» (recuadro del modo investigación):
+   * repite la búsqueda con «site:» limitada a estas fuentes generales, según el
+   * idioma en que se escribió. Google acepta unas 32 palabras por búsqueda, así que
+   * se usan como máximo 12 (menos si la búsqueda es larga). Si la persona desactivó
+   * alguna en sus opciones, se salta. Todas deben estar en la lista oficial.
+   */
+  const MAIN_SOURCES = Object.freeze({
+    es: ['wikipedia.org', 'britannica.com', 'scielo.org', 'redalyc.org', 'dialnet.unirioja.es', 'unam.mx',
+      'theconversation.com', 'agenciasinc.es', 'culturacientifica.com', 'paho.org', 'rae.es', 'nationalgeographic.com.es'],
+    en: ['wikipedia.org', 'britannica.com', 'nature.com', 'science.org', 'nih.gov', 'smithsonianmag.com',
+      'scientificamerican.com', 'quantamagazine.org', 'theconversation.com', 'plato.stanford.edu', 'who.int', 'nationalgeographic.com'],
+    pt: ['wikipedia.org', 'britannica.com', 'scielo.br', 'fiocruz.br', 'usp.br', 'bvsalud.org',
+      'revistapesquisa.fapesp.br', 'cienciahoje.org.br', 'infopedia.pt', 'priberam.org', 'theconversation.com', 'ibge.gov.br']
+  });
+
+  /** Google Académico: el recuadro ofrece abrir ahí la misma búsqueda (solo un enlace). */
+  const SCHOLAR_URL = 'https://scholar.google.com/scholar';
+
+  /** Con el modo investigación, el recuadro aparece si quedan esta cantidad de resultados o menos (Google trae unos 10 por página). */
+  const RESEARCH_CARD_MAX_RESULTS = 6;
+
   /** Máximo de fuentes propias y de fuentes oficiales desactivadas por persona. */
   const MAX_CUSTOM_SOURCES = 300;
 
-  /** El mensaje amable de donación aparece UNA sola vez al llegar a este total. */
+  /**
+   * Mensaje amable de donación, solo dentro del popup (nunca en Google ni como
+   * notificación). La primera vez sale al llegar a DONATION_PROMPT_THRESHOLD
+   * elementos ocultados. «Ahora no» lo deja para dentro de DONATION_REPEAT_DAYS
+   * días, y solo vuelve si desde entonces se ocultaron DONATION_REPEAT_MIN_HIDDEN
+   * más (es decir, si la persona la sigue usando). «Apoyar» lo deja para dentro de
+   * DONATION_AFTER_SUPPORT_DAYS días. «No volver a mostrar» lo apaga para siempre.
+   */
   const DONATION_PROMPT_THRESHOLD = 200;
+  const DONATION_REPEAT_DAYS = 90;
+  const DONATION_REPEAT_MIN_HIDDEN = 200;
+  const DONATION_AFTER_SUPPORT_DAYS = 365;
+
+  /**
+   * Mensaje para pedir una reseña, en el popup: como mucho tres veces, al cumplir
+   * los días de REVIEW_PROMPT_DAYS desde la instalación (1 mes, 6 meses, 1 año), y
+   * solo con REVIEW_PROMPT_MIN_HIDDEN elementos ocultados o más. «Dejar una reseña»
+   * o «Ya dejé una» lo apagan para siempre (la tienda no avisa si alguien ya la
+   * dejó); «Ahora no» lo deja para la siguiente fecha. Nunca sale junto con el de
+   * donación. Sin pedir 5 estrellas ni dar nada a cambio (política de la tienda).
+   */
+  const REVIEW_URL = 'https://chromewebstore.google.com/detail/buscar-sin-ia-oculta-res%C3%BA/hmbaofnfomhejkchpkagegccghmdhjjc/reviews';
+  const REVIEW_PROMPT_DAYS = Object.freeze([30, 180, 365]);
+  const REVIEW_PROMPT_MIN_HIDDEN = 50;
 
   /** Límite de la lista de sitios bloqueados (chrome.storage.sync admite 8 KB por elemento). */
   const MAX_BLOCKED_SITES = 300;
@@ -74,14 +128,35 @@
     webOnly: false,             // 9. Modo "Solo Web" (udm=14) con declarativeNetRequest.
     beforeDateEnabled: false,   // 10. Filtro "Solo contenido anterior a la IA".
     beforeDate: DEFAULT_BEFORE_DATE,
-    researchMode: false         // Modo investigación: solo resultados de fuentes confiables (src/sources.js).
+    researchMode: false,        // Modo investigación: solo resultados de fuentes confiables (src/sources.js).
+    focusMode: false,           // Modo enfoque: resultados más grandes y sin distracciones (solo estilo).
+    focusTextSize: 'large',     // 'normal' | 'large' | 'xlarge' (ver FOCUS_TEXT_SIZES). Grande de inicio: así se nota al activarlo.
+    focusDyslexicFont: false    // Letra OpenDyslexic (fonts/, va dentro de la extensión).
   });
+
+  /** Tamaños de letra del modo enfoque: valor guardado → zoom de la columna de resultados. */
+  const FOCUS_TEXT_SIZES = Object.freeze({ normal: 1, large: 1.15, xlarge: 1.3 });
 
   /** Tipos de bloque que se cuentan y se pueden ocultar. */
   const BLOCK_TYPES = Object.freeze([
     'aiOverview', 'aiMode', 'ads', 'shopping',
     'peopleAlsoAsk', 'videos', 'images', 'places', 'forums', 'relatedSearches', 'blockedSites', 'research'
   ]);
+
+  /**
+   * Con el modo investigación activo se ocultan siempre estos tipos, aunque la
+   * persona los tenga desmarcados en sus opciones (sus opciones no se tocan).
+   */
+  const RESEARCH_HIDES = Object.freeze([
+    'aiOverview', 'aiMode', 'ads', 'shopping', 'peopleAlsoAsk',
+    'videos', 'images', 'places', 'forums', 'relatedSearches'
+  ]);
+
+  /**
+   * El modo enfoque oculta los mismos recuadros: la idea es que solo queden
+   * los resultados (así no aparece, por ejemplo, «También se buscó» al final).
+   */
+  const FOCUS_HIDES = RESEARCH_HIDES;
 
   /** Qué opción activa cada tipo. "blockedSites" se activa si la lista no está vacía. */
   const TYPE_SETTING = Object.freeze({
@@ -365,14 +440,27 @@
   root.ARI_CONFIG = Object.freeze({
     DONATION_URL,
     ISSUES_URL,
+    FAQ_URLS,
     SUGGEST_SOURCE_URL,
     MAX_CUSTOM_SOURCES,
+    MAIN_SOURCES,
+    SCHOLAR_URL,
+    RESEARCH_CARD_MAX_RESULTS,
     DONATION_PROMPT_THRESHOLD,
+    DONATION_REPEAT_DAYS,
+    DONATION_REPEAT_MIN_HIDDEN,
+    DONATION_AFTER_SUPPORT_DAYS,
+    REVIEW_URL,
+    REVIEW_PROMPT_DAYS,
+    REVIEW_PROMPT_MIN_HIDDEN,
     MAX_BLOCKED_SITES,
     DEFAULT_BEFORE_DATE,
     MIN_BEFORE_DATE,
     DEFAULT_SETTINGS,
+    FOCUS_TEXT_SIZES,
     BLOCK_TYPES,
+    RESEARCH_HIDES,
+    FOCUS_HIDES,
     TYPE_SETTING,
     DETECTION
   });

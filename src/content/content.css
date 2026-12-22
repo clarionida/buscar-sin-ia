@@ -39,3 +39,53 @@ html[data-ari-reveal] [data-ari-hidden] {
   outline-offset: 3px !important;
   border-radius: 8px;
 }
+
+/* --- 3. Modo enfoque ---------------------------------------------------------
+ * html[data-ari-focus="normal|large|xlarge"] lo pone el content script solo en la
+ * página de resultados (no en Imágenes, Shopping, etc.). Solo cambia el aspecto:
+ * no oculta resultados. Usa IDs estables y atributos con significado; si Google
+ * cambia algo, lo peor que pasa es que una regla deja de tener efecto.
+ */
+
+/* Columna derecha, pie de página, botones de apps y de Labs. */
+html[data-ari-focus] :is(#rhs, #footcnt, #fbar, [role="contentinfo"]),
+html[data-ari-focus] #gb :is(a[href*="/about/products"], a[href*="labs.google"]) {
+  display: none !important;
+}
+
+/* Lista limpia: el content script muestra los resultados web en su propia lista
+ * (data-ari-focuslist) y pliega la de Google. Se pliega sin display:none para que
+ * los resultados sigan ocupando su lugar «por dentro» y la extensión los siga
+ * leyendo igual; visibility:hidden los saca de la vista, del teclado y de los
+ * lectores de pantalla. Con «Mostrar» vuelve la página de Google. */
+html[data-ari-focuslist]:not([data-ari-reveal]) #rso {
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  visibility: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Tamaño de letra: se agranda toda la columna, así no se desacomoda nada. */
+html[data-ari-focus="large"] #center_col { zoom: 1.15; }
+html[data-ari-focus="xlarge"] #center_col { zoom: 1.3; }
+
+/* Sin animaciones (duración mínima: los eventos de fin siguen funcionando). */
+html[data-ari-focus] *,
+html[data-ari-focus] *::before,
+html[data-ari-focus] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+/* Letra para dislexia (OpenDyslexic, fonts/), en toda la columna de resultados
+ * (la lista limpia la aplica por su cuenta).
+ * Se deja fuera lo decorativo (aria-hidden), por si Google usa letras de íconos. */
+html[data-ari-focus][data-ari-dyslexic] #center_col :is(h2, h3, div, span, em, b, strong, cite, a, li):not([aria-hidden="true"]) {
+  font-family: "ARI OpenDyslexic", system-ui, sans-serif !important;
+}

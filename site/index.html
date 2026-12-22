@@ -42,7 +42,7 @@
     "url": "https://clarionida.com/buscar-sin-ia/",
     "image": "https://clarionida.com/buscar-sin-ia/img/icon512.png",
     "screenshot": "https://clarionida.com/buscar-sin-ia/img/antes-despues-es.jpg",
-    "softwareVersion": "1.3.3",
+    "softwareVersion": "1.4.0",
     "author": { "@type": "Person", "name": "Clariónida" },
     "installUrl": "https://chromewebstore.google.com/detail/buscar-sin-ia-oculta-res%C3%BA/hmbaofnfomhejkchpkagegccghmdhjjc",
     "sameAs": ["https://chromewebstore.google.com/detail/buscar-sin-ia-oculta-res%C3%BA/hmbaofnfomhejkchpkagegccghmdhjjc", "https://github.com/clarionida/buscar-sin-ia"]
@@ -155,6 +155,54 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Sí. La opción «Solo contenido anterior a la IA» de la extensión Buscar sin IA agrega a tus búsquedas el filtro de fecha de Google para mostrar páginas publicadas antes del día que elijas (de inicio, el 1 de enero de 2023). Google estima la fecha de cada página, así que puede no ser exacto. Viene apagada."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Hay un modo de lectura o con menos distracciones?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí, para los resultados de Google: el «Modo enfoque» de la extensión Buscar sin IA muestra los resultados web como una lista limpia, con solo el ícono y nombre del sitio, la dirección, el título y su texto, y con letra más grande. Se puede hacer clic en cualquier parte de un resultado, no solo en el título. Quita todos los recuadros de Google (como «También se buscó»), la columna derecha, el pie de página y las animaciones. Viene desactivado, y «Mostrar» en el aviso de abajo vuelve a la vista de Google."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo traduzco un resultado que está en otro idioma?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ábrelo y deja que Chrome lo traduzca: haz clic derecho en cualquier parte de la página y elige «Traducir al español», o pulsa el ícono de traducir a la derecha de la barra de direcciones. Para volver al original, usa el mismo ícono. Es útil con el modo investigación de la extensión Buscar sin IA, que incluye fuentes en español, inglés y portugués."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Tiene letra para dislexia?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí. Dentro del «Modo enfoque», la extensión Buscar sin IA incluye la letra OpenDyslexic, pensada para que las letras no se confundan ni se den vuelta. Viene dentro de la extensión, no se descarga nada, y la activas o desactivas con una casilla en las opciones."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Y para leer un artículo sin distracciones en cualquier página?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "La extensión Buscar sin IA solo actúa en Google, para no pedir permiso de leer todos tus sitios. Pero ya existe gratis en el navegador. Chrome: clic derecho en un artículo → «Abrir en modo de lectura», o menú ⋮ → Más herramientas → Modo de lectura. Se abre a un lado, con la letra, el tamaño y los colores que quieras, y hasta lo lee en voz alta. Brave: trae «Speedreader», el ícono que aparece en la barra de direcciones cuando abres un artículo."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Funciona junto con Unpaywall?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí, y combinan muy bien. El modo investigación de la extensión Buscar sin IA te deja solo resultados de fuentes confiables, como revistas científicas y repositorios académicos. Cuando abres un artículo de pago, Unpaywall busca si existe una copia gratuita y legal (por ejemplo, la que el autor subió a su universidad) y te la muestra con una pestaña verde a un lado. Unpaywall es una extensión gratuita de otra organización, no es nuestra, y ninguna de las dos comparte datos con la otra."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué otra extensión combina bien con el modo investigación?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Zotero Connector, gratuita y de código abierto (tampoco es nuestra). Cuando encuentras un buen artículo con el modo investigación de la extensión Buscar sin IA, Zotero lo guarda con un clic junto con sus datos de cita, y después te arma la bibliografía en APA, MLA u otro formato. Se usa con el programa gratuito Zotero o con una cuenta en zotero.org."
         }
       },
       {
@@ -321,7 +369,7 @@
           <ol class="steps">
             <li><strong>Instálala</strong> en Chrome. Ya viene lista: oculta el resumen de IA, el Modo IA y los anuncios.</li>
             <li><strong>Busca</strong> en Google como siempre. Abajo a la izquierda verás cuántos elementos se ocultaron.</li>
-            <li><strong>Ajusta</strong> lo que quieras desde el ícono de la barra o en «Más opciones».</li>
+            <li><strong>Ajusta</strong> lo que quieras desde el ícono de la barra o en «Más opciones para ocultar».</li>
           </ol>
         </div>
         <img src="img/interfaz-es.jpg" width="1280" height="800" loading="lazy" alt="Panel de la extensión y página de opciones de Buscar sin IA, con casillas para elegir qué ocultar y el contador de elementos ocultados.">
@@ -404,6 +452,31 @@
         <details>
           <summary>¿Puedo ver solo páginas anteriores a la IA, por ejemplo de antes de 2023?</summary>
           <p>Sí. La opción «Solo contenido anterior a la IA» de la extensión <strong>Buscar sin IA</strong> agrega a tus búsquedas el filtro de fecha de Google para mostrar páginas publicadas antes del día que elijas (de inicio, el 1 de enero de 2023). Google estima la fecha de cada página, así que puede no ser exacto. Viene apagada.</p>
+        </details>
+        <h3>Lectura y otras extensiones</h3>
+        <details>
+          <summary>¿Hay un modo de lectura o con menos distracciones?</summary>
+          <p>Sí, para los resultados de Google: el «Modo enfoque» de la extensión <strong>Buscar sin IA</strong> muestra los resultados web como una lista limpia, con solo el ícono y nombre del sitio, la dirección, el título y su texto, y con letra más grande. Se puede hacer clic en cualquier parte de un resultado, no solo en el título. Quita todos los recuadros de Google (como «También se buscó»), la columna derecha, el pie de página y las animaciones. Viene desactivado, y «Mostrar» en el aviso de abajo vuelve a la vista de Google.</p>
+        </details>
+        <details>
+          <summary>¿Cómo traduzco un resultado que está en otro idioma?</summary>
+          <p>Ábrelo y deja que Chrome lo traduzca: haz clic derecho en cualquier parte de la página y elige «Traducir al español», o pulsa el ícono de traducir a la derecha de la barra de direcciones. Para volver al original, usa el mismo ícono. Es útil con el modo investigación de la extensión <strong>Buscar sin IA</strong>, que incluye fuentes en español, inglés y portugués.</p>
+        </details>
+        <details>
+          <summary>¿Tiene letra para dislexia?</summary>
+          <p>Sí. Dentro del «Modo enfoque», la extensión <strong>Buscar sin IA</strong> incluye la letra OpenDyslexic, pensada para que las letras no se confundan ni se den vuelta. Viene dentro de la extensión, no se descarga nada, y la activas o desactivas con una casilla en las opciones.</p>
+        </details>
+        <details>
+          <summary>¿Y para leer un artículo sin distracciones en cualquier página?</summary>
+          <p>La extensión <strong>Buscar sin IA</strong> solo actúa en Google, para no pedir permiso de leer todos tus sitios. Pero ya existe gratis en el navegador. <strong>Chrome:</strong> clic derecho en un artículo → «Abrir en modo de lectura», o menú ⋮ → Más herramientas → Modo de lectura. Se abre a un lado, con la letra, el tamaño y los colores que quieras, y hasta lo lee en voz alta. <strong>Brave:</strong> trae «Speedreader», el ícono que aparece en la barra de direcciones cuando abres un artículo.</p>
+        </details>
+        <details>
+          <summary>¿Funciona junto con Unpaywall?</summary>
+          <p>Sí, y combinan muy bien. El modo investigación de la extensión <strong>Buscar sin IA</strong> te deja solo resultados de fuentes confiables, como revistas científicas y repositorios académicos. Cuando abres un artículo de pago, <a href="https://unpaywall.org/products/extension">Unpaywall</a> busca si existe una copia gratuita y legal (por ejemplo, la que el autor subió a su universidad) y te la muestra con una pestaña verde a un lado. Unpaywall es una extensión gratuita de otra organización, no es nuestra, y ninguna de las dos comparte datos con la otra.</p>
+        </details>
+        <details>
+          <summary>¿Qué otra extensión combina bien con el modo investigación?</summary>
+          <p><a href="https://www.zotero.org/download/connectors">Zotero Connector</a>, gratuita y de código abierto (tampoco es nuestra). Cuando encuentras un buen artículo con el modo investigación de la extensión <strong>Buscar sin IA</strong>, Zotero lo guarda con un clic junto con sus datos de cita, y después te arma la bibliografía en APA, MLA u otro formato. Se usa con el programa gratuito Zotero o con una cuenta en zotero.org.</p>
         </details>
         <h3>Uso, privacidad y compatibilidad</h3>
         <details>

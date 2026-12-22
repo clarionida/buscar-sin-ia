@@ -42,6 +42,7 @@ En la consola de la pestaña de Google puedes revisar qué se ocultó y de qué 
 - `priceGrid` (en `shopping`): detecta cuadrículas de productos sin título contando precios e imágenes. Si Google usa una moneda nueva o cambia el formato del precio, ajusta `pattern`.
 - `typesOnVerticals`: tipos que se aplican en pestañas como Shopping, Imágenes o Noticias. Los demás se apagan ahí para no vaciar esas pestañas.
 - `filterChips`: la fila de filtros bajo las pestañas («En stock», «Abierto ahora»…). Se oculta completa solo si están activos todos los tipos de `requires`. Si Google agrega un filtro nuevo, agrega su texto en `labels`.
+- **De qué sitio es un resultado** (sitios bloqueados y modo investigación): primero se mira el enlace. Si es un enlace intermedio de Google (`/goto?url=…` cifrado o `/url?…`), se lee la dirección que Google muestra en el `<cite>` del resultado (`https://es.wikipedia.org › wiki › …`). Si tampoco se puede, el resultado se deja visible. Está en `citeHost()` y `resultHost()` de `src/content/content.js`.
 - `ignoreLabelsInside`: fichas de información. Un «Videos» dentro de una ficha no oculta la ficha entera.
 
 ## 4. Verifica y publica

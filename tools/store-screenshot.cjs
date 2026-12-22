@@ -1,5 +1,5 @@
 // Arma la captura «antes / después» para la Chrome Web Store (1280×800).
-//   node tools/store-screenshot.cjs --antes ruta.png --despues ruta.png [--lang es|en|pt] [--out store/captura-1-es.png]
+//   node tools/store-screenshot.cjs --antes ruta.png --despues ruta.png [--lang es|en|pt|pt-PT] [--out store/captura-1-es.png]
 // Si falta alguna imagen, deja un recuadro de muestra en su lugar.
 // Las capturas deben ser REALES (la tienda exige mostrar cómo funciona de verdad).
 const { chromium } = require('playwright');
@@ -15,7 +15,8 @@ const out = path.resolve(args.out || `store/captura-1-${lang}.png`);
 const T = {
   es: { name: 'Buscar sin IA', tag: 'Google como antes: solo resultados con links.', before: 'Antes', after: 'Después', phBefore: 'Captura «antes»\n(extensión en pausa)', phAfter: 'Captura «después»\n(extensión activa)' },
   en: { name: 'Search Without AI', tag: 'Google like it used to be: just results with links.', before: 'Before', after: 'After', phBefore: '“Before” screenshot\n(extension paused)', phAfter: '“After” screenshot\n(extension on)' },
-  pt: { name: 'Busca sem IA', tag: 'O Google como antes: só resultados com links.', before: 'Antes', after: 'Depois', phBefore: 'Captura “antes”\n(extensão pausada)', phAfter: 'Captura “depois”\n(extensão ativa)' }
+  pt: { name: 'Busca sem IA', tag: 'O Google como antes: só resultados com links.', before: 'Antes', after: 'Depois', phBefore: 'Captura “antes”\n(extensão pausada)', phAfter: 'Captura “depois”\n(extensão ativa)' },
+  'pt-PT': { name: 'Pesquisa sem IA', tag: 'O Google como antes: só resultados com links.', before: 'Antes', after: 'Depois', phBefore: 'Captura «antes»\n(extensão em pausa)', phAfter: 'Captura «depois»\n(extensão ativa)' }
 }[lang];
 
 const dataUri = (file) => {
