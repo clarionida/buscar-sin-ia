@@ -2,6 +2,7 @@
   "name": "buscar-sin-ia",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Herramientas de desarrollo de la extensión. La extensión no usa dependencias.",
   "scripts": {
     "test": "node tests/common.test.cjs && node tests/dnr.test.cjs && node tests/e2e.test.cjs",

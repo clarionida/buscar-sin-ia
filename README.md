@@ -175,6 +175,10 @@ Si publicas una copia modificada, cambia lo que identifica a este proyecto:
 - En `src/config.js`: `DONATION_URL`, `ISSUES_URL`, `SUGGEST_SOURCE_URL`, `FAQ_URLS` y `REVIEW_URL`. Si no quieres donaciones, deja el enlace vacío o quítalo de la interfaz.
 - Las plantillas de reportes de `.github/ISSUE_TEMPLATE/` y la página de `site/`.
 
+### Licencia
+
+El código es [MIT](LICENSE): puedes usarlo, modificarlo y redistribuirlo, también en proyectos propios, siempre que conserves el aviso de copyright y la licencia. La letra de `fonts/` es OpenDyslexic, con su propia licencia, la [SIL Open Font License 1.1](fonts/OFL.txt).
+
 ### Guías
 
 - [docs/SELECTORES.md](docs/SELECTORES.md): cómo actualizar la detección cuando Google cambie su página.
