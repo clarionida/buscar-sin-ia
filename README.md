@@ -102,9 +102,7 @@ Google cambia su página seguido, y a veces un bloque deja de ocultarse.
 
 ## Apoyar
 
-Buscar sin IA es y seguirá siendo **gratis**, sin versión premium ni funciones bloqueadas. Si te sirve, puedes [invitarme un café ☕](https://donate.stripe.com/bJeeVfgHU7Npa1A59ocAo00). Es totalmente opcional.
-
-<p align="center"><em>Hecho con cariño por Clariónida</em></p>
+Buscar sin IA es y seguirá siendo **gratis**, sin versión premium ni funciones bloqueadas. Si te sirve, puedes apoyar el proyecto con [una donación ☕](https://donate.stripe.com/bJeeVfgHU7Npa1A59ocAo00). Es totalmente opcional.
 
 <sub>Extensión independiente, sin relación con Google LLC. Google es una marca comercial de Google LLC.</sub>
 
@@ -123,6 +121,10 @@ Todo es JavaScript, HTML y CSS locales, sin dependencias ni pasos de compilació
 - **Ocultar, no borrar.** Se marca el contenedor con `data-ari-hidden` y el CSS aplica `display:none`, que no deja huecos.
 - **Modos avanzados** con reglas dinámicas de `declarativeNetRequest`. Los bucles de redirección se evitan con reglas `allow` de mayor prioridad. Las pestañas Imágenes, Noticias, Shopping, Modo IA, etc. no se tocan.
 - **Pestañas de Google:** en Shopping, Imágenes o Noticias solo se aplican IA, anuncios y sitios bloqueados, para no vaciarlas.
+- **De qué sitio es cada resultado.** Se lee el enlace; si es un enlace intermedio de Google, se usa la dirección que Google muestra en el `<cite>`. Si no se puede saber, el resultado se deja visible. Lo usan los sitios bloqueados y el modo investigación.
+- **Modo investigación.** Oculta los resultados cuyo sitio no está en la lista de `src/sources.js` (más las fuentes propias del usuario, menos las que desactivó). Si quedan 6 o menos, agrega al final un recuadro en un Shadow DOM cerrado con la página siguiente, una búsqueda `site:` en las fuentes principales del idioma (`MAIN_SOURCES`) y Google Académico.
+- **Modo enfoque.** Copia los resultados visibles de `#rso` (título, sitio, dirección, ícono y texto) a una lista propia en un Shadow DOM cerrado y pliega `#rso` sin quitarlo del DOM, para que la detección siga funcionando. «Mostrar» quita la lista. La letra OpenDyslexic se carga con `FontFace` desde `fonts/` (`web_accessible_resources`).
+- **Mensajes en el panel.** Donación y reseña aparecen solo dentro del popup y muy espaciados (`donationDue`, `reviewDue` en `src/common.js`). Nunca se abren pestañas ni hay notificaciones.
 
 ### Estructura
 
@@ -133,7 +135,7 @@ src/config.js                 ★ Selectores, textos por idioma, valores predete
 src/common.js                 Almacenamiento y normalización de dominios
 src/dnr-rules.js              Reglas de declarativeNetRequest (Solo Web / filtro de fecha)
 src/background.js             Service worker: reglas DNR y contador local
-src/content/content.js        Detección, MutationObserver y aviso en la página
+src/content/content.js        Detección, MutationObserver, aviso en la página, modo investigación y modo enfoque
 src/content/content.css       Ocultamiento en document_start
 popup/  options/  ui/         Interfaz (popup, opciones, estilos compartidos)
 fonts/                        OpenDyslexic (modo enfoque) y su licencia OFL.txt
@@ -160,7 +162,18 @@ node tools/build-sources.mjs     # convierte sources/fuentes-confiables.goggle e
 node tools/site-faq.mjs          # regenera las preguntas frecuentes de la página web (es/en/pt)
 python3 tools/check-listing.py   # revisa las descripciones de la tienda (sin dominios ni repeticiones)
 bash tools/build-zip.sh          # crea dist/buscar-sin-ia-<versión>.zip para la tienda
+node tools/store-assets.cjs      # regenera las capturas e imágenes de la tienda (store/)
+bash tools/store-package.sh      # arma dist/paquete-tienda-<versión>.zip: extensión, textos y capturas
 ```
+
+### Hacer tu propia versión
+
+Si publicas una copia modificada, cambia lo que identifica a este proyecto:
+
+- El nombre y las descripciones en `tools/locales-src.mjs` (`extName`, `extDescription`, `madeBy`…) y luego `node tools/locales-src.mjs`.
+- Los íconos de `icons/` (`node tools/render-icons.cjs`).
+- En `src/config.js`: `DONATION_URL`, `ISSUES_URL`, `SUGGEST_SOURCE_URL`, `FAQ_URLS` y `REVIEW_URL`. Si no quieres donaciones, deja el enlace vacío o quítalo de la interfaz.
+- Las plantillas de reportes de `.github/ISSUE_TEMPLATE/` y la página de `site/`.
 
 ### Guías
 
@@ -169,4 +182,4 @@ bash tools/build-zip.sh          # crea dist/buscar-sin-ia-<versión>.zip para l
 - [docs/PRUEBAS.md](docs/PRUEBAS.md): lista de pruebas manuales por opción.
 - [docs/PERMISOS.md](docs/PERMISOS.md): por qué se pide cada permiso.
 - [docs/PUBLICAR.md](docs/PUBLICAR.md): empaquetar y publicar en la Chrome Web Store.
-- [docs/FICHA-CWS.md](docs/FICHA-CWS.md): textos de la ficha de la tienda (es/en).
+- [docs/FICHA-CWS.md](docs/FICHA-CWS.md): textos de la ficha de la tienda (es, en, pt_BR, pt_PT) y justificación de permisos.

@@ -3,7 +3,7 @@
 // Uso: en la pestaña de Google con el problema, abre la consola de DevTools
 // (Mac: Cmd+Opción+J · Windows: Ctrl+Mayús+J), pega este código y pulsa Enter.
 // Si Chrome pide escribir «allow pasting» (o «permitir pegar»), escríbelo y vuelve a pegar.
-// El resultado se copia al portapapeles: pégalo en el reporte o en el chat.
+// El resultado se copia al portapapeles: pégalo en el reporte del problema.
 // Solo LEE la página: no cambia nada ni envía nada. Incluye la URL (tu búsqueda).
 (() => {
   const ATTRS = ['role', 'jsname', 'jscontroller', 'jsaction', 'data-attrid', 'data-hveid', 'aria-level',

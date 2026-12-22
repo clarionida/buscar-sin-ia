@@ -4,7 +4,7 @@ El nombre y la descripción corta salen de `_locales/*/messages.json` (`extName`
 
 ---
 
-> **Reglas de la tienda para las descripciones** (un rechazo por «spam a través de palabras clave» nos enseñó esto):
+> **Reglas de la tienda para las descripciones** (la tienda rechaza las fichas que considera «spam a través de palabras clave»):
 > - Nada de listas de sitios, dominios, marcas o países (por ejemplo, «google.com.mx, google.es…»).
 > - Ninguna palabra clave más de 4 veces por descripción: sobre todo «Google», «IA»/«AI» y «anuncios».
 > - Comprueba con `python3 tools/check-listing.py` antes de pegar los textos en el panel.
@@ -315,7 +315,7 @@ Dúvidas? Leia as perguntas frequentes nas opções. Algo não foi ocultado? Com
 
 ## Prácticas de privacidad (pestaña Privacy practices)
 
-**Uso de datos: ¿qué datos del usuario recopila?** No marques ninguna casilla:
+**Uso de datos: ¿qué datos del usuario recopila?** Ninguno; todas las casillas quedan sin marcar:
 - Información de identificación personal: No
 - Información de salud: No
 - Información financiera y de pago: No
@@ -326,12 +326,12 @@ Dúvidas? Leia as perguntas frequentes nas opções. Algo não foi ocultado? Com
 - Actividad del usuario: No
 - Contenido del sitio web: No. El contenido de la página se analiza localmente solo para ocultar bloques y no se guarda ni se transmite.
 
-**Certificaciones** (marca las tres):
+**Certificaciones** (las tres se cumplen):
 - [x] No vendo ni transfiero datos de usuarios a terceros, salvo en los casos de uso aprobados.
 - [x] No uso ni transfiero datos de usuarios con fines no relacionados con el propósito único del elemento.
 - [x] No uso ni transfiero datos de usuarios para determinar la solvencia crediticia ni para otorgar préstamos.
 
-**URL de la política de privacidad:** la dirección pública donde publiques `PRIVACY.md` (por ejemplo, GitHub Pages).
+**URL de la política de privacidad:** una dirección pública de `PRIVACY.md` (por ejemplo, el archivo en GitHub o GitHub Pages).
 
 ---
 

@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        ¡Gracias! Clariónida revisa cada sugerencia y decide si la agrega en una próxima versión.
+        ¡Gracias! Cada sugerencia se revisa y, si encaja, se agrega en una próxima versión.
         Thanks! Every suggestion is reviewed before it's added in a future version.
   - type: input
     id: dominio

@@ -25,9 +25,11 @@ Contacto: https://github.com/clarionida/buscar-sin-ia/issues
 **Search Without AI does not collect, send, sell or share any data.**
 
 - **What it reads:** only the Google results page (and the home page, for the “AI Mode” button), just enough to recognize the blocks you chose to hide. This happens in your browser and nothing is stored.
-- **What it stores:** your options, your blocked-site list and, for research mode, your own sources and the official ones you turned off, with `chrome.storage.sync`. If Chrome sync is on, Google syncs them across your devices like any extension. The hidden-items counter and the install date (only used to show the review message once) are stored only in your browser (`chrome.storage.local`).
+- **What it stores:** your options, your blocked-site list and, for research mode, your own sources and the official ones you turned off, with `chrome.storage.sync`. If Chrome sync is on, Google syncs them across your devices like any extension. It also stores when the donation or review message may appear again, so they stay far apart. The hidden-items counter and the install date (only used to space out those messages) are stored only in your browser (`chrome.storage.local`).
 - **What it sends:** nothing. No network requests, no analytics, no cookies of its own, no remote code.
 - **Searches:** never logged. The advanced modes (“Web only” and “Pre-AI content”) only add a parameter to your Google search address, inside your browser.
+- **Research mode box:** its buttons (“See next page”, “Search only my main sources”, “Search papers on Google Scholar”) are regular links to Google and Google Scholar that open only when you click them.
+- **Focus mode:** it only changes how the results page looks. The dyslexia-friendly font (OpenDyslexic) is bundled with the extension and is not downloaded from anywhere.
 - **Donations:** the donation link opens Stripe only when you click it. Stripe’s policy applies there.
 - **Report a problem:** the “Report a problem” link opens a GitHub form only when you click it, prefilled with the extension version, Chrome version and language. Nothing is sent until you post it; what you post there is public and GitHub’s policy applies.
 - **Delete your data:** uninstall the extension, or use “Restore defaults” and “Reset counter” in its options.
